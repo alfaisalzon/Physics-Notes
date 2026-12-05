@@ -1367,6 +1367,24 @@ changeLanguage();
 updatePaper();
 renderSavedPapers();
 </script>
+  
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(function(registration) {
+        console.log('Risen Paper Offline Ready');
+        registration.update();
+      })
+      .catch(function(error) {
+        console.error('Offline Error:', error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
 
 </body>
 </html>
