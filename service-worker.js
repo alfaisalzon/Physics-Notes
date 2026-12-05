@@ -1,75 +1,97 @@
-const CACHE_NAME = "risen-paper-v2";
 
-const FILES_TO_CACHE = [
-    "./",
-    "./index.html",
-    "./manifest.json",
-    "./file_000000007574821088b2eb83486c4b24.png"
+const CACHE_NAME = "risen-paper-v3";
+
+const APP_FILES = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./file_000000007574821088b2eb83486c4b24.png"
 ];
-self.addEventListener("install", event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-        .then(cache => cache.addAll(FILES_TO_CACHE))
-    );
 
-    self.skipWaiting();
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_FILES))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", event => {
-    event.waitUntil(
-        caches.keys().then(keys =>
-            Promise.all(
-                keys.map(key => {
-                    if (key !== CACHE_NAME) {
-                        return caches.delete(key);
-                    }
-                })
-            )
-        )
-    );
-
-    self.clients.claim();
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys
+          .filter(key =>
+            key.startsWith("risen-paper-") &&
+            key !== CACHE_NAME
+          )
+          .map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("fetch", event => {
+  const request = event.request;
 
-    if (event.request.method !== "GET") {
-        return;
-    }
+  if (request.method !== "GET") return;
 
+  const url = new URL(request.url);
+
+  if (url.origin !== self.location.origin) {
     event.respondWith(
-        caches.match(event.request)
-        .then(cached => {
+      caches.open(CACHE_NAME).then(async cache => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
 
-            if (cached) {
-                return cached;
-            }
+        try {
+          const response = await fetch(request);
 
-            return fetch(event.request)
-            .then(response => {
+          if (response.ok || response.type === "opaque") {
+            cache.put(request, response.clone()).catch(() => {});
+          }
 
-                if (!response || response.status !== 200) {
-                    return response;
-                }
+          return response;
+        } catch (error) {
+          return Response.error();
+        }
+      })
+    );
+    return;
+  }
 
-                const copy = response.clone();
-
-                caches.open(CACHE_NAME)
-                .then(cache => {
-                    cache.put(event.request, copy);
-                });
-
-                return response;
-
-            })
-            .catch(() => {
-
-                if (event.request.mode === "navigate") {
-                    return caches.match("./index.html");
-                }
-
-            });
-
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response.ok) {
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put("./index.html", response.clone())
+            );
+          }
+          return response;
+        })
+        .catch(async () => {
+          return await caches.match("./index.html") ||
+                 await caches.match("./") ||
+                 Response.error();
         })
     );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(request).then(response => {
+        if (response.ok) {
+          caches.open(CACHE_NAME).then(cache =>
+            cache.put(request, response.clone())
+          );
+        }
+        return response;
+      });
+    })
+  );
 });
