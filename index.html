@@ -140,6 +140,7 @@ textarea { min-height: 65px; resize: vertical; }
   justify-content: space-between;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .section-head h3 { margin: 0; font-size: 18px; }
@@ -284,7 +285,6 @@ textarea { min-height: 65px; resize: vertical; }
   padding-bottom: 3px;
 }
 
-/* MCQs: two questions per row */
 .mcq-preview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -309,7 +309,6 @@ textarea { min-height: 65px; resize: vertical; }
   min-width: 0;
 }
 
-/* Options remain directly below their own MCQ */
 .mcq-options-preview {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -326,11 +325,8 @@ textarea { min-height: 65px; resize: vertical; }
   overflow-wrap: anywhere;
 }
 
-.option-text {
-  display: inline;
-}
+.option-text { display: inline; }
 
-/* Short questions: two columns */
 .q-row {
   display: inline-flex;
   vertical-align: top;
@@ -400,6 +396,26 @@ textarea { min-height: 65px; resize: vertical; }
   padding: 13px;
   border-radius: 9px;
   margin-bottom: 10px;
+}
+
+/* New marks input controls */
+.section-marks-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.section-marks-input {
+  width: 75px;
+  padding: 7px;
+}
+
+.question-marks-input {
+  width: 90px;
+  padding: 7px;
+  margin-top: 8px;
 }
 
 @media(max-width:950px) {
@@ -551,41 +567,71 @@ textarea { min-height: 65px; resize: vertical; }
     <button onclick="insertSymbol('≥')">≥</button>
   </div>
 
+  <!-- MCQs -->
   <div class="section-box">
     <div class="section-head">
       <h3>MCQs</h3>
+      <div class="section-marks-control">
+        <label for="mcqSectionMarks">کل نمبر</label>
+        <input id="mcqSectionMarks" class="section-marks-input" type="number" min="0" placeholder="نمبر"
+          oninput="sectionMarks.mcq=this.value;updatePaper()">
+      </div>
       <button class="btn green" onclick="addMCQ()">+ Add MCQ</button>
     </div>
     <div class="items" id="mcqItems"></div>
   </div>
 
+  <!-- Short Questions -->
   <div class="section-box">
     <div class="section-head">
       <h3>Short Questions</h3>
+      <div class="section-marks-control">
+        <label for="shortSectionMarks">کل نمبر</label>
+        <input id="shortSectionMarks" class="section-marks-input" type="number" min="0" placeholder="نمبر"
+          oninput="sectionMarks.short=this.value;updatePaper()">
+      </div>
       <button class="btn green" onclick="addShort()">+ Add</button>
     </div>
     <div class="items" id="shortItems"></div>
   </div>
 
+  <!-- Long Questions -->
   <div class="section-box">
     <div class="section-head">
       <h3>Long Questions</h3>
+      <div class="section-marks-control">
+        <label for="longSectionMarks">کل نمبر</label>
+        <input id="longSectionMarks" class="section-marks-input" type="number" min="0" placeholder="نمبر"
+          oninput="sectionMarks.long=this.value;updatePaper()">
+      </div>
       <button class="btn green" onclick="addLong()">+ Add</button>
     </div>
     <div class="items" id="longItems"></div>
   </div>
 
+  <!-- Fill in the Blanks -->
   <div class="section-box">
     <div class="section-head">
       <h3>Fill in the Blanks</h3>
+      <div class="section-marks-control">
+        <label for="fillSectionMarks">کل نمبر</label>
+        <input id="fillSectionMarks" class="section-marks-input" type="number" min="0" placeholder="نمبر"
+          oninput="sectionMarks.fill=this.value;updatePaper()">
+      </div>
       <button class="btn green" onclick="addFill()">+ Add</button>
     </div>
     <div class="items" id="fillItems"></div>
   </div>
 
+  <!-- True False -->
   <div class="section-box">
     <div class="section-head">
       <h3>True / False</h3>
+      <div class="section-marks-control">
+        <label for="tfSectionMarks">کل نمبر</label>
+        <input id="tfSectionMarks" class="section-marks-input" type="number" min="0" placeholder="نمبر"
+          oninput="sectionMarks.tf=this.value;updatePaper()">
+      </div>
       <button class="btn green" onclick="addTF()">+ Add</button>
     </div>
     <div class="items" id="tfItems"></div>
@@ -631,6 +677,15 @@ let fills = [];
 let tfs = [];
 let logoData = '';
 let editingPaperId = null;
+
+/* New section total marks */
+let sectionMarks = {
+  mcq: '',
+  short: '',
+  long: '',
+  fill: '',
+  tf: ''
+};
 
 const words = {
   ur: {
@@ -691,30 +746,53 @@ function formatText(value) {
   return escapeHTML(value).replace(/\n/g, '<br>');
 }
 
+/* Only show brackets when marks are entered */
+function marksText(value) {
+  if (value === undefined || value === null || String(value).trim() === '') {
+    return '';
+  }
+  return ` (${escapeHTML(value)})`;
+}
+
+/* Section title marks */
+function sectionTitle(title, value) {
+  return `${title}${marksText(value)}`;
+}
+
 function addMCQ(data = {}) {
   mcqs.push({
     question: data.question || '',
     options: data.options || ['', '', '', ''],
-    answer: data.answer || ''
+    answer: data.answer || '',
+    marks: data.marks ?? ''
   });
   renderMCQs();
   updatePaper();
 }
 
 function addShort(data = {}) {
-  shorts.push({ question: data.question || '' });
+  shorts.push({
+    question: data.question || '',
+    marks: data.marks ?? ''
+  });
   renderShorts();
   updatePaper();
 }
 
 function addLong(data = {}) {
-  longs.push({ question: data.question || '' });
+  longs.push({
+    question: data.question || '',
+    marks: data.marks ?? ''
+  });
   renderLongs();
   updatePaper();
 }
 
 function addFill(data = {}) {
-  fills.push({ question: data.question || '' });
+  fills.push({
+    question: data.question || '',
+    marks: data.marks ?? ''
+  });
   renderFills();
   updatePaper();
 }
@@ -722,7 +800,8 @@ function addFill(data = {}) {
 function addTF(data = {}) {
   tfs.push({
     statement: data.statement || '',
-    answer: data.answer || ''
+    answer: data.answer || '',
+    marks: data.marks ?? ''
   });
   renderTF();
   updatePaper();
@@ -760,6 +839,11 @@ function renderMCQs() {
         placeholder="سوال لکھیں"
         oninput="mcqs[${i}].question=this.value;updatePaper()">${escapeHTML(m.question)}</textarea>
 
+      <input class="question-marks-input" type="number" min="0"
+        placeholder="اس سوال کے نمبر"
+        value="${escapeHTML(m.marks ?? '')}"
+        oninput="mcqs[${i}].marks=this.value;updatePaper()">
+
       <div class="mcq-options">
         ${m.options.map((op, j) => `
           <input class="urdu-input"
@@ -793,6 +877,11 @@ function renderShorts() {
       <textarea class="urdu-input"
         placeholder="مختصر سوال لکھیں"
         oninput="shorts[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
+
+      <input class="question-marks-input" type="number" min="0"
+        placeholder="اس سوال کے نمبر"
+        value="${escapeHTML(o.marks ?? '')}"
+        oninput="shorts[${i}].marks=this.value;updatePaper()">
     </div>
   `).join('');
 }
@@ -808,6 +897,11 @@ function renderLongs() {
       <textarea class="urdu-input"
         placeholder="تفصیلی سوال لکھیں"
         oninput="longs[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
+
+      <input class="question-marks-input" type="number" min="0"
+        placeholder="اس سوال کے نمبر"
+        value="${escapeHTML(o.marks ?? '')}"
+        oninput="longs[${i}].marks=this.value;updatePaper()">
     </div>
   `).join('');
 }
@@ -823,6 +917,11 @@ function renderFills() {
       <textarea class="urdu-input"
         placeholder="خالی جگہ والا سوال لکھیں"
         oninput="fills[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
+
+      <input class="question-marks-input" type="number" min="0"
+        placeholder="اس سوال کے نمبر"
+        value="${escapeHTML(o.marks ?? '')}"
+        oninput="fills[${i}].marks=this.value;updatePaper()">
     </div>
   `).join('');
 }
@@ -838,6 +937,11 @@ function renderTF() {
       <textarea class="urdu-input"
         placeholder="جملہ لکھیں"
         oninput="tfs[${i}].statement=this.value;updatePaper()">${escapeHTML(o.statement)}</textarea>
+
+      <input class="question-marks-input" type="number" min="0"
+        placeholder="اس سوال کے نمبر"
+        value="${escapeHTML(o.marks ?? '')}"
+        oninput="tfs[${i}].marks=this.value;updatePaper()">
 
       <select onchange="tfs[${i}].answer=this.value;updatePaper()">
         <option value="">Correct answer</option>
@@ -907,7 +1011,9 @@ function updatePaper() {
   if (mcqs.length) {
     html += `
       <div class="paper-section" dir="${direction}">
-        <div class="paper-section-title">${w.mcq}</div>
+        <div class="paper-section-title">
+          ${sectionTitle(w.mcq, sectionMarks.mcq)}
+        </div>
         <div class="mcq-preview">
     `;
 
@@ -917,6 +1023,7 @@ function updatePaper() {
           <div class="question-text" dir="${direction}">
             <strong>${i + 1}.</strong>
             ${formatText(m.question)}
+            ${marksText(m.marks)}
           </div>
 
           <div class="mcq-options-preview">
@@ -937,7 +1044,9 @@ function updatePaper() {
   if (shorts.length) {
     html += `
       <div class="paper-section" dir="${direction}">
-        <div class="paper-section-title">${w.short}</div>
+        <div class="paper-section-title">
+          ${sectionTitle(w.short, sectionMarks.short)}
+        </div>
     `;
 
     shorts.forEach((o, i) => {
@@ -946,6 +1055,7 @@ function updatePaper() {
           <div class="q-number">${i + 1}.</div>
           <div class="question-text" dir="${direction}">
             ${formatText(o.question)}
+            ${marksText(o.marks)}
           </div>
         </div>
       `;
@@ -957,7 +1067,9 @@ function updatePaper() {
   if (longs.length) {
     html += `
       <div class="paper-section" dir="${direction}">
-        <div class="paper-section-title">${w.long}</div>
+        <div class="paper-section-title">
+          ${sectionTitle(w.long, sectionMarks.long)}
+        </div>
     `;
 
     longs.forEach((o, i) => {
@@ -966,6 +1078,7 @@ function updatePaper() {
           <div class="question-text">
             <strong>${i + 1}.</strong>
             ${formatText(o.question)}
+            ${marksText(o.marks)}
           </div>
         </div>
       `;
@@ -977,13 +1090,16 @@ function updatePaper() {
   if (fills.length) {
     html += `
       <div class="paper-section" dir="${direction}">
-        <div class="paper-section-title">${w.fill}</div>
+        <div class="paper-section-title">
+          ${sectionTitle(w.fill, sectionMarks.fill)}
+        </div>
     `;
 
     fills.forEach((o, i) => {
       html += `
         <div class="fill-row" dir="${direction}">
           ${i + 1}. ${formatText(o.question)}
+          ${marksText(o.marks)}
         </div>
       `;
     });
@@ -994,7 +1110,9 @@ function updatePaper() {
   if (tfs.length) {
     html += `
       <div class="paper-section" dir="${direction}">
-        <div class="paper-section-title">${w.tf}</div>
+        <div class="paper-section-title">
+          ${sectionTitle(w.tf, sectionMarks.tf)}
+        </div>
     `;
 
     tfs.forEach((o, i) => {
@@ -1002,6 +1120,7 @@ function updatePaper() {
         <div class="truefalse" dir="${direction}">
           <div class="question-text">
             ${i + 1}. ${formatText(o.statement)}
+            ${marksText(o.marks)}
           </div>
           <div dir="ltr">
             ☐ True &nbsp; ☐ False
@@ -1130,7 +1249,9 @@ function getFormData() {
     rollNumber: $('rollNumber').value,
     sectionName: $('sectionName').value,
     paperLanguage: $('paperLanguage').value,
-    mcqs, shorts, longs, fills, tfs, logoData
+    mcqs, shorts, longs, fills, tfs,
+    sectionMarks,
+    logoData
   };
 }
 
@@ -1153,6 +1274,30 @@ function loadFormData(d) {
   longs = d.longs || [];
   fills = d.fills || [];
   tfs = d.tfs || [];
+
+  /* Load section marks, including older saved drafts */
+  sectionMarks = {
+    mcq: '',
+    short: '',
+    long: '',
+    fill: '',
+    tf: '',
+    ...(d.sectionMarks || {})
+  };
+
+  $('mcqSectionMarks').value = sectionMarks.mcq;
+  $('shortSectionMarks').value = sectionMarks.short;
+  $('longSectionMarks').value = sectionMarks.long;
+  $('fillSectionMarks').value = sectionMarks.fill;
+  $('tfSectionMarks').value = sectionMarks.tf;
+
+  /* Older saved questions may not have individual marks */
+  mcqs = mcqs.map(o => ({...o, marks: o.marks ?? ''}));
+  shorts = shorts.map(o => ({...o, marks: o.marks ?? ''}));
+  longs = longs.map(o => ({...o, marks: o.marks ?? ''}));
+  fills = fills.map(o => ({...o, marks: o.marks ?? ''}));
+  tfs = tfs.map(o => ({...o, marks: o.marks ?? ''}));
+
   logoData = d.logoData || '';
 
   renderMCQs();
@@ -1367,7 +1512,7 @@ changeLanguage();
 updatePaper();
 renderSavedPapers();
 </script>
-  
+
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
@@ -1382,9 +1527,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-
-</body>
-</html>
 
 </body>
 </html>
