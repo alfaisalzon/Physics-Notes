@@ -10,7 +10,10 @@
 <style>
 @font-face{
 font-family:Jameel;
-src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff');
+src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
+font-weight:normal;
+font-style:normal;
+font-display:swap;
 }
 
 *{box-sizing:border-box}
@@ -483,9 +486,7 @@ font-family:Jameel,Arial,sans-serif;
 font-size:19px;
 }
 
-.math-grid button:active{
-background:#dce9ff;
-}
+.math-grid button:active{background:#dce9ff}
 
 .math-inputs{
 display:grid;
@@ -602,10 +603,7 @@ padding-bottom:30px;
 .symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-@page{
-size:A4;
-margin:0;
-}
+@page{size:A4;margin:0}
 
 @media print{
 body *{visibility:hidden!important}
@@ -641,18 +639,13 @@ tex:{
 inlineMath:[['\\(','\\)']],
 displayMath:[['\\[','\\]']]
 },
-svg:{
-fontCache:'global'
-},
-startup:{
-typeset:false
-}
+svg:{fontCache:'global'},
+startup:{typeset:false}
 };
 </script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
 </head>
 
 <body>
@@ -670,11 +663,9 @@ typeset:false
 </div>
 
 <section id="paperSection">
-
 <div class="workspace">
 
 <div class="panel">
-
 <h2>پرچے کی معلومات</h2>
 
 <div class="field">
@@ -698,68 +689,54 @@ typeset:false
 </div>
 
 <div class="form-grid">
-
 <div class="field">
 <label id="lblExam">امتحان</label>
 <input id="examName" value="ماہانہ ٹیسٹ" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblClass">جماعت</label>
 <input id="paperClass" placeholder="مثلاً 9th" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblSubject">مضمون</label>
 <input id="paperSubject" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblChapter">باب / ٹاپک</label>
 <input id="paperChapter" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblDate">تاریخ</label>
 <input id="paperDate" type="date" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblTime">وقت</label>
 <input id="paperTime" value="2 Hours" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblMarks">کل نمبر</label>
 <input id="totalMarks" type="number" value="50" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblTeacher">استاد</label>
 <input id="teacherName" value="Sir Rana Faisal" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblStudent">طالب علم کا نام</label>
 <input id="studentName" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblRoll">رول نمبر</label>
 <input id="rollNumber" oninput="updatePaper()">
 </div>
-
 <div class="field">
 <label id="lblSection">سیکشن</label>
 <input id="sectionName" oninput="updatePaper()">
 </div>
-
 </div>
 
 <h3>Math Symbols / ریاضی کی علامات</h3>
 <button class="btn blue" onclick="openMath()">Open Math Formula Editor</button>
-
-<!-- MCQs -->
 
 <div class="section-box">
 <div class="section-head">
@@ -773,8 +750,6 @@ typeset:false
 <div class="items" id="mcqItems"></div>
 </div>
 
-<!-- Short Questions -->
-
 <div class="section-box">
 <div class="section-head">
 <h3>Short Questions</h3>
@@ -786,8 +761,6 @@ typeset:false
 </div>
 <div class="items" id="shortItems"></div>
 </div>
-
-<!-- Long Questions -->
 
 <div class="section-box">
 <div class="section-head">
@@ -801,8 +774,6 @@ typeset:false
 <div class="items" id="longItems"></div>
 </div>
 
-<!-- Fill Blanks -->
-
 <div class="section-box">
 <div class="section-head">
 <h3>Fill in the Blanks</h3>
@@ -814,8 +785,6 @@ typeset:false
 </div>
 <div class="items" id="fillItems"></div>
 </div>
-
-<!-- True False -->
 
 <div class="section-box">
 <div class="section-head">
@@ -835,10 +804,7 @@ typeset:false
 <button class="btn green" onclick="saveDraft()">Save Draft</button>
 <button class="btn gray" onclick="loadDraft()">Load Draft</button>
 <button class="btn red" onclick="clearAll()">Clear Questions</button>
-
 </div>
-
-<!-- Preview -->
 
 <div class="panel preview-panel">
 <h2>Paper Preview</h2>
@@ -964,8 +930,8 @@ typeset:false
 <div class="math-heading">موازنہ اور دیگر علامات</div>
 
 <div class="symbol-grid">
-<button onclick="insertSymbol('<')">< کم</button>
-<button onclick="insertSymbol('>')">> زیادہ</button>
+<button onclick="insertSymbol('<')">&lt; کم</button>
+<button onclick="insertSymbol('>')">&gt; زیادہ</button>
 <button onclick="insertSymbol('≤')">≤ چھوٹا یا برابر</button>
 <button onclick="insertSymbol('≥')">≥ بڑا یا برابر</button>
 <button onclick="insertSymbol('∴')">∴ لہٰذا</button>
@@ -1016,6 +982,7 @@ let editingPaperId=null;
 let lastTarget=null;
 let mathType='fraction';
 let mathRenderNumber=0;
+let typesetQueue=Promise.resolve();
 
 let sectionMarks={
 mcq:'',
@@ -1094,9 +1061,6 @@ return v===undefined||v===null||String(v).trim()===''
 function sectionTitle(t,v){
 return t+marksText(v);
 }
-
-/* Only question fields are remembered.
-   Math editor fields will never replace the selected question field. */
 
 function rememberTarget(el){
 if(el && el.classList && el.classList.contains('question-input')){
@@ -1320,20 +1284,22 @@ oninput="tfs[${i}].marks=this.value;updatePaper()">
 async function waitForMathJax(){
 let tries=0;
 
-while(tries<100){
+while(tries<150){
 if(window.MathJax && MathJax.startup && MathJax.tex2svgPromise){
 try{
 await MathJax.startup.promise;
 return true;
 }catch(e){}
 }
+
 await new Promise(resolve=>setTimeout(resolve,100));
 tries++;
 }
+
 return false;
 }
 
-/* Render a formula as a real mathematical expression */
+/* Formula Preview */
 
 async function renderFormulaPreview(){
 const preview=$('mathPreview');
@@ -1347,7 +1313,7 @@ const ready=await waitForMathJax();
 if(renderId!==mathRenderNumber)return;
 
 if(!ready){
-preview.textContent='فارمولہ دکھانے کے لیے انٹرنیٹ سے MathJax لوڈ کریں۔';
+preview.textContent='فارمولہ دکھانے کے لیے MathJax لوڈ نہیں ہوا۔ انٹرنیٹ آن کرکے دوبارہ کوشش کریں۔';
 return;
 }
 
@@ -1377,7 +1343,10 @@ const alignment=lang()==='en'?'left':'right';
 let dateText=get('paperDate');
 
 if(dateText){
-dateText=new Date(dateText+'T00:00:00').toLocaleDateString('en-GB');
+const dateParts=dateText.split('-');
+dateText=dateParts.length===3
+?dateParts[2]+'/'+dateParts[1]+'/'+dateParts[0]
+:dateText;
 }
 
 let html=`
@@ -1580,18 +1549,26 @@ logoData?'url("'+logoData+'")':'none'
 typesetPaper();
 }
 
-/* Typeset Math in Paper Preview */
+/* Serialize MathJax typesetting */
 
-async function typesetPaper(){
+function typesetPaper(){
+typesetQueue=typesetQueue.then(async()=>{
 const ready=await waitForMathJax();
+
 if(!ready)return;
 
 try{
-MathJax.typesetClear([$ ('paperPreview')]);
-await MathJax.typesetPromise([$ ('paperPreview')]);
+const paper=$('paperPreview');
+
+MathJax.typesetClear([paper]);
+await MathJax.typesetPromise([paper]);
+
 }catch(e){
 console.error('Paper MathJax error:',e);
 }
+});
+
+return typesetQueue;
 }
 
 /* Language */
@@ -1626,7 +1603,7 @@ updatePaper();
 /* MATH EDITOR */
 
 function openMath(){
-if(!lastTarget){
+if(!lastTarget || !document.body.contains(lastTarget)){
 alert('پہلے سوال لکھنے والے خانے میں کلک کریں، پھر Math Editor کھولیں۔');
 return;
 }
@@ -1700,8 +1677,6 @@ return '{'+a+'}^{'+b+'}';
 return a;
 }
 
-/* Update Formula on Typing */
-
 $('mathA').addEventListener('input',renderFormulaPreview);
 $('mathB').addEventListener('input',renderFormulaPreview);
 
@@ -1733,12 +1708,7 @@ insertIntoTarget(symbol);
 function insertIntoTarget(value){
 const target=lastTarget;
 
-if(!target)return;
-
-if(!document.body.contains(target)){
-lastTarget=null;
-return;
-}
+if(!target || !document.body.contains(target))return;
 
 const start=target.selectionStart??target.value.length;
 const end=target.selectionEnd??target.value.length;
@@ -1752,13 +1722,12 @@ oldValue.substring(end);
 target.focus();
 
 const newPosition=start+value.length;
-
 target.setSelectionRange(newPosition,newPosition);
 
 target.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
-/* Keep cursor target when tapping popup buttons */
+/* Preserve question cursor while tapping Math Editor */
 
 document.addEventListener('pointerdown',function(e){
 if(e.target.closest('.math-box button')){
@@ -2043,11 +2012,26 @@ renderSavedPapers();
 }
 }
 
-/* Print */
+/* Print: Wait for fonts and MathJax */
 
-function printDocument(){
+async function printDocument(){
 updatePaper();
+
+try{
+if(document.fonts && document.fonts.ready){
+await document.fonts.ready;
+}
+
+await typesetPaper();
+
+setTimeout(()=>{
 window.print();
+},150);
+
+}catch(e){
+console.error('Print preparation error:',e);
+window.print();
+}
 }
 
 /* Download PNG */
@@ -2137,6 +2121,20 @@ changeLanguage();
 updatePaper();
 renderSavedPapers();
 
+/* Restore automatic draft if available */
+
+try{
+const autoData=localStorage.getItem('risenPaperMakerAutoSave');
+
+if(autoData){
+const parsed=JSON.parse(autoData);
+if(parsed && parsed.paperLanguage){
+loadFormData(parsed);
+}
+}
+}catch(e){
+console.log('Auto restore skipped:',e);
+}
 </script>
 
 <!-- Service Worker -->
@@ -2145,11 +2143,13 @@ renderSavedPapers();
 if('serviceWorker' in navigator){
 window.addEventListener('load',function(){
 navigator.serviceWorker.register('./service-worker.js')
-.then(r=>{
+.then(registration=>{
 console.log('Risen Paper Offline Ready');
-r.update();
+registration.update();
 })
-.catch(e=>console.error('Offline Error:',e));
+.catch(error=>{
+console.error('Offline Error:',error);
+});
 });
 }
 </script>
