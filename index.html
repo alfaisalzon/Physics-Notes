@@ -9,7 +9,7 @@
 
 <style>
 @font-face{
-font-family:Jameel;
+font-family:'Jameel';
 src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
 font-weight:normal;
 font-style:normal;
@@ -22,10 +22,13 @@ body{
 margin:0;
 background:#f2f5fa;
 color:#172033;
-font-family:Jameel,Arial,sans-serif;
+font-family:'Jameel',Arial,sans-serif;
 }
 
-input,select,textarea,button{font-family:Arial,sans-serif}
+input,select,textarea,button{
+font-family:'Jameel',Arial,sans-serif;
+}
+
 button{cursor:pointer}
 
 .topbar{
@@ -116,7 +119,7 @@ width:100%;
 padding:10px;
 border:1px solid #cbd5e1;
 border-radius:7px;
-font-size:15px;
+font-size:16px;
 }
 
 textarea{
@@ -125,10 +128,10 @@ resize:vertical;
 }
 
 .urdu-input{
-font-family:Jameel,serif!important;
+font-family:'Jameel',Arial,sans-serif!important;
 direction:rtl;
 text-align:right;
-font-size:18px;
+font-size:19px;
 }
 
 .section-box{
@@ -208,7 +211,7 @@ margin:auto;
 padding:12mm;
 position:relative;
 color:#111;
-font-family:Jameel,Arial,sans-serif;
+font-family:'Jameel',Arial,sans-serif;
 box-shadow:0 3px 15px #0002;
 isolation:isolate;
 }
@@ -482,7 +485,7 @@ padding:10px;
 border:1px solid #ccd5e3;
 background:#f5f7fb;
 border-radius:9px;
-font-family:Jameel,Arial,sans-serif;
+font-family:'Jameel',Arial,sans-serif;
 font-size:19px;
 }
 
@@ -518,9 +521,7 @@ direction:ltr;
 overflow-x:auto;
 }
 
-.math-preview mjx-container{
-max-width:100%;
-}
+.math-preview mjx-container{max-width:100%}
 
 .math-modal-actions{
 display:flex;
@@ -532,7 +533,7 @@ margin-top:14px;
 .math-modal-actions button{
 flex:1;
 min-height:48px;
-font-family:Jameel,Arial,sans-serif;
+font-family:'Jameel',Arial,sans-serif;
 font-size:17px;
 }
 
@@ -562,7 +563,7 @@ border-top:2px solid #111;
 margin:2px 0;
 }
 
-.fraction-label{font-family:Jameel,Arial,sans-serif}
+.fraction-label{font-family:'Jameel',Arial,sans-serif}
 
 .symbol-grid{
 display:grid;
@@ -576,7 +577,7 @@ border:1px solid #ccd5e3;
 background:#f5f7fb;
 border-radius:8px;
 font-size:22px;
-font-family:Jameel,Arial,sans-serif;
+font-family:'Jameel',Arial,sans-serif;
 }
 
 @media(max-width:950px){
@@ -828,8 +829,6 @@ startup:{typeset:false}
 
 </main>
 
-<!-- MATH FORMULA POPUP -->
-
 <div class="math-modal" id="mathModal">
 <div class="math-box">
 
@@ -867,7 +866,6 @@ startup:{typeset:false}
 <div class="math-heading">کسری علامات</div>
 
 <div class="math-grid">
-
 <button class="fraction-button" onclick="insertPresetFraction(1,2)">
 <span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>2</span></span>
 <span class="fraction-label">آدھا</span>
@@ -907,7 +905,6 @@ startup:{typeset:false}
 <span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>8</span></span>
 <span class="fraction-label">ایک آٹھواں</span>
 </button>
-
 </div>
 
 <div class="math-heading">بنیادی ریاضی کی علامات</div>
@@ -1559,10 +1556,8 @@ if(!ready)return;
 
 try{
 const paper=$('paperPreview');
-
 MathJax.typesetClear([paper]);
 await MathJax.typesetPromise([paper]);
-
 }catch(e){
 console.error('Paper MathJax error:',e);
 }
@@ -1756,10 +1751,8 @@ const reader=new FileReader();
 
 reader.onload=e=>{
 logoData=e.target.result;
-
 $('logoStatus').textContent=
 'آپ کا لوگو اپلوڈ ہوگیا ہے۔ اب ہر صفحے پر Watermark نظر آئے گا۔';
-
 updatePaper();
 autoSave();
 };
@@ -1794,11 +1787,7 @@ studentName:$('studentName').value,
 rollNumber:$('rollNumber').value,
 sectionName:$('sectionName').value,
 paperLanguage:$('paperLanguage').value,
-mcqs,
-shorts,
-longs,
-fills,
-tfs,
+mcqs,shorts,longs,fills,tfs,
 sectionMarks,
 logoData
 };
@@ -2136,8 +2125,6 @@ loadFormData(parsed);
 console.log('Auto restore skipped:',e);
 }
 </script>
-
-<!-- Service Worker -->
 
 <script>
 if('serviceWorker' in navigator){
