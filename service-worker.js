@@ -1,38 +1,40 @@
 
-const CACHE_NAME = "risen-paper-v4";
+const CACHE_NAME = "risen-paper-v6";
 
-const REQUIRED_FILES = [
+const FONT_URL =
+  "https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff";
+
+const APP_FILES = [
   "./",
-  "./index.html"
-];
-
-const OPTIONAL_FILES = [
+  "./index.html",
   "./manifest.json",
-  "./logo.png",
   "./file_000000007574821088b2eb83486c4b24.png"
 ];
-
-const APP_URL = new URL("./index.html", self.registration.scope).href;
 
 self.addEventListener("install", event => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
 
-      // ضروری فائلیں محفوظ کریں
-      for (const file of REQUIRED_FILES) {
-        const url = new URL(file, self.registration.scope).href;
-        await cache.add(url);
+      // App ki zaroori files
+      for (const file of APP_FILES) {
+        try {
+          await cache.add(file);
+        } catch (error) {
+          console.log("File not cached:", file);
+        }
       }
 
-      // اضافی فائلیں موجود ہوں تو محفوظ کریں
-      for (const file of OPTIONAL_FILES) {
-        try {
-          const url = new URL(file, self.registration.scope).href;
-          await cache.add(url);
-        } catch (error) {
-          console.log("Optional file skipped:", file);
+      // Jameel Noori Nastaleeq font
+      try {
+        const response = await fetch(FONT_URL);
+
+        if (response.ok) {
+          await cache.put(FONT_URL, response.clone());
+          console.log("Jameel font saved offline");
         }
+      } catch (error) {
+        console.log("Font download failed:", error);
       }
 
       await self.skipWaiting();
@@ -66,7 +68,32 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // صفحہ کھولنے کے لیے
+  // Jameel font: cache first
+  if (url.href === FONT_URL) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const savedFont = await cache.match(FONT_URL);
+
+        if (savedFont) return savedFont;
+
+        try {
+          const response = await fetch(request);
+
+          if (response.ok) {
+            await cache.put(FONT_URL, response.clone());
+          }
+
+          return response;
+        } catch (error) {
+          return new Response("", { status: 503 });
+        }
+      })()
+    );
+    return;
+  }
+
+  // Website page
   if (request.mode === "navigate") {
     event.respondWith(
       (async () => {
@@ -75,21 +102,17 @@ self.addEventListener("fetch", event => {
 
           if (response.ok) {
             const cache = await caches.open(CACHE_NAME);
-            await cache.put(APP_URL, response.clone());
+            await cache.put("./index.html", response.clone());
           }
 
           return response;
         } catch (error) {
-          const cached =
-            await caches.match(APP_URL) ||
-            await caches.match(new URL("./", self.registration.scope).href);
-
-          return cached || new Response(
-            "Offline page available nahi hai. Pehle internet ke sath app open karein.",
-            {
-              status: 503,
-              headers: { "Content-Type": "text/plain; charset=utf-8" }
-            }
+          return (
+            await caches.match("./index.html") ||
+            await caches.match("./") ||
+            new Response("Offline page not available", {
+              status: 503
+            })
           );
         }
       })()
@@ -97,12 +120,12 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // باقی فائلوں کے لیے
+  // Other files
   event.respondWith(
     (async () => {
-      const cached = await caches.match(request);
+      const saved = await caches.match(request);
 
-      if (cached) return cached;
+      if (saved) return saved;
 
       try {
         const response = await fetch(request);
