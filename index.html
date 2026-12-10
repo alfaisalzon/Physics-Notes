@@ -28,7 +28,7 @@ button{cursor:pointer}
 .tab{flex:1;padding:12px;border:0;border-radius:8px;background:#e1e8f3;font-weight:bold;font-size:16px}
 .tab.active{background:#1457d9;color:white}
 .workspace{display:grid;grid-template-columns:minmax(300px,480px) minmax(0,1fr);gap:15px;align-items:start}
-.panel{background:white;padding:16px;border-radius:12px;box-shadow:0 3px 14px #00000012;margin-bottom:15px}
+.panel{background:white;padding:16px;border-radius:12px;box-shadow:0 3px 14px #00000012;margin-bottom:15px;min-width:0}
 .panel h2{font-size:21px;color:#0b3d91;margin-top:0}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field{margin-bottom:10px}
@@ -44,19 +44,15 @@ textarea{min-height:65px;resize:vertical}
 .item{border:1px solid #dce2ec;padding:10px;border-radius:8px;margin-bottom:9px}
 .item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
 .mcq-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
-.math-toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 16px}
-.math-toolbar button{padding:10px 3px;border:1px solid #cbd5e1;background:white;border-radius:6px;font-size:19px;min-height:45px}
-.math-toolbar button:active{background:#dce9ff}
-.math-heading{margin-top:20px;color:#0b3d91}
-.math-note{font-size:13px;color:#555;margin:5px 0}
 .section-marks-control{display:flex;align-items:center;gap:5px;font-size:13px}
 .section-marks-input{width:75px;padding:7px}
 .question-marks-input{width:90px;padding:7px;margin-top:8px}
+.hidden{display:none!important}
 
-/* A4 */
+/* Paper */
 .paper-stage{background:#dce2eb;padding:12px;overflow:auto;border-radius:9px}
 .a4{width:210mm;min-height:297mm;background:white;margin:auto;padding:12mm;position:relative;color:#111;font-family:Jameel,Arial,sans-serif;box-shadow:0 3px 15px #0002;isolation:isolate}
-.a4:before{content:"";position:absolute;inset:0;background-image:var(--watermark);background-repeat:no-repeat;background-position:center center;background-size:125mm 125mm;opacity:.09;pointer-events:none;z-index:0}
+.a4:before{content:"";position:absolute;inset:0;background-image:var(--watermark);background-repeat:no-repeat;background-position:center;background-size:125mm 125mm;opacity:.09;pointer-events:none;z-index:0}
 .a4>*{position:relative;z-index:1}
 .paper-header{border:2px solid #111;text-align:center;padding:7px;margin-bottom:0}
 .preview-school{font-family:Arial;font-size:23px;font-weight:900;direction:ltr;padding:4px;overflow-wrap:anywhere}
@@ -79,35 +75,44 @@ textarea{min-height:65px;resize:vertical}
 .fill-row{margin-bottom:8px;line-height:1.8;text-align:start;overflow-wrap:anywhere}
 .truefalse{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px;line-height:1.8}
 .paper-footer{margin-top:35px;border-top:1px solid #555;padding-top:8px;display:flex;justify-content:space-between;gap:12px;font-family:Arial;font-size:11px}
-.hidden{display:none!important}
 .saved-card{background:white;border:1px solid #d7deea;padding:13px;border-radius:9px;margin-bottom:10px}
 
-/* Math editor */
-.math-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;align-items:center;justify-content:center;padding:0}
-.math-box{background:white;width:100%;height:100%;max-width:700px;max-height:100%;overflow-y:auto;border-radius:0;padding:16px 16px 35px}
+/* Math popup: all symbols are inside this popup only */
+.math-modal{
+display:none;position:fixed!important;inset:0!important;
+width:100vw!important;height:100vh!important;height:100dvh!important;
+background:rgba(0,0,0,.88);z-index:999999!important;
+align-items:stretch;justify-content:center;padding:0!important;overflow:hidden
+}
+.math-box{
+background:white;width:100%;height:100%;max-width:760px;max-height:100%;
+overflow-y:auto;overflow-x:hidden;border-radius:0;padding:16px 14px 40px;
+}
 .math-box h2{color:#1457d9;margin:5px 0 12px;font-size:23px}
-.math-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.math-grid button{min-height:50px;padding:10px;border:1px solid #ccd5e3;background:#f5f8fc;border-radius:8px;font-size:19px}
+.math-close{position:sticky;top:0;float:left;border:0;background:#d93636;color:white;border-radius:7px;padding:9px 14px;font-size:17px;z-index:5}
+.math-help{font-size:14px;color:#555;line-height:1.8;clear:both}
+.math-subtitle{margin:18px 0 8px;padding:8px;background:#eef4ff;border-radius:7px;color:#0b3d91}
+.math-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.math-grid button{min-height:54px;padding:8px 5px;border:1px solid #ccd5e3;background:#f5f8fc;border-radius:8px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.math-grid button:active{background:#dce9ff}
 .math-inputs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .math-inputs input{min-width:0;height:48px;text-align:center;font-size:18px}
-.math-preview{padding:15px;background:#eef4ff;border:1px solid #cbdaf5;border-radius:8px;margin:12px 0;min-height:65px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;direction:ltr;overflow-x:auto}
+.math-preview{padding:15px;background:#eef4ff;border:1px solid #cbdaf5;border-radius:8px;margin:12px 0;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;direction:ltr;overflow-x:auto}
 .math-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .math-modal-actions button{flex:1;min-height:46px}
-.math-close{position:sticky;top:0;float:left;border:0;background:#d93636;color:white;border-radius:7px;padding:8px 14px;font-size:17px;z-index:2}
-.math-help{font-size:14px;color:#555;line-height:1.8}
+.fraction-symbol{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;direction:ltr;line-height:1.1;min-width:25px;font-family:Arial,sans-serif;font-size:18px}
+.fraction-symbol .numerator{border-bottom:1.5px solid #111;padding:0 6px 3px;min-width:25px;text-align:center}
+.fraction-symbol .denominator{padding:3px 6px 0;min-width:25px;text-align:center}
+.math-preview .fraction-symbol{font-size:27px}
+.math-symbol{font-family:Arial,sans-serif;font-size:22px;direction:ltr}
 @media(max-width:950px){.workspace{grid-template-columns:1fr}}
 @media(max-width:600px){
-.main{padding:8px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.tabs{flex-direction:column}
-.mcq-options{grid-template-columns:1fr}
-.paper-stage{padding:4px}
-.math-modal{padding:0}
-.math-box{width:100%;height:100%;max-width:none;max-height:none;padding:14px 14px 30px}
-.math-grid button{font-size:17px;min-height:50px}
+.main{padding:8px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+.tabs{flex-direction:column}.mcq-options{grid-template-columns:1fr}
+.paper-stage{padding:4px}.math-box{width:100vw;height:100dvh;max-width:none;padding:14px 12px 35px}
+.math-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.math-grid button{font-size:16px;min-height:54px}
 .math-preview{font-size:21px}
-.math-toolbar{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @page{size:A4;margin:0}
 @media print{
@@ -181,61 +186,12 @@ startup:{typeset:false}
 <div class="field"><label id="lblSection">سیکشن</label><input id="sectionName" oninput="updatePaper()"></div>
 </div>
 
-<h3 class="math-heading">Math Symbols / ریاضی کی علامات</h3>
-<div class="math-note">علامت پر کلک کرکے اسے سوال میں شامل کریں۔</div>
-
-<div class="math-toolbar" id="mainMathToolbar">
-<button type="button" onclick="insertSymbol('²')">x²</button>
-<button type="button" onclick="insertSymbol('³')">x³</button>
-<button type="button" onclick="insertSymbol('⁴')">x⁴</button>
-<button type="button" onclick="insertSymbol('√')">√</button>
-<button type="button" onclick="insertSymbol('∛')">∛</button>
-<button type="button" onclick="insertSymbol('π')">π</button>
-<button type="button" onclick="insertSymbol('θ')">θ</button>
-<button type="button" onclick="insertSymbol('∞')">∞</button>
-<button type="button" onclick="insertSymbol('∑')">∑</button>
-<button type="button" onclick="insertSymbol('∫')">∫</button>
-<button type="button" onclick="insertSymbol('±')">±</button>
-<button type="button" onclick="insertSymbol('∓')">∓</button>
-<button type="button" onclick="insertSymbol('÷')">÷</button>
-<button type="button" onclick="insertSymbol('×')">×</button>
-<button type="button" onclick="insertSymbol('−')">−</button>
-<button type="button" onclick="insertSymbol('≠')">≠</button>
-<button type="button" onclick="insertSymbol('≤')">≤</button>
-<button type="button" onclick="insertSymbol('≥')">≥</button>
-<button type="button" onclick="insertSymbol('≈')">≈</button>
-<button type="button" onclick="insertSymbol('=')">=</button>
-<button type="button" onclick="insertSymbol('≡')">≡</button>
-<button type="button" onclick="insertSymbol('°')">°</button>
-<button type="button" onclick="insertSymbol('∠')">∠</button>
-<button type="button" onclick="insertSymbol('∈')">∈</button>
-<button type="button" onclick="insertSymbol('∉')">∉</button>
-<button type="button" onclick="insertSymbol('∴')">∴</button>
-<button type="button" onclick="insertSymbol('∵')">∵</button>
-<button type="button" onclick="insertSymbol('½')">½</button>
-<button type="button" onclick="insertSymbol('⅓')">⅓</button>
-<button type="button" onclick="insertSymbol('⅔')">⅔</button>
-<button type="button" onclick="insertSymbol('¼')">¼</button>
-<button type="button" onclick="insertSymbol('¾')">¾</button>
-<button type="button" onclick="insertSymbol('⅕')">⅕</button>
-<button type="button" onclick="insertSymbol('⅖')">⅖</button>
-<button type="button" onclick="insertSymbol('⅗')">⅗</button>
-<button type="button" onclick="insertSymbol('⅘')">⅘</button>
-<button type="button" onclick="insertSymbol('⅙')">⅙</button>
-<button type="button" onclick="insertSymbol('⅚')">⅚</button>
-<button type="button" onclick="insertSymbol('⅛')">⅛</button>
-<button type="button" onclick="insertSymbol('⅜')">⅜</button>
-<button type="button" onclick="insertSymbol('⅝')">⅝</button>
-<button type="button" onclick="insertSymbol('⅞')">⅞</button>
-<button type="button" onclick="insertSymbol('∩')">∩</button>
-<button type="button" onclick="insertSymbol('∪')">∪</button>
-<button type="button" onclick="insertSymbol('⊂')">⊂</button>
-<button type="button" onclick="insertSymbol('⊆')">⊆</button>
-<button type="button" onclick="insertSymbol('∝')">∝</button>
-<button type="button" onclick="insertSymbol('∅')">∅</button>
+<!-- Main page has only the popup opener; no symbol row here -->
+<div class="field">
+<button class="btn blue" style="width:100%;padding:13px" onclick="openMath()">
+ریاضی کی علامات / Math Symbols
+</button>
 </div>
-
-<button class="btn blue" onclick="openMath()">کسر، جذر اور طاقت بنائیں</button>
 
 <div class="section-box">
 <div class="section-head">
@@ -293,25 +249,31 @@ startup:{typeset:false}
 <h2>Paper Preview</h2>
 <button class="btn blue" onclick="printDocument()">Print / PDF</button>
 <button class="btn green" onclick="downloadPaper()">Download PNG</button>
-<div class="paper-stage"><div class="a4" id="paperPreview"></div></div>
+<div class="paper-stage">
+<div class="a4" id="paperPreview"></div>
+</div>
 </div>
 </div>
 </section>
 
 <section id="savedSection" class="hidden">
-<div class="panel"><h2>Saved Papers</h2><div id="savedPapersList"></div></div>
+<div class="panel">
+<h2>Saved Papers</h2>
+<div id="savedPapersList"></div>
+</div>
 </section>
 </main>
 
+<!-- ALL MATH SYMBOLS ARE INSIDE THIS POPUP -->
 <div class="math-modal" id="mathModal">
 <div class="math-box">
 <button class="math-close" onclick="closeMath()">✕ بند کریں</button>
 <h2>Math Formula Editor</h2>
-<p class="math-help">کسر، جذر، مکعب جذر یا طاقت منتخب کرکے فارمولہ بنائیں۔</p>
+<p class="math-help">مطلوبہ فارمولا یا ریاضی کی علامت منتخب کریں۔ منتخب علامت سوال میں شامل ہو جائے گی۔</p>
 
+<h3 class="math-subtitle">فارمولے بنائیں</h3>
 <div class="math-grid">
-<button onclick="setMathType('fraction')">کسر a/b</button>
-<button onclick="setMathType('mixed')">مخلوط کسر</button>
+<button onclick="setMathType('fraction')">کسر بنائیں ½</button>
 <button onclick="setMathType('root')">مربع جذر √</button>
 <button onclick="setMathType('cubeRoot')">مکعب جذر ∛</button>
 <button onclick="setMathType('power')">طاقت x²</button>
@@ -327,24 +289,68 @@ startup:{typeset:false}
 <button class="btn gray" onclick="closeMath()">بند کریں</button>
 </div>
 
-<hr>
-<h3>کسر کی عام علامات</h3>
+<h3 class="math-subtitle">کسر کی علامات</h3>
 <div class="math-grid">
-<button onclick="insertSymbol('½')">½ نصف</button>
-<button onclick="insertSymbol('⅓')">⅓ ایک تہائی</button>
-<button onclick="insertSymbol('⅔')">⅔ دو تہائی</button>
-<button onclick="insertSymbol('¼')">¼ چوتھائی</button>
-<button onclick="insertSymbol('¾')">¾ تین چوتھائی</button>
-<button onclick="insertSymbol('⅕')">⅕ ایک پانچواں</button>
-<button onclick="insertSymbol('⅖')">⅖ دو پانچواں</button>
-<button onclick="insertSymbol('⅗')">⅗ تین پانچواں</button>
-<button onclick="insertSymbol('⅘')">⅘ چار پانچواں</button>
-<button onclick="insertSymbol('⅙')">⅙ ایک چھٹا</button>
-<button onclick="insertSymbol('⅚')">⅚ پانچ چھٹا</button>
-<button onclick="insertSymbol('⅛')">⅛ ایک آٹھواں</button>
-<button onclick="insertSymbol('⅜')">⅜ تین آٹھواں</button>
-<button onclick="insertSymbol('⅝')">⅝ پانچ آٹھواں</button>
-<button onclick="insertSymbol('⅞')">⅞ سات آٹھواں</button>
+<button onclick="insertMathFraction('1','2')"><span class="fraction-symbol"><span class="numerator">1</span><span class="denominator">2</span></span> نصف</button>
+<button onclick="insertMathFraction('1','3')"><span class="fraction-symbol"><span class="numerator">1</span><span class="denominator">3</span></span> ایک تہائی</button>
+<button onclick="insertMathFraction('2','3')"><span class="fraction-symbol"><span class="numerator">2</span><span class="denominator">3</span></span> دو تہائی</button>
+<button onclick="insertMathFraction('1','4')"><span class="fraction-symbol"><span class="numerator">1</span><span class="denominator">4</span></span> چوتھائی</button>
+<button onclick="insertMathFraction('3','4')"><span class="fraction-symbol"><span class="numerator">3</span><span class="denominator">4</span></span> تین چوتھائی</button>
+<button onclick="insertMathFraction('1','5')"><span class="fraction-symbol"><span class="numerator">1</span><span class="denominator">5</span></span> ایک پانچواں</button>
+<button onclick="insertMathFraction('1','6')"><span class="fraction-symbol"><span class="numerator">1</span><span class="denominator">6</span></span> ایک چھٹا</button>
+<button onclick="insertMathFraction('1','8')"><span class="fraction-symbol"><span class="numerator">1</span><span class="denominator">8</span></span> ایک آٹھواں</button>
+</div>
+
+<h3 class="math-subtitle">بنیادی ریاضی کی علامات</h3>
+<div class="math-grid">
+<button onclick="insertSymbol('+')"><span class="math-symbol">+</span> جمع</button>
+<button onclick="insertSymbol('−')"><span class="math-symbol">−</span> تفریق</button>
+<button onclick="insertSymbol('×')"><span class="math-symbol">×</span> ضرب</button>
+<button onclick="insertSymbol('÷')"><span class="math-symbol">÷</span> تقسیم</button>
+<button onclick="insertSymbol('=')"><span class="math-symbol">=</span> برابر</button>
+<button onclick="insertSymbol('≠')"><span class="math-symbol">≠</span> برابر نہیں</button>
+<button onclick="insertSymbol('±')"><span class="math-symbol">±</span> جمع تفریق</button>
+<button onclick="insertSymbol('%')"><span class="math-symbol">%</span> فیصد</button>
+<button onclick="insertSymbol('√')"><span class="math-symbol">√</span> جذر</button>
+<button onclick="insertSymbol('∛')"><span class="math-symbol">∛</span> مکعب جذر</button>
+<button onclick="insertSymbol('²')"><span class="math-symbol">x²</span> مربع</button>
+<button onclick="insertSymbol('³')"><span class="math-symbol">x³</span> مکعب</button>
+<button onclick="insertSymbol('≤')"><span class="math-symbol">≤</span> چھوٹا یا برابر</button>
+<button onclick="insertSymbol('≥')"><span class="math-symbol">≥</span> بڑا یا برابر</button>
+<button onclick="insertSymbol('≈')"><span class="math-symbol">≈</span> تقریباً برابر</button>
+<button onclick="insertSymbol('≡')"><span class="math-symbol">≡</span> مماثل</button>
+</div>
+
+<h3 class="math-subtitle">اعلیٰ ریاضی کی علامات</h3>
+<div class="math-grid">
+<button onclick="insertSymbol('π')"><span class="math-symbol">π</span> پائی</button>
+<button onclick="insertSymbol('θ')"><span class="math-symbol">θ</span> تھیٹا</button>
+<button onclick="insertSymbol('∞')"><span class="math-symbol">∞</span> لامحدود</button>
+<button onclick="insertSymbol('∑')"><span class="math-symbol">∑</span> مجموعہ</button>
+<button onclick="insertSymbol('∫')"><span class="math-symbol">∫</span> انٹیگرل</button>
+<button onclick="insertSymbol('∠')"><span class="math-symbol">∠</span> زاویہ</button>
+<button onclick="insertSymbol('°')"><span class="math-symbol">°</span> ڈگری</button>
+<button onclick="insertSymbol('∈')"><span class="math-symbol">∈</span> رکن ہے</button>
+<button onclick="insertSymbol('∉')"><span class="math-symbol">∉</span> رکن نہیں</button>
+<button onclick="insertSymbol('∴')"><span class="math-symbol">∴</span> لہٰذا</button>
+<button onclick="insertSymbol('∵')"><span class="math-symbol">∵</span> کیونکہ</button>
+<button onclick="insertSymbol('∝')"><span class="math-symbol">∝</span> متناسب</button>
+<button onclick="insertSymbol('∩')"><span class="math-symbol">∩</span> اشتراک</button>
+<button onclick="insertSymbol('∪')"><span class="math-symbol">∪</span> اتحاد</button>
+<button onclick="insertSymbol('⊂')"><span class="math-symbol">⊂</span> ذیلی مجموعہ</button>
+<button onclick="insertSymbol('⊆')"><span class="math-symbol">⊆</span> ذیلی یا برابر</button>
+</div>
+
+<h3 class="math-subtitle">مزید علامات</h3>
+<div class="math-grid">
+<button onclick="insertSymbol('!')"><span class="math-symbol">!</span> فیکٹوریل</button>
+<button onclick="insertSymbol('|')"><span class="math-symbol">| |</span> مطلق قیمت</button>
+<button onclick="insertSymbol('∅')"><span class="math-symbol">∅</span> خالی مجموعہ</button>
+<button onclick="insertSymbol('→')"><span class="math-symbol">→</span> تیر</button>
+<button onclick="insertSymbol('↔')"><span class="math-symbol">↔</span> دو طرفہ تیر</button>
+<button onclick="insertSymbol('∇')"><span class="math-symbol">∇</span> نابلہ</button>
+<button onclick="insertSymbol('∂')"><span class="math-symbol">∂</span> جزوی تفاضل</button>
+<button onclick="insertSymbol('∆')"><span class="math-symbol">∆</span> ڈیلٹا</button>
 </div>
 </div>
 </div>
@@ -352,7 +358,7 @@ startup:{typeset:false}
 <script>
 const $=id=>document.getElementById(id);
 let mcqs=[],shorts=[],longs=[],fills=[],tfs=[];
-let logoData='',editingPaperId=null,lastTarget=null,mathType='fraction';
+let logoData='',lastTarget=null,mathType='fraction';
 let sectionMarks={mcq:'',short:'',long:'',fill:'',tf:''};
 
 const words={
@@ -361,19 +367,17 @@ en:{exam:'Exam',cls:'Class',subject:'Subject',chapter:'Chapter / Topic',date:'Da
 };
 function lang(){return $('paperLanguage').value==='en'?'en':'ur'}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function formatText(v){let s=escapeHTML(v).replace(/\n/g,'<br>');return s.replace(/\\\(([\s\S]*?)\\\)/g,(_,f)=>'<span class="math-formula">\\('+f+'\\)</span>')}
+function formatText(v){
+let s=escapeHTML(v).replace(/\n/g,'<br>');
+return s.replace(/\\\(([\s\S]*?)\\\)/g,(_,f)=>'<span class="math-formula">\\('+f+'\\)</span>');
+}
 function marksText(v){return v===undefined||v===null||String(v).trim()===''?'':` (${escapeHTML(v)})`}
 function sectionTitle(t,v){return t+marksText(v)}
 
 function rememberTarget(el){
-if(el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT')&&el.type!=='file')lastTarget=el;
+if(el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT')&&el.type!=='file'&&el.id!=='mathA'&&el.id!=='mathB')lastTarget=el;
 }
 document.addEventListener('focusin',e=>rememberTarget(e.target));
-
-/* موبائل پر علامت دبانے سے منتخب خانہ اور کرسر برقرار رہے */
-document.addEventListener('pointerdown',e=>{
-if(e.target.closest('.math-toolbar button,.math-grid button'))e.preventDefault();
-});
 
 function addMCQ(d={}){mcqs.push({question:d.question||'',options:d.options||['','','',''],answer:d.answer||'',marks:d.marks??''});renderMCQs();updatePaper()}
 function addShort(d={}){shorts.push({question:d.question||'',marks:d.marks??''});renderShorts();updatePaper()}
@@ -435,14 +439,12 @@ let html=`
 <div class="preview-school">${escapeHTML(get('schoolName')||'The Risen High School')}</div>
 <div class="preview-exam">${escapeHTML(get('examName')||'Examination')}</div>
 ${get('paperSubject')?`<div class="preview-subject" dir="${direction}" style="text-align:${alignment}">${escapeHTML(get('paperSubject'))}</div>`:''}
-${get('paperChapter')?`<div dir="${direction}" style="text-align:${alignment}">${lang()==='en'?'Chapter / Topic:':'باب / ٹاپک:'}${escapeHTML(get('paperChapter'))}</div>`:''}
+${get('paperChapter')?`<div dir="${direction}" style="text-align:${alignment}">${lang()==='en'?'Chapter / Topic:':'باب / ٹاپک:'} ${escapeHTML(get('paperChapter'))}</div>`:''}
 <div class="preview-meta">
 <div class="meta-cell">Class: ${escapeHTML(get('paperClass'))}</div><div class="meta-cell">Time: ${escapeHTML(get('paperTime'))}</div><div class="meta-cell">Total Marks: ${escapeHTML(get('totalMarks'))}</div>
 <div class="meta-cell">Date: ${escapeHTML(dateText)}</div><div class="meta-cell">Teacher: ${escapeHTML(get('teacherName'))}</div><div class="meta-cell">School: ${escapeHTML(get('schoolName'))}</div>
 </div></div>
-<div class="student-row">
-<div class="student-cell">Name: ${escapeHTML(get('studentName'))}</div><div class="student-cell">Roll No: ${escapeHTML(get('rollNumber'))}</div><div class="student-cell">Section: ${escapeHTML(get('sectionName'))}</div><div class="student-cell">Marks Obtained: ______</div>
-</div>`;
+<div class="student-row"><div class="student-cell">Name: ${escapeHTML(get('studentName'))}</div><div class="student-cell">Roll No: ${escapeHTML(get('rollNumber'))}</div><div class="student-cell">Section: ${escapeHTML(get('sectionName'))}</div><div class="student-cell">Marks Obtained: ______</div></div>`;
 
 if(mcqs.length){
 html+=`<div class="paper-section" dir="${direction}"><div class="paper-section-title">${sectionTitle(w.mcq,sectionMarks.mcq)}</div><div class="mcq-preview">`;
@@ -478,9 +480,12 @@ $('paperPreview').dir=direction;
 $('paperPreview').style.direction=direction;
 $('paperPreview').style.textAlign=alignment;
 $('paperPreview').style.setProperty('--watermark',logoData?'url("'+logoData+'")':'none');
+renderMath($('paperPreview'));
+}
+
+function renderMath(element){
 if(window.MathJax?.typesetPromise){
-MathJax.typesetClear([$ ('paperPreview')]);
-MathJax.typesetPromise([$ ('paperPreview')]).catch(()=>{});
+try{MathJax.typesetClear([element]);MathJax.typesetPromise([element]).catch(()=>{});}catch(e){}
 }
 }
 
@@ -493,8 +498,12 @@ document.documentElement.dir=lang()==='ur'?'rtl':'ltr';
 updatePaper();
 }
 
-/* Math Editor */
+/* Math popup */
 function openMath(){
+if(!lastTarget){
+alert('پہلے کسی سوال کے لکھنے والے خانے میں کرسر رکھیں۔');
+return;
+}
 $('mathModal').style.display='flex';
 document.body.style.overflow='hidden';
 setMathType('fraction');
@@ -502,40 +511,32 @@ setMathType('fraction');
 function closeMath(){
 $('mathModal').style.display='none';
 document.body.style.overflow='';
+if(lastTarget)lastTarget.focus();
 }
 function setMathType(type){
 mathType=type;
 $('mathA').value='';
 $('mathB').value='';
-const a=$('mathA'),b=$('mathB');
-a.style.display='block';b.style.display='block';
-if(type==='fraction'){a.placeholder='اوپر والا عدد';b.placeholder='نیچے والا عدد'}
-else if(type==='mixed'){a.placeholder='پورا عدد';b.placeholder='کسر مثلاً 1/2'}
-else if(type==='root'){a.placeholder='جذر کے اندر عدد';b.style.display='none'}
-else if(type==='cubeRoot'){a.placeholder='مکعب جذر کے اندر عدد';b.style.display='none'}
-else if(type==='power'){a.placeholder='بنیادی عدد مثلاً x';b.placeholder='طاقت مثلاً 2'}
+$('mathA').style.display='block';
+$('mathB').style.display='block';
+if(type==='fraction'){$('mathA').placeholder='اوپر والا عدد';$('mathB').placeholder='نیچے والا عدد';}
+if(type==='root'){$('mathA').placeholder='جذر کے اندر عدد';$('mathB').style.display='none';}
+if(type==='cubeRoot'){$('mathA').placeholder='مکعب جذر کے اندر عدد';$('mathB').style.display='none';}
+if(type==='power'){$('mathA').placeholder='بنیادی عدد مثلاً x';$('mathB').placeholder='طاقت مثلاً 2';}
 updateMathPreview();
 }
 function makeFormula(){
 const a=$('mathA').value.trim()||'x',b=$('mathB').value.trim()||'2';
 if(mathType==='fraction')return '\\frac{'+a+'}{'+b+'}';
-if(mathType==='mixed'){
-const parts=b.split('/');
-if(parts.length===2)return a+'\\frac{'+parts[0]+'}{'+parts[1]+'}';
-return a+'\\frac{1}{2}';
-}
 if(mathType==='root')return '\\sqrt{'+a+'}';
 if(mathType==='cubeRoot')return '\\sqrt[3]{'+a+'}';
 if(mathType==='power')return '{'+a+'}^{'+b+'}';
 return a;
 }
 function updateMathPreview(){
-const formula='\\('+makeFormula()+'\\)',preview=$('mathPreview');
-preview.textContent=formula;
-if(window.MathJax?.typesetPromise){
-MathJax.typesetClear([preview]);
-MathJax.typesetPromise([preview]).catch(()=>{});
-}
+const preview=$('mathPreview');
+preview.innerHTML='\\('+makeFormula()+'\\)';
+renderMath(preview);
 }
 $('mathA').addEventListener('input',updateMathPreview);
 $('mathB').addEventListener('input',updateMathPreview);
@@ -544,40 +545,45 @@ function insertMathFormula(){
 insertIntoTarget('\\('+makeFormula()+'\\)');
 closeMath();
 }
-function insertSymbol(symbol){insertIntoTarget(symbol)}
+function insertMathFraction(n,d){
+insertIntoTarget('\\(\\frac{'+n+'}{'+d+'}\\)');
+closeMath();
+}
+function insertSymbol(symbol){
+insertIntoTarget(symbol);
+closeMath();
+}
 function insertIntoTarget(value){
 const target=lastTarget;
 if(!target)return;
 const start=target.selectionStart??target.value.length;
 const end=target.selectionEnd??target.value.length;
-const oldValue=target.value;
-target.value=oldValue.substring(0,start)+value+oldValue.substring(end);
+target.value=target.value.substring(0,start)+value+target.value.substring(end);
 target.focus();
-const newPosition=start+value.length;
-target.setSelectionRange(newPosition,newPosition);
+const pos=start+value.length;
+target.setSelectionRange(pos,pos);
 target.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
+/* Logo */
 function uploadLogo(event){
 const file=event.target.files[0];
 if(!file)return;
-if(!file.type.startsWith('image/')){alert('براہ کرم تصویر منتخب کریں۔');return}
-if(file.size>5*1024*1024){alert('براہ کرم 5 MB سے چھوٹا لوگو منتخب کریں۔');event.target.value='';return}
+if(!file.type.startsWith('image/')){alert('براہ کرم تصویر منتخب کریں۔');return;}
+if(file.size>5*1024*1024){alert('براہ کرم 5 MB سے چھوٹا لوگو منتخب کریں۔');event.target.value='';return;}
 const reader=new FileReader();
-reader.onload=e=>{
-logoData=e.target.result;
-$('logoStatus').textContent='آپ کا لوگو اپلوڈ ہوگیا ہے۔';
-updatePaper();autoSave();
-};
+reader.onload=e=>{logoData=e.target.result;$('logoStatus').textContent='آپ کا لوگو اپلوڈ ہوگیا ہے۔';updatePaper();autoSave();};
 reader.readAsDataURL(file);
 }
-function removeLogo(){
-logoData='';$('logoUpload').value='';$('logoStatus').textContent='لوگو ہٹا دیا گیا ہے۔';updatePaper();autoSave();
-}
+function removeLogo(){logoData='';$('logoUpload').value='';$('logoStatus').textContent='لوگو ہٹا دیا گیا ہے۔';updatePaper();autoSave();}
 
 function getFormData(){
 return{
-schoolName:$('schoolName').value,examName:$('examName').value,paperClass:$('paperClass').value,paperSubject:$('paperSubject').value,paperChapter:$('paperChapter').value,paperDate:$('paperDate').value,paperTime:$('paperTime').value,totalMarks:$('totalMarks').value,teacherName:$('teacherName').value,studentName:$('studentName').value,rollNumber:$('rollNumber').value,sectionName:$('sectionName').value,paperLanguage:$('paperLanguage').value,mcqs,shorts,longs,fills,tfs,sectionMarks,logoData
+schoolName:$('schoolName').value,examName:$('examName').value,paperClass:$('paperClass').value,
+paperSubject:$('paperSubject').value,paperChapter:$('paperChapter').value,paperDate:$('paperDate').value,
+paperTime:$('paperTime').value,totalMarks:$('totalMarks').value,teacherName:$('teacherName').value,
+studentName:$('studentName').value,rollNumber:$('rollNumber').value,sectionName:$('sectionName').value,
+paperLanguage:$('paperLanguage').value,mcqs,shorts,longs,fills,tfs,sectionMarks,logoData
 };
 }
 function loadFormData(d){
@@ -605,22 +611,21 @@ if(title===null)return;
 const saved=getSavedPapers();
 const paper={id:Date.now().toString(),title,data:getFormData(),savedAt:new Date().toLocaleString()};
 saved.unshift(paper);
-try{
-localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
-editingPaperId=paper.id;alert('پرچہ محفوظ ہوگیا۔');renderSavedPapers();
-}catch(e){alert('محفوظ کرنے میں مسئلہ آیا۔ لوگو کا سائز کم کرکے کوشش کریں۔')}
+try{localStorage.setItem('risenSavedPapers',JSON.stringify(saved));alert('پرچہ محفوظ ہوگیا۔');renderSavedPapers();}
+catch(e){alert('محفوظ کرنے میں مسئلہ آیا۔ لوگو کا سائز کم کرکے کوشش کریں۔')}
 }
 function renderSavedPapers(){
 const saved=getSavedPapers();
-if(!saved.length){$('savedPapersList').innerHTML='<p>ابھی کوئی پرچہ محفوظ نہیں ہے۔</p>';return}
+if(!saved.length){$('savedPapersList').innerHTML='<p>ابھی کوئی پرچہ محفوظ نہیں ہے۔</p>';return;}
 $('savedPapersList').innerHTML=saved.map(p=>`
 <div class="saved-card"><strong>${escapeHTML(p.title)}</strong><br><small>${escapeHTML(p.savedAt||'')}</small><br>
 <button class="btn blue" onclick="openSavedPaper('${p.id}')">Open / Edit</button>
 <button class="btn red" onclick="deleteSavedPaper('${p.id}')">Delete</button></div>`).join('');
 }
 function openSavedPaper(id){
-const p=getSavedPapers().find(p=>p.id===id);if(!p)return;
-loadFormData(p.data);editingPaperId=p.id;showTab('paper');
+const p=getSavedPapers().find(p=>p.id===id);
+if(!p)return;
+loadFormData(p.data);showTab('paper');
 }
 function deleteSavedPaper(id){
 if(!confirm('کیا آپ یہ پرچہ حذف کرنا چاہتے ہیں؟'))return;
@@ -634,8 +639,8 @@ catch(e){alert('Draft محفوظ نہیں ہوسکا۔ لوگو کا سائز ک
 function loadDraft(){
 try{
 const d=localStorage.getItem('risenPaperMakerDraft');
-if(!d){alert('کوئی Draft موجود نہیں۔');return}
-loadFormData(JSON.parse(d));editingPaperId=null;alert('Draft کھل گیا۔');
+if(!d){alert('کوئی Draft موجود نہیں۔');return;}
+loadFormData(JSON.parse(d));alert('Draft کھل گیا۔');
 }catch(e){alert('Draft لوڈ نہیں ہوسکا۔')}
 }
 function clearAll(){
@@ -653,25 +658,18 @@ if(tab==='saved')renderSavedPapers();
 function printDocument(){updatePaper();window.print()}
 async function downloadPaper(){
 updatePaper();
-if(typeof html2canvas==='undefined'){alert('PNG کے لیے انٹرنیٹ آن کریں۔');return}
+if(typeof html2canvas==='undefined'){alert('PNG کے لیے انٹرنیٹ آن کریں۔');return;}
 try{
 if(document.fonts?.ready)await document.fonts.ready;
-if(window.MathJax?.typesetPromise){
-MathJax.typesetClear([$ ('paperPreview')]);
-await MathJax.typesetPromise([$ ('paperPreview')]);
-}
+if(window.MathJax?.typesetPromise)await MathJax.typesetPromise([$ ('paperPreview')]);
 const canvas=await html2canvas($('paperPreview'),{scale:2,backgroundColor:'#ffffff',useCORS:true});
-const link=document.createElement('a');
-link.download='The-Risen-High-School-Paper.png';
-link.href=canvas.toDataURL('image/png');link.click();
+const link=document.createElement('a');link.download='The-Risen-High-School-Paper.png';link.href=canvas.toDataURL('image/png');link.click();
 }catch(e){alert('PNG بنانے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔')}
 }
 let autoTimer;
 function autoSave(){
 clearTimeout(autoTimer);
-autoTimer=setTimeout(()=>{
-try{localStorage.setItem('risenPaperMakerAutoSave',JSON.stringify(getFormData()))}catch(e){}
-},700);
+autoTimer=setTimeout(()=>{try{localStorage.setItem('risenPaperMakerAutoSave',JSON.stringify(getFormData()))}catch(e){}},700);
 }
 document.addEventListener('input',autoSave);
 document.addEventListener('change',autoSave);
@@ -681,6 +679,7 @@ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){e.preventDefault();printDo
 if(e.key==='Escape'&&$('mathModal').style.display==='flex')closeMath();
 });
 
+/* Initial */
 renderMCQs();renderShorts();renderLongs();renderFills();renderTF();
 changeLanguage();updatePaper();renderSavedPapers();
 </script>
