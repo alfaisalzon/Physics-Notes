@@ -12,101 +12,576 @@
 font-family:Jameel;
 src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff');
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;color:#172033;font-family:Jameel,Arial}
-input,select,textarea,button{font-family:Arial}
+
+body{
+margin:0;
+background:#f2f5fa;
+color:#172033;
+font-family:Jameel,Arial,sans-serif;
+}
+
+input,select,textarea,button{font-family:Arial,sans-serif}
 button{cursor:pointer}
-.topbar{background:linear-gradient(135deg,#0b3d91,#1457d9);color:white;padding:18px;text-align:center}
+
+.topbar{
+background:linear-gradient(135deg,#0b3d91,#1457d9);
+color:white;
+padding:18px;
+text-align:center;
+}
+
 .topbar h1{margin:0;font-size:26px}
-.main{max-width:1450px;margin:auto;padding:16px}
-.tabs{display:flex;gap:8px;margin-bottom:15px}
-.btn{border:0;border-radius:7px;padding:10px 13px;font-weight:bold;margin:2px}
+
+.main{
+max-width:1450px;
+margin:auto;
+padding:16px;
+}
+
+.tabs{
+display:flex;
+gap:8px;
+margin-bottom:15px;
+}
+
+.btn{
+border:0;
+border-radius:7px;
+padding:10px 13px;
+font-weight:bold;
+margin:2px;
+}
+
 .blue{background:#1457d9;color:white}
 .green{background:#138a4b;color:white}
 .red{background:#d93636;color:white}
 .gray{background:#e5eaf2;color:#172033}
-.tab{flex:1;padding:12px;border:0;border-radius:8px;background:#e1e8f3;font-weight:bold;font-size:16px}
+
+.tab{
+flex:1;
+padding:12px;
+border:0;
+border-radius:8px;
+background:#e1e8f3;
+font-weight:bold;
+font-size:16px;
+}
+
 .tab.active{background:#1457d9;color:white}
-.workspace{display:grid;grid-template-columns:minmax(300px,480px) minmax(0,1fr);gap:15px;align-items:start}
-.panel{background:white;padding:16px;border-radius:12px;box-shadow:0 3px 14px #00000012;margin-bottom:15px;min-width:0}
-.panel h2{font-size:21px;color:#0b3d91;margin-top:0}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.workspace{
+display:grid;
+grid-template-columns:minmax(300px,480px) minmax(0,1fr);
+gap:15px;
+align-items:start;
+}
+
+.panel{
+background:white;
+padding:16px;
+border-radius:12px;
+box-shadow:0 3px 14px #00000012;
+margin-bottom:15px;
+min-width:0;
+}
+
+.panel h2{
+font-size:21px;
+color:#0b3d91;
+margin-top:0;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
 .field{margin-bottom:10px}
 .field.full{grid-column:1/-1}
-.field label{display:block;margin-bottom:4px;font-weight:bold}
-input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
-textarea{min-height:65px;resize:vertical}
-.urdu-input{font-family:Jameel,serif!important;direction:rtl;text-align:right;font-size:18px}
-.section-box{border:1px solid #d7deea;border-radius:9px;margin-top:15px;overflow:hidden}
-.section-head{background:#eef4ff;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+
+.field label{
+display:block;
+margin-bottom:4px;
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+border:1px solid #cbd5e1;
+border-radius:7px;
+font-size:15px;
+}
+
+textarea{
+min-height:65px;
+resize:vertical;
+}
+
+.urdu-input{
+font-family:Jameel,serif!important;
+direction:rtl;
+text-align:right;
+font-size:18px;
+}
+
+.section-box{
+border:1px solid #d7deea;
+border-radius:9px;
+margin-top:15px;
+overflow:hidden;
+}
+
+.section-head{
+background:#eef4ff;
+padding:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:6px;
+flex-wrap:wrap;
+}
+
 .section-head h3{margin:0;font-size:18px}
+
 .items{padding:9px}
-.item{border:1px solid #dce2ec;padding:10px;border-radius:8px;margin-bottom:9px}
-.item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
-.mcq-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
-.section-marks-control{display:flex;align-items:center;gap:5px;font-size:13px}
-.section-marks-input{width:75px;padding:7px}
-.question-marks-input{width:90px;padding:7px;margin-top:8px}
 
-/* A4 */
-.paper-stage{background:#dce2eb;padding:12px;overflow:auto;border-radius:9px}
-.a4{width:210mm;min-height:297mm;background:white;margin:auto;padding:12mm;position:relative;color:#111;font-family:Jameel,Arial,sans-serif;box-shadow:0 3px 15px #0002;isolation:isolate}
-.a4:before{content:"";position:absolute;inset:0;background-image:var(--watermark);background-repeat:no-repeat;background-position:center;background-size:125mm 125mm;opacity:.09;pointer-events:none;z-index:0}
+.item{
+border:1px solid #dce2ec;
+padding:10px;
+border-radius:8px;
+margin-bottom:9px;
+}
+
+.item-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:7px;
+}
+
+.mcq-options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px;
+margin-top:8px;
+}
+
+.section-marks-control{
+display:flex;
+align-items:center;
+gap:5px;
+font-size:13px;
+}
+
+.section-marks-input{
+width:75px;
+padding:7px;
+}
+
+.question-marks-input{
+width:90px;
+padding:7px;
+margin-top:8px;
+}
+
+/* A4 Paper */
+
+.paper-stage{
+background:#dce2eb;
+padding:12px;
+overflow:auto;
+border-radius:9px;
+}
+
+.a4{
+width:210mm;
+min-height:297mm;
+background:white;
+margin:auto;
+padding:12mm;
+position:relative;
+color:#111;
+font-family:Jameel,Arial,sans-serif;
+box-shadow:0 3px 15px #0002;
+isolation:isolate;
+}
+
+.a4:before{
+content:"";
+position:absolute;
+inset:0;
+background-image:var(--watermark);
+background-repeat:no-repeat;
+background-position:center center;
+background-size:125mm 125mm;
+opacity:.09;
+pointer-events:none;
+z-index:0;
+}
+
 .a4>*{position:relative;z-index:1}
-.paper-header{border:2px solid #111;text-align:center;padding:7px;margin-bottom:0}
-.preview-school{font-family:Arial;font-size:23px;font-weight:900;direction:ltr;padding:4px;overflow-wrap:anywhere}
-.preview-exam{font-size:21px;font-weight:bold;padding:4px}
-.preview-subject{font-size:19px;font-weight:bold;padding:4px}
-.preview-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));direction:ltr;margin-top:5px;border-top:1px solid #111;border-left:1px solid #111;font-family:Arial;font-size:12px}
-.meta-cell{border-right:1px solid #111;border-bottom:1px solid #111;padding:7px 4px;min-height:30px;overflow-wrap:anywhere}
-.student-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;direction:ltr;border-left:1px solid #111;margin-bottom:8px;font-family:Arial;font-size:12px}
-.student-cell{border-right:1px solid #111;border-bottom:1px solid #111;padding:8px 4px;min-height:32px;overflow-wrap:anywhere}
-.paper-section{margin-top:13px;direction:inherit;text-align:start}
-.paper-section-title{font-weight:bold;font-size:18px;border-bottom:1px solid #111;margin-bottom:7px;padding-bottom:3px}
-.mcq-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;align-items:start}
-.mcq-preview-item{min-width:0;margin-bottom:4px;break-inside:avoid;line-height:1.8;overflow-wrap:anywhere}
-.question-text{direction:inherit;text-align:start;overflow-wrap:anywhere;min-width:0}
-.mcq-options-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;font-size:14px;margin-top:4px;direction:ltr;text-align:left;line-height:1.7}
-.mcq-options-preview>div{min-width:0;overflow-wrap:anywhere}
-.q-row{display:inline-flex;vertical-align:top;width:49%;gap:5px;margin:0 0 10px;line-height:1.8;break-inside:avoid;align-items:flex-start;overflow-wrap:anywhere}
-.q-number{flex:0 0 auto;min-width:22px;font-weight:bold}
-.long-answer{margin-bottom:12px;break-inside:avoid;line-height:1.8}
-.fill-row{margin-bottom:8px;line-height:1.8;text-align:start;overflow-wrap:anywhere}
-.truefalse{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:8px;line-height:1.8}
-.paper-footer{margin-top:35px;border-top:1px solid #555;padding-top:8px;display:flex;justify-content:space-between;gap:12px;font-family:Arial;font-size:11px}
+
+.paper-header{
+border:2px solid #111;
+text-align:center;
+padding:7px;
+margin-bottom:0;
+}
+
+.preview-school{
+font-family:Arial,sans-serif;
+font-size:23px;
+font-weight:900;
+direction:ltr;
+padding:4px;
+overflow-wrap:anywhere;
+}
+
+.preview-exam{
+font-size:21px;
+font-weight:bold;
+padding:4px;
+}
+
+.preview-subject{
+font-size:19px;
+font-weight:bold;
+padding:4px;
+}
+
+.preview-meta{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+direction:ltr;
+margin-top:5px;
+border-top:1px solid #111;
+border-left:1px solid #111;
+font-family:Arial,sans-serif;
+font-size:12px;
+}
+
+.meta-cell{
+border-right:1px solid #111;
+border-bottom:1px solid #111;
+padding:7px 4px;
+min-height:30px;
+overflow-wrap:anywhere;
+}
+
+.student-row{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+direction:ltr;
+border-left:1px solid #111;
+margin-bottom:8px;
+font-family:Arial,sans-serif;
+font-size:12px;
+}
+
+.student-cell{
+border-right:1px solid #111;
+border-bottom:1px solid #111;
+padding:8px 4px;
+min-height:32px;
+overflow-wrap:anywhere;
+}
+
+.paper-section{
+margin-top:13px;
+direction:inherit;
+text-align:start;
+}
+
+.paper-section-title{
+font-weight:bold;
+font-size:18px;
+border-bottom:1px solid #111;
+margin-bottom:7px;
+padding-bottom:3px;
+}
+
+.mcq-preview{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px 18px;
+align-items:start;
+}
+
+.mcq-preview-item{
+min-width:0;
+margin-bottom:4px;
+break-inside:avoid;
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+
+.question-text{
+direction:inherit;
+text-align:start;
+overflow-wrap:anywhere;
+min-width:0;
+}
+
+.mcq-options-preview{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:3px 8px;
+font-size:14px;
+margin-top:4px;
+direction:ltr;
+text-align:left;
+line-height:1.7;
+}
+
+.mcq-options-preview>div{
+min-width:0;
+overflow-wrap:anywhere;
+}
+
+.q-row{
+display:inline-flex;
+vertical-align:top;
+width:49%;
+gap:5px;
+margin:0 0 10px;
+line-height:1.8;
+break-inside:avoid;
+align-items:flex-start;
+overflow-wrap:anywhere;
+}
+
+.q-number{
+flex:0 0 auto;
+min-width:22px;
+font-weight:bold;
+}
+
+.long-answer{
+margin-bottom:12px;
+break-inside:avoid;
+line-height:1.8;
+}
+
+.fill-row{
+margin-bottom:8px;
+line-height:1.8;
+text-align:start;
+overflow-wrap:anywhere;
+}
+
+.truefalse{
+display:grid;
+grid-template-columns:1fr auto;
+gap:8px;
+margin-bottom:8px;
+line-height:1.8;
+}
+
+.paper-footer{
+margin-top:35px;
+border-top:1px solid #555;
+padding-top:8px;
+display:flex;
+justify-content:space-between;
+gap:12px;
+font-family:Arial,sans-serif;
+font-size:11px;
+}
+
 .hidden{display:none!important}
-.saved-card{background:white;border:1px solid #d7deea;padding:13px;border-radius:9px;margin-bottom:10px}
 
-/* Math popup */
-.math-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;align-items:center;justify-content:center;padding:0}
-.math-box{background:white;width:100%;height:100%;max-width:700px;overflow-y:auto;padding:16px 16px 35px;position:relative}
-.math-box h2{color:#1457d9;margin:5px 0 12px;font-size:23px}
-.math-close{position:sticky;top:0;float:left;border:0;background:#d93636;color:white;border-radius:7px;padding:8px 14px;font-size:17px;z-index:5}
-.math-help{font-size:14px;color:#555;line-height:1.8;clear:both}
-.math-heading{background:#eef2ff;color:#0b3d91;padding:10px;border-radius:8px;margin:18px 0 10px;font-weight:bold;font-size:18px}
-.math-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.math-grid button{min-height:55px;padding:9px;border:1px solid #ccd5e3;background:#f5f7fb;border-radius:8px;font-size:19px;color:#172033}
-.math-grid button:active{background:#dce9ff}
-.math-inputs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.math-inputs input{min-width:0;height:48px;text-align:center;font-size:18px}
-.math-preview{padding:15px;background:#eef4ff;border:1px solid #cbdaf5;border-radius:8px;margin:12px 0;min-height:75px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:27px;direction:ltr;overflow-x:auto}
-.math-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.math-modal-actions button{flex:1;min-height:46px}
+.saved-card{
+background:white;
+border:1px solid #d7deea;
+padding:13px;
+border-radius:9px;
+margin-bottom:10px;
+}
 
-/* Real book-style fraction preview */
-.fraction-preview{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;text-align:center;line-height:1.1;margin:0 5px;min-width:25px}
-.fraction-preview .fraction-top{border-bottom:2px solid #111;padding:0 5px 3px}
-.fraction-preview .fraction-bottom{padding:3px 5px 0}
-.root-preview{display:inline-flex;align-items:center;direction:ltr}
-.root-symbol{font-size:1.6em;line-height:1}
-.root-value{border-top:2px solid #111;padding:1px 5px 0}
-.power-preview sup{font-size:.65em;vertical-align:super}
-.cube-root-index{font-size:.65em;align-self:flex-start;margin-right:-3px}
-.symbol-fraction{display:inline-flex;align-items:center;gap:8px;direction:rtl}
-.symbol-fraction .fraction-preview{font-size:22px}
-.math-grid .symbol-fraction{justify-content:center}
+/* Math Editor Popup */
 
-@media(max-width:950px){.workspace{grid-template-columns:1fr}}
+.math-modal{
+display:none;
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.86);
+z-index:999999;
+align-items:center;
+justify-content:center;
+padding:0;
+}
+
+.math-box{
+background:white;
+width:100%;
+height:100%;
+max-width:760px;
+overflow-y:auto;
+overscroll-behavior:contain;
+padding:16px;
+padding-bottom:35px;
+border-radius:0;
+}
+
+.math-box h2{
+color:#1457d9;
+margin:8px 0 12px;
+font-size:24px;
+text-align:center;
+}
+
+.math-close{
+position:sticky;
+top:0;
+float:left;
+border:0;
+background:#d93636;
+color:white;
+border-radius:7px;
+padding:10px 15px;
+font-size:17px;
+z-index:5;
+}
+
+.math-help{
+font-size:14px;
+color:#555;
+line-height:1.8;
+clear:both;
+padding-top:8px;
+}
+
+.math-heading{
+background:#eef2ff;
+color:#123e82;
+padding:10px;
+border-radius:8px;
+margin:18px 0 10px;
+font-size:18px;
+font-weight:bold;
+}
+
+.math-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px;
+}
+
+.math-grid button{
+min-height:54px;
+padding:10px;
+border:1px solid #ccd5e3;
+background:#f5f7fb;
+border-radius:9px;
+font-family:Jameel,Arial,sans-serif;
+font-size:19px;
+}
+
+.math-grid button:active{
+background:#dce9ff;
+}
+
+.math-inputs{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-top:12px;
+}
+
+.math-inputs input{
+min-width:0;
+height:48px;
+text-align:center;
+font-size:18px;
+}
+
+.math-preview{
+padding:15px;
+background:#eef2ff;
+border:1px solid #cbdaf5;
+border-radius:8px;
+margin:12px 0;
+min-height:75px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-size:27px;
+direction:ltr;
+overflow-x:auto;
+}
+
+.math-preview mjx-container{
+max-width:100%;
+}
+
+.math-modal-actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:14px;
+}
+
+.math-modal-actions button{
+flex:1;
+min-height:48px;
+font-family:Jameel,Arial,sans-serif;
+font-size:17px;
+}
+
+.fraction-button{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+}
+
+.fraction-display{
+display:inline-flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+direction:ltr;
+font-family:Arial,sans-serif;
+font-size:20px;
+line-height:1.05;
+min-width:23px;
+}
+
+.fraction-display .fraction-line{
+width:100%;
+min-width:22px;
+border-top:2px solid #111;
+margin:2px 0;
+}
+
+.fraction-label{font-family:Jameel,Arial,sans-serif}
+
+.symbol-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
+}
+
+.symbol-grid button{
+min-height:54px;
+border:1px solid #ccd5e3;
+background:#f5f7fb;
+border-radius:8px;
+font-size:22px;
+font-family:Jameel,Arial,sans-serif;
+}
+
+@media(max-width:950px){
+.workspace{grid-template-columns:1fr}
+}
+
 @media(max-width:600px){
 .main{padding:8px}
 .form-grid{grid-template-columns:1fr}
@@ -114,48 +589,92 @@ textarea{min-height:65px;resize:vertical}
 .tabs{flex-direction:column}
 .mcq-options{grid-template-columns:1fr}
 .paper-stage{padding:4px}
-.math-box{width:100%;height:100%;max-width:none;padding:14px 14px 30px}
-.math-grid button{font-size:17px;min-height:54px}
-.math-preview{font-size:24px}
+.math-modal{padding:0}
+.math-box{
+width:100%;
+height:100%;
+max-width:none;
+padding:13px;
+padding-bottom:30px;
 }
-@page{size:A4;margin:0}
+.math-grid button{font-size:17px;min-height:52px}
+.math-preview{font-size:22px}
+.symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@page{
+size:A4;
+margin:0;
+}
+
 @media print{
 body *{visibility:hidden!important}
-#paperPreview,#paperPreview *{visibility:visible!important}
-#paperPreview{position:absolute!important;left:0!important;top:0!important;margin:0!important;box-shadow:none!important}
-.a4{margin:0!important;box-shadow:none!important}
-.a4:before{opacity:.09!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
+#paperPreview,#paperPreview *{
+visibility:visible!important;
+}
+
+#paperPreview{
+position:absolute!important;
+left:0!important;
+top:0!important;
+margin:0!important;
+box-shadow:none!important;
+}
+
+.a4{
+margin:0!important;
+box-shadow:none!important;
+}
+
+.a4:before{
+opacity:.09!important;
+print-color-adjust:exact;
+-webkit-print-color-adjust:exact;
+}
 }
 </style>
 
-<!-- MathJax is used only for formulas printed in the paper. -->
 <script>
 window.MathJax={
-tex:{inlineMath:[['\\(','\\)']]},
-svg:{fontCache:'global'},
-startup:{typeset:false}
+tex:{
+inlineMath:[['\\(','\\)']],
+displayMath:[['\\[','\\]']]
+},
+svg:{
+fontCache:'global'
+},
+startup:{
+typeset:false
+}
 };
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 </head>
 
 <body>
+
 <header class="topbar">
 <h1>The Risen High School</h1>
 <div>Paper and Test Maker</div>
 </header>
 
 <main class="main">
+
 <div class="tabs">
 <button class="tab active" id="paperTab" onclick="showTab('paper')">Paper Maker</button>
 <button class="tab" id="savedTab" onclick="showTab('saved')">Saved Papers</button>
 </div>
 
 <section id="paperSection">
+
 <div class="workspace">
 
 <div class="panel">
+
 <h2>پرچے کی معلومات</h2>
 
 <div class="field">
@@ -179,80 +698,156 @@ startup:{typeset:false}
 </div>
 
 <div class="form-grid">
-<div class="field"><label id="lblExam">امتحان</label><input id="examName" value="ماہانہ ٹیسٹ" oninput="updatePaper()"></div>
-<div class="field"><label id="lblClass">جماعت</label><input id="paperClass" placeholder="مثلاً 9th" oninput="updatePaper()"></div>
-<div class="field"><label id="lblSubject">مضمون</label><input id="paperSubject" oninput="updatePaper()"></div>
-<div class="field"><label id="lblChapter">باب / ٹاپک</label><input id="paperChapter" oninput="updatePaper()"></div>
-<div class="field"><label id="lblDate">تاریخ</label><input id="paperDate" type="date" oninput="updatePaper()"></div>
-<div class="field"><label id="lblTime">وقت</label><input id="paperTime" value="2 Hours" oninput="updatePaper()"></div>
-<div class="field"><label id="lblMarks">کل نمبر</label><input id="totalMarks" type="number" value="50" oninput="updatePaper()"></div>
-<div class="field"><label id="lblTeacher">استاد</label><input id="teacherName" value="Sir Rana Faisal" oninput="updatePaper()"></div>
-<div class="field"><label id="lblStudent">طالب علم کا نام</label><input id="studentName" oninput="updatePaper()"></div>
-<div class="field"><label id="lblRoll">رول نمبر</label><input id="rollNumber" oninput="updatePaper()"></div>
-<div class="field"><label id="lblSection">سیکشن</label><input id="sectionName" oninput="updatePaper()"></div>
+
+<div class="field">
+<label id="lblExam">امتحان</label>
+<input id="examName" value="ماہانہ ٹیسٹ" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblClass">جماعت</label>
+<input id="paperClass" placeholder="مثلاً 9th" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblSubject">مضمون</label>
+<input id="paperSubject" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblChapter">باب / ٹاپک</label>
+<input id="paperChapter" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblDate">تاریخ</label>
+<input id="paperDate" type="date" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblTime">وقت</label>
+<input id="paperTime" value="2 Hours" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblMarks">کل نمبر</label>
+<input id="totalMarks" type="number" value="50" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblTeacher">استاد</label>
+<input id="teacherName" value="Sir Rana Faisal" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblStudent">طالب علم کا نام</label>
+<input id="studentName" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblRoll">رول نمبر</label>
+<input id="rollNumber" oninput="updatePaper()">
+</div>
+
+<div class="field">
+<label id="lblSection">سیکشن</label>
+<input id="sectionName" oninput="updatePaper()">
+</div>
+
 </div>
 
 <h3>Math Symbols / ریاضی کی علامات</h3>
-<p style="font-size:14px;color:#555">کسر، جذر، طاقت اور دوسری تمام علامات ایک ہی پاپ اَپ میں موجود ہیں۔</p>
-<button class="btn blue" onclick="openMath()">Open Math Editor</button>
+<button class="btn blue" onclick="openMath()">Open Math Formula Editor</button>
+
+<!-- MCQs -->
 
 <div class="section-box">
 <div class="section-head">
 <h3>MCQs</h3>
-<div class="section-marks-control">کل نمبر<input id="mcqSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.mcq=this.value;updatePaper()"></div>
+<div class="section-marks-control">
+کل نمبر
+<input id="mcqSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.mcq=this.value;updatePaper()">
+</div>
 <button class="btn green" onclick="addMCQ()">+ Add MCQ</button>
 </div>
 <div class="items" id="mcqItems"></div>
 </div>
 
+<!-- Short Questions -->
+
 <div class="section-box">
 <div class="section-head">
 <h3>Short Questions</h3>
-<div class="section-marks-control">کل نمبر<input id="shortSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.short=this.value;updatePaper()"></div>
+<div class="section-marks-control">
+کل نمبر
+<input id="shortSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.short=this.value;updatePaper()">
+</div>
 <button class="btn green" onclick="addShort()">+ Add</button>
 </div>
 <div class="items" id="shortItems"></div>
 </div>
 
+<!-- Long Questions -->
+
 <div class="section-box">
 <div class="section-head">
 <h3>Long Questions</h3>
-<div class="section-marks-control">کل نمبر<input id="longSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.long=this.value;updatePaper()"></div>
+<div class="section-marks-control">
+کل نمبر
+<input id="longSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.long=this.value;updatePaper()">
+</div>
 <button class="btn green" onclick="addLong()">+ Add</button>
 </div>
 <div class="items" id="longItems"></div>
 </div>
 
+<!-- Fill Blanks -->
+
 <div class="section-box">
 <div class="section-head">
 <h3>Fill in the Blanks</h3>
-<div class="section-marks-control">کل نمبر<input id="fillSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.fill=this.value;updatePaper()"></div>
+<div class="section-marks-control">
+کل نمبر
+<input id="fillSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.fill=this.value;updatePaper()">
+</div>
 <button class="btn green" onclick="addFill()">+ Add</button>
 </div>
 <div class="items" id="fillItems"></div>
 </div>
 
+<!-- True False -->
+
 <div class="section-box">
 <div class="section-head">
 <h3>True / False</h3>
-<div class="section-marks-control">کل نمبر<input id="tfSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.tf=this.value;updatePaper()"></div>
+<div class="section-marks-control">
+کل نمبر
+<input id="tfSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.tf=this.value;updatePaper()">
+</div>
 <button class="btn green" onclick="addTF()">+ Add</button>
 </div>
 <div class="items" id="tfItems"></div>
 </div>
 
 <hr>
+
 <button class="btn blue" onclick="savePaper()">Save Paper</button>
 <button class="btn green" onclick="saveDraft()">Save Draft</button>
 <button class="btn gray" onclick="loadDraft()">Load Draft</button>
 <button class="btn red" onclick="clearAll()">Clear Questions</button>
+
 </div>
+
+<!-- Preview -->
 
 <div class="panel preview-panel">
 <h2>Paper Preview</h2>
 <button class="btn blue" onclick="printDocument()">Print / PDF</button>
 <button class="btn green" onclick="downloadPaper()">Download PNG</button>
-<div class="paper-stage"><div class="a4" id="paperPreview"></div></div>
+
+<div class="paper-stage">
+<div class="a4" id="paperPreview"></div>
+</div>
 </div>
 
 </div>
@@ -264,21 +859,29 @@ startup:{typeset:false}
 <div id="savedPapersList"></div>
 </div>
 </section>
+
 </main>
 
-<!-- FULL SCREEN MATH EDITOR -->
+<!-- MATH FORMULA POPUP -->
+
 <div class="math-modal" id="mathModal">
 <div class="math-box">
+
 <button class="math-close" onclick="closeMath()">✕ بند کریں</button>
+
 <h2>Math Formula Editor</h2>
-<p class="math-help">فارمولا یا علامت منتخب کریں۔ کسر کا پری ویو کتابوں کی طرح اوپر اور نیچے نظر آئے گا۔</p>
+
+<p class="math-help">
+فارمولے کی قسم منتخب کریں، خانے پُر کریں اور فارمولا سوال میں شامل کریں۔
+</p>
 
 <div class="math-heading">فارمولے بنائیں</div>
+
 <div class="math-grid">
-<button onpointerdown="keepMathFocus(event)" onclick="setMathType('fraction')">کسر بنائیں ½</button>
-<button onpointerdown="keepMathFocus(event)" onclick="setMathType('root')">مربع جذر √</button>
-<button onpointerdown="keepMathFocus(event)" onclick="setMathType('cubeRoot')">مکعب جذر ∛</button>
-<button onpointerdown="keepMathFocus(event)" onclick="setMathType('power')">طاقت x²</button>
+<button onclick="setMathType('fraction')">کسر بنائیں ½</button>
+<button onclick="setMathType('root')">مربع جذر √</button>
+<button onclick="setMathType('cubeRoot')">مکعب جذر ∛</button>
+<button onclick="setMathType('power')">طاقت x²</button>
 </div>
 
 <div id="mathFields" class="math-inputs">
@@ -287,7 +890,7 @@ startup:{typeset:false}
 </div>
 
 <div class="math-preview" id="mathPreview">
-<span class="fraction-preview"><span class="fraction-top">1</span><span class="fraction-bottom">2</span></span>
+فارمولہ یہاں نظر آئے گا
 </div>
 
 <div class="math-modal-actions">
@@ -295,194 +898,511 @@ startup:{typeset:false}
 <button class="btn gray" onclick="closeMath()">بند کریں</button>
 </div>
 
-<div class="math-heading">کسر کی علامات</div>
+<div class="math-heading">کسری علامات</div>
+
 <div class="math-grid">
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('½')"><span class="symbol-fraction">نصف <span class="fraction-preview"><span class="fraction-top">1</span><span class="fraction-bottom">2</span></span></span></button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('⅓')"><span class="symbol-fraction">ایک تہائی <span class="fraction-preview"><span class="fraction-top">1</span><span class="fraction-bottom">3</span></span></span></button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('⅔')"><span class="symbol-fraction">دو تہائی <span class="fraction-preview"><span class="fraction-top">2</span><span class="fraction-bottom">3</span></span></span></button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('¼')"><span class="symbol-fraction">چوتھائی <span class="fraction-preview"><span class="fraction-top">1</span><span class="fraction-bottom">4</span></span></span></button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('¾')"><span class="symbol-fraction">تین چوتھائی <span class="fraction-preview"><span class="fraction-top">3</span><span class="fraction-bottom">4</span></span></span></button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('⅕')"><span class="symbol-fraction">ایک پانچواں <span class="fraction-preview"><span class="fraction-top">1</span><span class="fraction-bottom">5</span></span></span></button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('⅙')"><span class="symbol-fraction">ایک چھٹا <span class="fraction-preview"><span class="fraction-top">1</span><span class="fraction-bottom">6</span></span></span></button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('⅛')"><span class="symbol-fraction">ایک آٹھواں <span class="fraction-preview"><span class="fraction-top">1</span><span class="fraction-bottom">8</span></span></span></button>
+
+<button class="fraction-button" onclick="insertPresetFraction(1,2)">
+<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>2</span></span>
+<span class="fraction-label">آدھا</span>
+</button>
+
+<button class="fraction-button" onclick="insertPresetFraction(1,3)">
+<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>3</span></span>
+<span class="fraction-label">ایک تہائی</span>
+</button>
+
+<button class="fraction-button" onclick="insertPresetFraction(2,3)">
+<span class="fraction-display"><span>2</span><span class="fraction-line"></span><span>3</span></span>
+<span class="fraction-label">دو تہائی</span>
+</button>
+
+<button class="fraction-button" onclick="insertPresetFraction(1,4)">
+<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>4</span></span>
+<span class="fraction-label">چوتھائی</span>
+</button>
+
+<button class="fraction-button" onclick="insertPresetFraction(3,4)">
+<span class="fraction-display"><span>3</span><span class="fraction-line"></span><span>4</span></span>
+<span class="fraction-label">تین چوتھائی</span>
+</button>
+
+<button class="fraction-button" onclick="insertPresetFraction(1,5)">
+<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>5</span></span>
+<span class="fraction-label">ایک پانچواں</span>
+</button>
+
+<button class="fraction-button" onclick="insertPresetFraction(1,6)">
+<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>6</span></span>
+<span class="fraction-label">ایک چھٹا</span>
+</button>
+
+<button class="fraction-button" onclick="insertPresetFraction(1,8)">
+<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>8</span></span>
+<span class="fraction-label">ایک آٹھواں</span>
+</button>
+
 </div>
 
 <div class="math-heading">بنیادی ریاضی کی علامات</div>
-<div class="math-grid">
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('+')">جمع +</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('−')">تفریق −</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('×')">ضرب ×</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('÷')">تقسیم ÷</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('=')">برابر =</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('≠')">برابر نہیں ≠</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('±')">جمع تفریق ±</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∓')">تفریق جمع ∓</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('<')">چھوٹا ہے &lt;</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('>')">بڑا ہے &gt;</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('≤')">چھوٹا یا برابر ≤</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('≥')">بڑا یا برابر ≥</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('≈')">تقریباً برابر ≈</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('≡')">مساوی ≡</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('%')">فی صد %</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('°')">ڈگری °</button>
+
+<div class="symbol-grid">
+<button onclick="insertSymbol('+')">+ جمع</button>
+<button onclick="insertSymbol('−')">− تفریق</button>
+<button onclick="insertSymbol('×')">× ضرب</button>
+<button onclick="insertSymbol('÷')">÷ تقسیم</button>
+<button onclick="insertSymbol('=')">= برابر</button>
+<button onclick="insertSymbol('≠')">≠ برابر نہیں</button>
+<button onclick="insertSymbol('±')">± جمع تفریق</button>
+<button onclick="insertSymbol('∓')">∓ تفریق جمع</button>
+<button onclick="insertSymbol('%')">% فیصد</button>
+<button onclick="insertSymbol('≈')">≈ تقریباً برابر</button>
+<button onclick="insertSymbol('≡')">≡ مماثل</button>
+<button onclick="insertSymbol('∞')">∞ لامحدود</button>
 </div>
 
-<div class="math-heading">جذر، طاقت اور دیگر علامات</div>
-<div class="math-grid">
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('√')">مربع جذر √</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∛')">مکعب جذر ∛</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('²')">مربع طاقت ²</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('³')">مکعب طاقت ³</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('π')">پائی π</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('θ')">تھیٹا θ</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∞')">لامحدود ∞</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∑')">مجموعہ ∑</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∫')">انٹیگرل ∫</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∠')">زاویہ ∠</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∴')">لہٰذا ∴</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∵')">کیونکہ ∵</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∈')">رکن ہے ∈</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∉')">رکن نہیں ∉</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∩')">اشتراک ∩</button>
-<button onpointerdown="keepMathFocus(event)" onclick="insertSymbol('∪')">اتحاد ∪</button>
+<div class="math-heading">موازنہ اور دیگر علامات</div>
+
+<div class="symbol-grid">
+<button onclick="insertSymbol('<')">< کم</button>
+<button onclick="insertSymbol('>')">> زیادہ</button>
+<button onclick="insertSymbol('≤')">≤ چھوٹا یا برابر</button>
+<button onclick="insertSymbol('≥')">≥ بڑا یا برابر</button>
+<button onclick="insertSymbol('∴')">∴ لہٰذا</button>
+<button onclick="insertSymbol('∵')">∵ کیونکہ</button>
+<button onclick="insertSymbol('°')">° ڈگری</button>
+<button onclick="insertSymbol('∠')">∠ زاویہ</button>
+<button onclick="insertSymbol('∈')">∈ رکن ہے</button>
+<button onclick="insertSymbol('∉')">∉ رکن نہیں</button>
+<button onclick="insertSymbol('∩')">∩ اشتراک</button>
+<button onclick="insertSymbol('∪')">∪ اتحاد</button>
+<button onclick="insertSymbol('⊂')">⊂ ذیلی مجموعہ</button>
+<button onclick="insertSymbol('⊆')">⊆ ذیلی یا برابر</button>
+<button onclick="insertSymbol('∅')">∅ خالی مجموعہ</button>
+<button onclick="insertSymbol('∴')">∴ نتیجہ</button>
 </div>
+
+<div class="math-heading">جذر، طاقت اور یونانی علامات</div>
+
+<div class="symbol-grid">
+<button onclick="insertSymbol('√')">√ مربع جذر</button>
+<button onclick="insertSymbol('∛')">∛ مکعب جذر</button>
+<button onclick="insertSymbol('²')">x² مربع</button>
+<button onclick="insertSymbol('³')">x³ مکعب</button>
+<button onclick="insertSymbol('π')">π پائی</button>
+<button onclick="insertSymbol('θ')">θ تھیٹا</button>
+<button onclick="insertSymbol('α')">α الفا</button>
+<button onclick="insertSymbol('β')">β بیٹا</button>
+<button onclick="insertSymbol('Δ')">Δ ڈیلٹا</button>
+<button onclick="insertSymbol('∑')">∑ مجموعہ</button>
+<button onclick="insertSymbol('∫')">∫ انٹیگرل</button>
+<button onclick="insertSymbol('μ')">μ میو</button>
+</div>
+
 </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
 
-let mcqs=[],shorts=[],longs=[],fills=[],tfs=[];
+let mcqs=[];
+let shorts=[];
+let longs=[];
+let fills=[];
+let tfs=[];
+
 let logoData='';
 let editingPaperId=null;
 let lastTarget=null;
 let mathType='fraction';
+let mathRenderNumber=0;
 
-let sectionMarks={mcq:'',short:'',long:'',fill:'',tf:''};
+let sectionMarks={
+mcq:'',
+short:'',
+long:'',
+fill:'',
+tf:''
+};
 
 const words={
 ur:{
-exam:'امتحان',cls:'جماعت',subject:'مضمون',chapter:'باب / ٹاپک',
-date:'تاریخ',time:'وقت',marks:'کل نمبر',teacher:'استاد',
-student:'طالب علم کا نام',roll:'رول نمبر',section:'سیکشن',
+exam:'امتحان',
+cls:'جماعت',
+subject:'مضمون',
+chapter:'باب / ٹاپک',
+date:'تاریخ',
+time:'وقت',
+marks:'کل نمبر',
+teacher:'استاد',
+student:'طالب علم کا نام',
+roll:'رول نمبر',
+section:'سیکشن',
 mcq:'حصہ اوّل: کثیر الانتخابی سوالات',
-short:'حصہ دوم: مختصر سوالات',long:'حصہ سوم: تفصیلی سوالات',
-fill:'خالی جگہیں پُر کریں',tf:'درست / غلط'
+short:'حصہ دوم: مختصر سوالات',
+long:'حصہ سوم: تفصیلی سوالات',
+fill:'خالی جگہیں پُر کریں',
+tf:'درست / غلط'
 },
 en:{
-exam:'Exam',cls:'Class',subject:'Subject',chapter:'Chapter / Topic',
-date:'Date',time:'Time',marks:'Total Marks',teacher:'Teacher',
-student:'Student Name',roll:'Roll No',section:'Section',
+exam:'Exam',
+cls:'Class',
+subject:'Subject',
+chapter:'Chapter / Topic',
+date:'Date',
+time:'Time',
+marks:'Total Marks',
+teacher:'Teacher',
+student:'Student Name',
+roll:'Roll No',
+section:'Section',
 mcq:'Section I: Multiple Choice Questions',
-short:'Section II: Short Questions',long:'Section III: Long Questions',
-fill:'Fill in the Blanks',tf:'True / False'
+short:'Section II: Short Questions',
+long:'Section III: Long Questions',
+fill:'Fill in the Blanks',
+tf:'True / False'
 }
 };
 
-function lang(){return $('paperLanguage').value==='en'?'en':'ur'}
+function lang(){
+return $('paperLanguage').value==='en'?'en':'ur';
+}
 
 function escapeHTML(v){
 return String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
 }[c]));
 }
 
 function formatText(v){
 let s=escapeHTML(v).replace(/\n/g,'<br>');
-return s.replace(/\\\(([\s\S]*?)\\\)/g,(_,f)=>'<span class="math-formula">\\('+f+'\\)</span>');
+return s.replace(
+/\\\(([\s\S]*?)\\\)/g,
+(_,f)=>'<span class="math-formula">\\('+f+'\\)</span>'
+);
 }
 
 function marksText(v){
-return v===undefined||v===null||String(v).trim()===''?'':` (${escapeHTML(v)})`;
+return v===undefined||v===null||String(v).trim()===''
+?'':` (${escapeHTML(v)})`;
 }
-function sectionTitle(t,v){return t+marksText(v)}
+
+function sectionTitle(t,v){
+return t+marksText(v);
+}
+
+/* Only question fields are remembered.
+   Math editor fields will never replace the selected question field. */
 
 function rememberTarget(el){
-if(el&&(el.tagName==='TEXTAREA'||el.tagName==='INPUT')&&el.type!=='file')lastTarget=el;
+if(el && el.classList && el.classList.contains('question-input')){
+lastTarget=el;
 }
-document.addEventListener('focusin',e=>rememberTarget(e.target));
+}
 
-/* Prevent popup buttons from stealing the selected text field's cursor */
-function keepMathFocus(e){e.preventDefault()}
+document.addEventListener('focusin',function(e){
+rememberTarget(e.target);
+});
+
+/* Add Questions */
 
 function addMCQ(d={}){
-mcqs.push({question:d.question||'',options:d.options||['','','',''],answer:d.answer||'',marks:d.marks??''});
-renderMCQs();updatePaper();
-}
-function addShort(d={}){shorts.push({question:d.question||'',marks:d.marks??''});renderShorts();updatePaper()}
-function addLong(d={}){longs.push({question:d.question||'',marks:d.marks??''});renderLongs();updatePaper()}
-function addFill(d={}){fills.push({question:d.question||'',marks:d.marks??''});renderFills();updatePaper()}
-function addTF(d={}){tfs.push({statement:d.statement||'',answer:d.answer||'',marks:d.marks??''});renderTF();updatePaper()}
-
-function deleteItem(type,i){
-({mcq:mcqs,short:shorts,long:longs,fill:fills,tf:tfs}[type]).splice(i,1);
-({mcq:renderMCQs,short:renderShorts,long:renderLongs,fill:renderFills,tf:renderTF}[type])();
+mcqs.push({
+question:d.question||'',
+options:d.options||['','','',''],
+answer:d.answer||'',
+marks:d.marks??''
+});
+renderMCQs();
 updatePaper();
 }
+
+function addShort(d={}){
+shorts.push({question:d.question||'',marks:d.marks??''});
+renderShorts();
+updatePaper();
+}
+
+function addLong(d={}){
+longs.push({question:d.question||'',marks:d.marks??''});
+renderLongs();
+updatePaper();
+}
+
+function addFill(d={}){
+fills.push({question:d.question||'',marks:d.marks??''});
+renderFills();
+updatePaper();
+}
+
+function addTF(d={}){
+tfs.push({
+statement:d.statement||'',
+answer:d.answer||'',
+marks:d.marks??''
+});
+renderTF();
+updatePaper();
+}
+
+/* Delete Questions */
+
+function deleteItem(type,i){
+({
+mcq:mcqs,
+short:shorts,
+long:longs,
+fill:fills,
+tf:tfs
+}[type]).splice(i,1);
+
+({
+mcq:renderMCQs,
+short:renderShorts,
+long:renderLongs,
+fill:renderFills,
+tf:renderTF
+}[type])();
+
+updatePaper();
+}
+
+/* Render MCQs */
 
 function renderMCQs(){
 $('mcqItems').innerHTML=mcqs.map((m,i)=>`
 <div class="item">
-<div class="item-top"><strong>MCQ ${i+1}</strong><button class="btn red" onclick="deleteItem('mcq',${i})">Delete</button></div>
-<textarea class="urdu-input" placeholder="سوال لکھیں" onfocus="rememberTarget(this)" oninput="mcqs[${i}].question=this.value;updatePaper()">${escapeHTML(m.question)}</textarea>
-<input class="question-marks-input" type="number" placeholder="اس سوال کے نمبر" value="${escapeHTML(m.marks)}" oninput="mcqs[${i}].marks=this.value;updatePaper()">
-<div class="mcq-options">${m.options.map((o,j)=>`<input class="urdu-input" placeholder="Option ${'ABCD'[j]}" value="${escapeHTML(o)}" onfocus="rememberTarget(this)" oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()">`).join('')}</div>
+<div class="item-top">
+<strong>MCQ ${i+1}</strong>
+<button class="btn red" onclick="deleteItem('mcq',${i})">Delete</button>
+</div>
+
+<textarea class="urdu-input question-input"
+placeholder="سوال لکھیں"
+onfocus="rememberTarget(this)"
+oninput="mcqs[${i}].question=this.value;updatePaper()">${escapeHTML(m.question)}</textarea>
+
+<input class="question-marks-input"
+type="number"
+placeholder="اس سوال کے نمبر"
+value="${escapeHTML(m.marks)}"
+oninput="mcqs[${i}].marks=this.value;updatePaper()">
+
+<div class="mcq-options">
+${m.options.map((o,j)=>`
+<input class="urdu-input question-input"
+placeholder="Option ${'ABCD'[j]}"
+value="${escapeHTML(o)}"
+onfocus="rememberTarget(this)"
+oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()">
+`).join('')}
+</div>
+
 <label>Correct Answer</label>
-<select onchange="mcqs[${i}].answer=this.value;updatePaper()"><option value="">Select correct answer</option>${['A','B','C','D'].map(a=>`<option value="${a}" ${m.answer===a?'selected':''}>${a}</option>`).join('')}</select>
-</div>`).join('');
+<select onchange="mcqs[${i}].answer=this.value;updatePaper()">
+<option value="">Select correct answer</option>
+${['A','B','C','D'].map(a=>`
+<option value="${a}" ${m.answer===a?'selected':''}>${a}</option>
+`).join('')}
+</select>
+</div>
+`).join('');
 }
+
+/* Render Short Questions */
 
 function renderShorts(){
 $('shortItems').innerHTML=shorts.map((o,i)=>`
 <div class="item">
-<div class="item-top"><strong>Short Question ${i+1}</strong><button class="btn red" onclick="deleteItem('short',${i})">Delete</button></div>
-<textarea class="urdu-input" placeholder="مختصر سوال لکھیں" onfocus="rememberTarget(this)" oninput="shorts[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
-<input class="question-marks-input" type="number" placeholder="اس سوال کے نمبر" value="${escapeHTML(o.marks)}" oninput="shorts[${i}].marks=this.value;updatePaper()">
-</div>`).join('');
+<div class="item-top">
+<strong>Short Question ${i+1}</strong>
+<button class="btn red" onclick="deleteItem('short',${i})">Delete</button>
+</div>
+
+<textarea class="urdu-input question-input"
+placeholder="مختصر سوال لکھیں"
+onfocus="rememberTarget(this)"
+oninput="shorts[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
+
+<input class="question-marks-input"
+type="number"
+placeholder="اس سوال کے نمبر"
+value="${escapeHTML(o.marks)}"
+oninput="shorts[${i}].marks=this.value;updatePaper()">
+</div>
+`).join('');
 }
+
+/* Render Long Questions */
 
 function renderLongs(){
 $('longItems').innerHTML=longs.map((o,i)=>`
 <div class="item">
-<div class="item-top"><strong>Long Question ${i+1}</strong><button class="btn red" onclick="deleteItem('long',${i})">Delete</button></div>
-<textarea class="urdu-input" placeholder="تفصیلی سوال لکھیں" onfocus="rememberTarget(this)" oninput="longs[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
-<input class="question-marks-input" type="number" placeholder="اس سوال کے نمبر" value="${escapeHTML(o.marks)}" oninput="longs[${i}].marks=this.value;updatePaper()">
-</div>`).join('');
+<div class="item-top">
+<strong>Long Question ${i+1}</strong>
+<button class="btn red" onclick="deleteItem('long',${i})">Delete</button>
+</div>
+
+<textarea class="urdu-input question-input"
+placeholder="تفصیلی سوال لکھیں"
+onfocus="rememberTarget(this)"
+oninput="longs[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
+
+<input class="question-marks-input"
+type="number"
+placeholder="اس سوال کے نمبر"
+value="${escapeHTML(o.marks)}"
+oninput="longs[${i}].marks=this.value;updatePaper()">
+</div>
+`).join('');
 }
+
+/* Render Fill Blanks */
 
 function renderFills(){
 $('fillItems').innerHTML=fills.map((o,i)=>`
 <div class="item">
-<div class="item-top"><strong>Fill Blank ${i+1}</strong><button class="btn red" onclick="deleteItem('fill',${i})">Delete</button></div>
-<textarea class="urdu-input" placeholder="خالی جگہ والا سوال لکھیں" onfocus="rememberTarget(this)" oninput="fills[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
-<input class="question-marks-input" type="number" placeholder="اس سوال کے نمبر" value="${escapeHTML(o.marks)}" oninput="fills[${i}].marks=this.value;updatePaper()">
-</div>`).join('');
+<div class="item-top">
+<strong>Fill Blank ${i+1}</strong>
+<button class="btn red" onclick="deleteItem('fill',${i})">Delete</button>
+</div>
+
+<textarea class="urdu-input question-input"
+placeholder="خالی جگہ والا سوال لکھیں"
+onfocus="rememberTarget(this)"
+oninput="fills[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
+
+<input class="question-marks-input"
+type="number"
+placeholder="اس سوال کے نمبر"
+value="${escapeHTML(o.marks)}"
+oninput="fills[${i}].marks=this.value;updatePaper()">
+</div>
+`).join('');
 }
+
+/* Render True False */
 
 function renderTF(){
 $('tfItems').innerHTML=tfs.map((o,i)=>`
 <div class="item">
-<div class="item-top"><strong>Statement ${i+1}</strong><button class="btn red" onclick="deleteItem('tf',${i})">Delete</button></div>
-<textarea class="urdu-input" placeholder="جملہ لکھیں" onfocus="rememberTarget(this)" oninput="tfs[${i}].statement=this.value;updatePaper()">${escapeHTML(o.statement)}</textarea>
-<input class="question-marks-input" type="number" placeholder="اس سوال کے نمبر" value="${escapeHTML(o.marks)}" oninput="tfs[${i}].marks=this.value;updatePaper()">
-<select onchange="tfs[${i}].answer=this.value;updatePaper()"><option value="">Correct answer</option><option value="true" ${o.answer==='true'?'selected':''}>True / درست</option><option value="false" ${o.answer==='false'?'selected':''}>False / غلط</option></select>
-</div>`).join('');
+<div class="item-top">
+<strong>Statement ${i+1}</strong>
+<button class="btn red" onclick="deleteItem('tf',${i})">Delete</button>
+</div>
+
+<textarea class="urdu-input question-input"
+placeholder="جملہ لکھیں"
+onfocus="rememberTarget(this)"
+oninput="tfs[${i}].statement=this.value;updatePaper()">${escapeHTML(o.statement)}</textarea>
+
+<input class="question-marks-input"
+type="number"
+placeholder="اس سوال کے نمبر"
+value="${escapeHTML(o.marks)}"
+oninput="tfs[${i}].marks=this.value;updatePaper()">
+
+<select onchange="tfs[${i}].answer=this.value;updatePaper()">
+<option value="">Correct answer</option>
+<option value="true" ${o.answer==='true'?'selected':''}>True / درست</option>
+<option value="false" ${o.answer==='false'?'selected':''}>False / غلط</option>
+</select>
+</div>
+`).join('');
 }
+
+/* MathJax Ready */
+
+async function waitForMathJax(){
+let tries=0;
+
+while(tries<100){
+if(window.MathJax && MathJax.startup && MathJax.tex2svgPromise){
+try{
+await MathJax.startup.promise;
+return true;
+}catch(e){}
+}
+await new Promise(resolve=>setTimeout(resolve,100));
+tries++;
+}
+return false;
+}
+
+/* Render a formula as a real mathematical expression */
+
+async function renderFormulaPreview(){
+const preview=$('mathPreview');
+const renderId=++mathRenderNumber;
+const formula=makeFormula();
+
+preview.innerHTML='';
+
+const ready=await waitForMathJax();
+
+if(renderId!==mathRenderNumber)return;
+
+if(!ready){
+preview.textContent='فارمولہ دکھانے کے لیے انٹرنیٹ سے MathJax لوڈ کریں۔';
+return;
+}
+
+try{
+const output=await MathJax.tex2svgPromise(formula,{display:true});
+
+if(renderId!==mathRenderNumber)return;
+
+preview.innerHTML='';
+preview.appendChild(output);
+
+}catch(error){
+preview.textContent='فارمولے میں غلطی ہے۔ دوبارہ کوشش کریں۔';
+console.error('Formula preview error:',error);
+}
+}
+
+/* Update Paper Preview */
 
 function updatePaper(){
 const w=words[lang()];
 const get=id=>$(id).value.trim();
+
 const direction=lang()==='en'?'ltr':'rtl';
 const alignment=lang()==='en'?'left':'right';
+
 let dateText=get('paperDate');
-if(dateText)dateText=new Date(dateText+'T00:00:00').toLocaleDateString('en-GB');
+
+if(dateText){
+dateText=new Date(dateText+'T00:00:00').toLocaleDateString('en-GB');
+}
 
 let html=`
 <div class="paper-header" dir="${direction}">
-<div class="preview-school">${escapeHTML(get('schoolName')||'The Risen High School')}</div>
-<div class="preview-exam">${escapeHTML(get('examName')||'Examination')}</div>
-${get('paperSubject')?`<div class="preview-subject" dir="${direction}" style="text-align:${alignment}">${escapeHTML(get('paperSubject'))}</div>`:''}
-${get('paperChapter')?`<div dir="${direction}" style="text-align:${alignment}">${lang()==='en'?'Chapter / Topic:':'باب / ٹاپک:'} ${escapeHTML(get('paperChapter'))}</div>`:''}
+<div class="preview-school">
+${escapeHTML(get('schoolName')||'The Risen High School')}
+</div>
+
+<div class="preview-exam">
+${escapeHTML(get('examName')||'Examination')}
+</div>
+
+${get('paperSubject')?`
+<div class="preview-subject" dir="${direction}" style="text-align:${alignment}">
+${escapeHTML(get('paperSubject'))}
+</div>
+`:''}
+
+${get('paperChapter')?`
+<div dir="${direction}" style="text-align:${alignment}">
+${lang()==='en'?'Chapter / Topic:':'باب / ٹاپک:'}
+${escapeHTML(get('paperChapter'))}
+</div>
+`:''}
+
 <div class="preview-meta">
 <div class="meta-cell">Class: ${escapeHTML(get('paperClass'))}</div>
 <div class="meta-cell">Time: ${escapeHTML(get('paperTime'))}</div>
@@ -490,341 +1410,749 @@ ${get('paperChapter')?`<div dir="${direction}" style="text-align:${alignment}">$
 <div class="meta-cell">Date: ${escapeHTML(dateText)}</div>
 <div class="meta-cell">Teacher: ${escapeHTML(get('teacherName'))}</div>
 <div class="meta-cell">School: ${escapeHTML(get('schoolName'))}</div>
-</div></div>
+</div>
+</div>
+
 <div class="student-row">
 <div class="student-cell">Name: ${escapeHTML(get('studentName'))}</div>
 <div class="student-cell">Roll No: ${escapeHTML(get('rollNumber'))}</div>
 <div class="student-cell">Section: ${escapeHTML(get('sectionName'))}</div>
 <div class="student-cell">Marks Obtained: ______</div>
-</div>`;
+</div>
+`;
+
+/* MCQs */
 
 if(mcqs.length){
-html+=`<div class="paper-section" dir="${direction}"><div class="paper-section-title">${sectionTitle(w.mcq,sectionMarks.mcq)}</div><div class="mcq-preview">`;
+html+=`
+<div class="paper-section" dir="${direction}">
+<div class="paper-section-title">${sectionTitle(w.mcq,sectionMarks.mcq)}</div>
+<div class="mcq-preview">
+`;
+
 mcqs.forEach((m,i)=>{
-html+=`<div class="mcq-preview-item"><div class="question-text" dir="${direction}"><strong>${i+1}.</strong> ${formatText(m.question)} ${marksText(m.marks)}</div><div class="mcq-options-preview">${m.options.map((o,j)=>`<div>(${ 'ABCD'[j] }) <span dir="${direction}">${formatText(o)}</span></div>`).join('')}</div></div>`;
+html+=`
+<div class="mcq-preview-item">
+<div class="question-text" dir="${direction}">
+<strong>${i+1}.</strong>
+${formatText(m.question)}
+${marksText(m.marks)}
+</div>
+
+<div class="mcq-options-preview">
+${m.options.map((o,j)=>`
+<div>
+(${ 'ABCD'[j] })
+<span dir="${direction}">${formatText(o)}</span>
+</div>
+`).join('')}
+</div>
+</div>
+`;
 });
+
 html+='</div></div>';
 }
 
+/* Short Questions */
+
 if(shorts.length){
-html+=`<div class="paper-section" dir="${direction}"><div class="paper-section-title">${sectionTitle(w.short,sectionMarks.short)}</div>`;
-shorts.forEach((o,i)=>html+=`<div class="q-row" dir="${direction}"><div class="q-number">${i+1}.</div><div class="question-text">${formatText(o.question)} ${marksText(o.marks)}</div></div>`);
+html+=`
+<div class="paper-section" dir="${direction}">
+<div class="paper-section-title">${sectionTitle(w.short,sectionMarks.short)}</div>
+`;
+
+shorts.forEach((o,i)=>{
+html+=`
+<div class="q-row" dir="${direction}">
+<div class="q-number">${i+1}.</div>
+<div class="question-text">
+${formatText(o.question)}
+${marksText(o.marks)}
+</div>
+</div>
+`;
+});
+
 html+='</div>';
 }
+
+/* Long Questions */
 
 if(longs.length){
-html+=`<div class="paper-section" dir="${direction}"><div class="paper-section-title">${sectionTitle(w.long,sectionMarks.long)}</div>`;
-longs.forEach((o,i)=>html+=`<div class="long-answer" dir="${direction}"><div class="question-text"><strong>${i+1}.</strong> ${formatText(o.question)} ${marksText(o.marks)}</div></div>`);
+html+=`
+<div class="paper-section" dir="${direction}">
+<div class="paper-section-title">${sectionTitle(w.long,sectionMarks.long)}</div>
+`;
+
+longs.forEach((o,i)=>{
+html+=`
+<div class="long-answer" dir="${direction}">
+<div class="question-text">
+<strong>${i+1}.</strong>
+${formatText(o.question)}
+${marksText(o.marks)}
+</div>
+</div>
+`;
+});
+
 html+='</div>';
 }
+
+/* Fill Blanks */
 
 if(fills.length){
-html+=`<div class="paper-section" dir="${direction}"><div class="paper-section-title">${sectionTitle(w.fill,sectionMarks.fill)}</div>`;
-fills.forEach((o,i)=>html+=`<div class="fill-row" dir="${direction}">${i+1}. ${formatText(o.question)} ${marksText(o.marks)}</div>`);
+html+=`
+<div class="paper-section" dir="${direction}">
+<div class="paper-section-title">${sectionTitle(w.fill,sectionMarks.fill)}</div>
+`;
+
+fills.forEach((o,i)=>{
+html+=`
+<div class="fill-row" dir="${direction}">
+${i+1}.
+${formatText(o.question)}
+${marksText(o.marks)}
+</div>
+`;
+});
+
 html+='</div>';
 }
+
+/* True False */
 
 if(tfs.length){
-html+=`<div class="paper-section" dir="${direction}"><div class="paper-section-title">${sectionTitle(w.tf,sectionMarks.tf)}</div>`;
-tfs.forEach((o,i)=>html+=`<div class="truefalse" dir="${direction}"><div>${i+1}. ${formatText(o.statement)} ${marksText(o.marks)}</div><div dir="ltr">☐ True &nbsp; ☐ False</div></div>`);
+html+=`
+<div class="paper-section" dir="${direction}">
+<div class="paper-section-title">${sectionTitle(w.tf,sectionMarks.tf)}</div>
+`;
+
+tfs.forEach((o,i)=>{
+html+=`
+<div class="truefalse" dir="${direction}">
+<div>
+${i+1}.
+${formatText(o.statement)}
+${marksText(o.marks)}
+</div>
+<div dir="ltr">☐ True &nbsp; ☐ False</div>
+</div>
+`;
+});
+
 html+='</div>';
 }
 
+/* Empty Paper */
+
 if(!mcqs.length&&!shorts.length&&!longs.length&&!fills.length&&!tfs.length){
-html+=`<div style="padding:45px;text-align:center">${lang()==='en'?'Add questions to create your paper.':'سوال شامل کریں، آپ کا پرچہ یہاں نظر آئے گا۔'}</div>`;
+html+=`
+<div style="padding:45px;text-align:center">
+${lang()==='en'
+?'Add questions to create your paper.'
+:'سوال شامل کریں، آپ کا پرچہ یہاں نظر آئے گا۔'}
+</div>
+`;
 }
 
-html+=`<div class="paper-footer"><span>${escapeHTML(get('schoolName'))}</span><span>Teacher: ${escapeHTML(get('teacherName'))}</span><span>Signature: __________</span></div>`;
+/* Footer */
+
+html+=`
+<div class="paper-footer">
+<span>${escapeHTML(get('schoolName'))}</span>
+<span>Teacher: ${escapeHTML(get('teacherName'))}</span>
+<span>Signature: __________</span>
+</div>
+`;
+
 $('paperPreview').innerHTML=html;
 $('paperPreview').dir=direction;
 $('paperPreview').style.direction=direction;
 $('paperPreview').style.textAlign=alignment;
-$('paperPreview').style.setProperty('--watermark',logoData?'url("'+logoData+'")':'none');
 
-/* Wait for MathJax to finish loading before typesetting paper formulas */
-if(window.MathJax?.startup?.promise){
-MathJax.startup.promise.then(()=>{
-if(window.MathJax.typesetPromise){
+$('paperPreview').style.setProperty(
+'--watermark',
+logoData?'url("'+logoData+'")':'none'
+);
+
+typesetPaper();
+}
+
+/* Typeset Math in Paper Preview */
+
+async function typesetPaper(){
+const ready=await waitForMathJax();
+if(!ready)return;
+
+try{
 MathJax.typesetClear([$ ('paperPreview')]);
-MathJax.typesetPromise([$ ('paperPreview')]).catch(()=>{});
+await MathJax.typesetPromise([$ ('paperPreview')]);
+}catch(e){
+console.error('Paper MathJax error:',e);
 }
-}).catch(()=>{});
 }
-}
+
+/* Language */
 
 function changeLanguage(){
 const w=words[lang()];
-const ids={lblExam:'exam',lblClass:'cls',lblSubject:'subject',lblChapter:'chapter',lblDate:'date',lblTime:'time',lblMarks:'marks',lblTeacher:'teacher',lblStudent:'student',lblRoll:'roll',lblSection:'section'};
-Object.entries(ids).forEach(([id,key])=>$(id).textContent=w[key]);
+
+const ids={
+lblExam:'exam',
+lblClass:'cls',
+lblSubject:'subject',
+lblChapter:'chapter',
+lblDate:'date',
+lblTime:'time',
+lblMarks:'marks',
+lblTeacher:'teacher',
+lblStudent:'student',
+lblRoll:'roll',
+lblSection:'section'
+};
+
+Object.entries(ids).forEach(([id,key])=>{
+$(id).textContent=w[key];
+});
+
 document.documentElement.lang=lang();
 document.documentElement.dir=lang()==='ur'?'rtl':'ltr';
+
 updatePaper();
 }
 
 /* MATH EDITOR */
+
 function openMath(){
+if(!lastTarget){
+alert('پہلے سوال لکھنے والے خانے میں کلک کریں، پھر Math Editor کھولیں۔');
+return;
+}
+
 $('mathModal').style.display='flex';
 document.body.style.overflow='hidden';
 setMathType('fraction');
 }
+
 function closeMath(){
 $('mathModal').style.display='none';
 document.body.style.overflow='';
 }
 
-/* Formula type and input fields */
+/* Formula Type */
+
 function setMathType(type){
 mathType=type;
+
 $('mathA').value='';
 $('mathB').value='';
-const a=$('mathA'),b=$('mathB');
+
+const a=$('mathA');
+const b=$('mathB');
+
 a.style.display='block';
 b.style.display='block';
 
 if(type==='fraction'){
 a.placeholder='اوپر والا عدد';
 b.placeholder='نیچے والا عدد';
-}else if(type==='root'){
+}
+else if(type==='root'){
 a.placeholder='جذر کے اندر عدد';
 b.style.display='none';
-}else if(type==='cubeRoot'){
+}
+else if(type==='cubeRoot'){
 a.placeholder='مکعب جذر کے اندر عدد';
 b.style.display='none';
-}else if(type==='power'){
+}
+else if(type==='power'){
 a.placeholder='بنیادی عدد مثلاً x';
 b.placeholder='طاقت مثلاً 2';
 }
-updateMathPreview();
+
+renderFormulaPreview();
 }
 
-/* Escape user input before putting it into preview HTML */
-function mathValue(v){
-return escapeHTML(String(v||'').trim()||'x');
-}
+/* Formula Text */
 
-/* Native HTML preview: no raw \frac code is shown in the popup */
-function updateMathPreview(){
-const a=mathValue($('mathA').value);
-const b=mathValue($('mathB').value||'2');
-let html='';
+function makeFormula(){
+const a=$('mathA').value.trim()||'x';
+const b=$('mathB').value.trim()||'2';
 
 if(mathType==='fraction'){
-html=`<span class="fraction-preview"><span class="fraction-top">${a}</span><span class="fraction-bottom">${b}</span></span>`;
-}else if(mathType==='root'){
-html=`<span class="root-preview"><span class="root-symbol">√</span><span class="root-value">${a}</span></span>`;
-}else if(mathType==='cubeRoot'){
-html=`<span class="root-preview"><span class="cube-root-index">3</span><span class="root-symbol">√</span><span class="root-value">${a}</span></span>`;
-}else if(mathType==='power'){
-html=`<span class="power-preview">${a}<sup>${b}</sup></span>`;
-}
-$('mathPreview').innerHTML=html;
+return '\\frac{'+a+'}{'+b+'}';
 }
 
-/* LaTeX inserted into question text; MathJax renders it in paper preview */
-function makeFormula(){
-const a=String($('mathA').value.trim()||'x').replace(/[{}]/g,'');
-const b=String($('mathB').value.trim()||'2').replace(/[{}]/g,'');
-if(mathType==='fraction')return '\\frac{'+a+'}{'+b+'}';
-if(mathType==='root')return '\\sqrt{'+a+'}';
-if(mathType==='cubeRoot')return '\\sqrt[3]{'+a+'}';
-if(mathType==='power')return '{'+a+'}^{'+b+'}';
+if(mathType==='root'){
+return '\\sqrt{'+a+'}';
+}
+
+if(mathType==='cubeRoot'){
+return '\\sqrt[3]{'+a+'}';
+}
+
+if(mathType==='power'){
+return '{'+a+'}^{'+b+'}';
+}
+
 return a;
 }
 
-$('mathA').addEventListener('input',updateMathPreview);
-$('mathB').addEventListener('input',updateMathPreview);
+/* Update Formula on Typing */
+
+$('mathA').addEventListener('input',renderFormulaPreview);
+$('mathB').addEventListener('input',renderFormulaPreview);
+
+/* Insert Formula into Question */
 
 function insertMathFormula(){
+if(!lastTarget)return;
+
 const formula='\\('+makeFormula()+'\\)';
 insertIntoTarget(formula);
 closeMath();
 }
 
-function insertSymbol(symbol){insertIntoTarget(symbol)}
+/* Insert Ready Fraction */
+
+function insertPresetFraction(top,bottom){
+const formula='\\(\\frac{'+top+'}{'+bottom+'}\\)';
+insertIntoTarget(formula);
+}
+
+/* Insert Symbols */
+
+function insertSymbol(symbol){
+insertIntoTarget(symbol);
+}
+
+/* Insert at Cursor Position */
 
 function insertIntoTarget(value){
 const target=lastTarget;
+
 if(!target)return;
+
+if(!document.body.contains(target)){
+lastTarget=null;
+return;
+}
 
 const start=target.selectionStart??target.value.length;
 const end=target.selectionEnd??target.value.length;
 const oldValue=target.value;
-target.value=oldValue.substring(0,start)+value+oldValue.substring(end);
+
+target.value=
+oldValue.substring(0,start)+
+value+
+oldValue.substring(end);
+
 target.focus();
+
 const newPosition=start+value.length;
+
 target.setSelectionRange(newPosition,newPosition);
+
 target.dispatchEvent(new Event('input',{bubbles:true}));
 }
 
-/* Logo */
+/* Keep cursor target when tapping popup buttons */
+
+document.addEventListener('pointerdown',function(e){
+if(e.target.closest('.math-box button')){
+e.preventDefault();
+}
+});
+
+/* Upload Logo */
+
 function uploadLogo(event){
 const file=event.target.files[0];
 if(!file)return;
-if(!file.type.startsWith('image/')){alert('براہ کرم تصویر منتخب کریں۔');return}
-if(file.size>5*1024*1024){alert('براہ کرم 5 MB سے چھوٹا لوگو منتخب کریں۔');event.target.value='';return}
+
+if(!file.type.startsWith('image/')){
+alert('براہ کرم تصویر منتخب کریں۔');
+return;
+}
+
+if(file.size>5*1024*1024){
+alert('براہ کرم 5 MB سے چھوٹا لوگو منتخب کریں۔');
+event.target.value='';
+return;
+}
+
 const reader=new FileReader();
+
 reader.onload=e=>{
 logoData=e.target.result;
-$('logoStatus').textContent='آپ کا لوگو اپلوڈ ہوگیا ہے۔';
-updatePaper();autoSave();
+
+$('logoStatus').textContent=
+'آپ کا لوگو اپلوڈ ہوگیا ہے۔ اب ہر صفحے پر Watermark نظر آئے گا۔';
+
+updatePaper();
+autoSave();
 };
+
 reader.readAsDataURL(file);
 }
+
+/* Remove Logo */
+
 function removeLogo(){
 logoData='';
 $('logoUpload').value='';
 $('logoStatus').textContent='لوگو ہٹا دیا گیا ہے۔';
-updatePaper();autoSave();
+updatePaper();
+autoSave();
 }
 
-/* Save and load data */
+/* Get Form Data */
+
 function getFormData(){
 return{
-schoolName:$('schoolName').value,examName:$('examName').value,
-paperClass:$('paperClass').value,paperSubject:$('paperSubject').value,
-paperChapter:$('paperChapter').value,paperDate:$('paperDate').value,
-paperTime:$('paperTime').value,totalMarks:$('totalMarks').value,
-teacherName:$('teacherName').value,studentName:$('studentName').value,
-rollNumber:$('rollNumber').value,sectionName:$('sectionName').value,
-paperLanguage:$('paperLanguage').value,mcqs,shorts,longs,fills,tfs,sectionMarks,logoData
+schoolName:$('schoolName').value,
+examName:$('examName').value,
+paperClass:$('paperClass').value,
+paperSubject:$('paperSubject').value,
+paperChapter:$('paperChapter').value,
+paperDate:$('paperDate').value,
+paperTime:$('paperTime').value,
+totalMarks:$('totalMarks').value,
+teacherName:$('teacherName').value,
+studentName:$('studentName').value,
+rollNumber:$('rollNumber').value,
+sectionName:$('sectionName').value,
+paperLanguage:$('paperLanguage').value,
+mcqs,
+shorts,
+longs,
+fills,
+tfs,
+sectionMarks,
+logoData
 };
 }
 
+/* Load Form Data */
+
 function loadFormData(d){
-const ids=['schoolName','examName','paperClass','paperSubject','paperChapter','paperDate','paperTime','totalMarks','teacherName','studentName','rollNumber','sectionName','paperLanguage'];
-ids.forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});
-mcqs=d.mcqs||[];shorts=d.shorts||[];longs=d.longs||[];fills=d.fills||[];tfs=d.tfs||[];
-sectionMarks={mcq:'',short:'',long:'',fill:'',tf:'',...(d.sectionMarks||{})};
-Object.keys(sectionMarks).forEach(k=>$(k+'SectionMarks').value=sectionMarks[k]);
+const ids=[
+'schoolName','examName','paperClass','paperSubject',
+'paperChapter','paperDate','paperTime','totalMarks',
+'teacherName','studentName','rollNumber','sectionName',
+'paperLanguage'
+];
+
+ids.forEach(id=>{
+if(d[id]!==undefined){
+$(id).value=d[id];
+}
+});
+
+mcqs=d.mcqs||[];
+shorts=d.shorts||[];
+longs=d.longs||[];
+fills=d.fills||[];
+tfs=d.tfs||[];
+
+sectionMarks={
+mcq:'',
+short:'',
+long:'',
+fill:'',
+tf:'',
+...(d.sectionMarks||{})
+};
+
+Object.keys(sectionMarks).forEach(k=>{
+$(k+'SectionMarks').value=sectionMarks[k];
+});
+
 mcqs=mcqs.map(o=>({...o,marks:o.marks??''}));
 shorts=shorts.map(o=>({...o,marks:o.marks??''}));
 longs=longs.map(o=>({...o,marks:o.marks??''}));
 fills=fills.map(o=>({...o,marks:o.marks??''}));
 tfs=tfs.map(o=>({...o,marks:o.marks??''}));
+
 logoData=d.logoData||'';
 $('logoStatus').textContent=logoData?'لوگو موجود ہے۔':'';
-renderMCQs();renderShorts();renderLongs();renderFills();renderTF();changeLanguage();
+
+renderMCQs();
+renderShorts();
+renderLongs();
+renderFills();
+renderTF();
+
+changeLanguage();
 }
 
+/* Saved Papers */
+
 function getSavedPapers(){
-try{return JSON.parse(localStorage.getItem('risenSavedPapers')||'[]')}catch(e){return[]}
+try{
+return JSON.parse(localStorage.getItem('risenSavedPapers')||'[]');
+}catch(e){
+return[];
+}
 }
 
 function savePaper(){
-const title=prompt('پرچے کا نام لکھیں:',$('paperSubject').value||$('examName').value||'New Paper');
+const title=prompt(
+'پرچے کا نام لکھیں:',
+$('paperSubject').value||
+$('examName').value||
+'New Paper'
+);
+
 if(title===null)return;
+
 const saved=getSavedPapers();
-const paper={id:Date.now().toString(),title,data:getFormData(),savedAt:new Date().toLocaleString()};
+
+const paper={
+id:Date.now().toString(),
+title,
+data:getFormData(),
+savedAt:new Date().toLocaleString()
+};
+
 saved.unshift(paper);
+
 try{
 localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
 editingPaperId=paper.id;
 alert('پرچہ محفوظ ہوگیا۔');
 renderSavedPapers();
-}catch(e){alert('محفوظ کرنے میں مسئلہ آیا۔ لوگو کا سائز کم کرکے کوشش کریں۔')}
+}catch(e){
+alert('محفوظ کرنے میں مسئلہ آیا۔ لوگو کا سائز کم کرکے کوشش کریں۔');
 }
+}
+
+/* Render Saved Papers */
 
 function renderSavedPapers(){
 const saved=getSavedPapers();
-if(!saved.length){$('savedPapersList').innerHTML='<p>ابھی کوئی پرچہ محفوظ نہیں ہے۔</p>';return}
-$('savedPapersList').innerHTML=saved.map(p=>`
-<div class="saved-card"><strong>${escapeHTML(p.title)}</strong><br><small>${escapeHTML(p.savedAt||'')}</small><br>
-<button class="btn blue" onclick="openSavedPaper('${p.id}')">Open / Edit</button>
-<button class="btn red" onclick="deleteSavedPaper('${p.id}')">Delete</button></div>`).join('');
+
+if(!saved.length){
+$('savedPapersList').innerHTML='<p>ابھی کوئی پرچہ محفوظ نہیں ہے۔</p>';
+return;
 }
+
+$('savedPapersList').innerHTML=saved.map(p=>`
+<div class="saved-card">
+<strong>${escapeHTML(p.title)}</strong>
+<br>
+<small>${escapeHTML(p.savedAt||'')}</small>
+<br>
+<button class="btn blue" onclick="openSavedPaper('${p.id}')">Open / Edit</button>
+<button class="btn red" onclick="deleteSavedPaper('${p.id}')">Delete</button>
+</div>
+`).join('');
+}
+
+/* Open Saved Paper */
 
 function openSavedPaper(id){
 const p=getSavedPapers().find(p=>p.id===id);
 if(!p)return;
-loadFormData(p.data);editingPaperId=p.id;showTab('paper');
+
+loadFormData(p.data);
+editingPaperId=p.id;
+showTab('paper');
 }
+
+/* Delete Saved Paper */
+
 function deleteSavedPaper(id){
 if(!confirm('کیا آپ یہ پرچہ حذف کرنا چاہتے ہیں؟'))return;
-localStorage.setItem('risenSavedPapers',JSON.stringify(getSavedPapers().filter(p=>p.id!==id)));
+
+localStorage.setItem(
+'risenSavedPapers',
+JSON.stringify(getSavedPapers().filter(p=>p.id!==id))
+);
+
 renderSavedPapers();
 }
 
+/* Save Draft */
+
 function saveDraft(){
 try{
-localStorage.setItem('risenPaperMakerDraft',JSON.stringify(getFormData()));
+localStorage.setItem(
+'risenPaperMakerDraft',
+JSON.stringify(getFormData())
+);
 alert('Draft محفوظ ہوگیا۔');
-}catch(e){alert('Draft محفوظ نہیں ہوسکا۔ لوگو کا سائز کم کرکے کوشش کریں۔')}
+}catch(e){
+alert('Draft محفوظ نہیں ہوسکا۔ لوگو کا سائز کم کرکے کوشش کریں۔');
 }
+}
+
+/* Load Draft */
+
 function loadDraft(){
 try{
 const d=localStorage.getItem('risenPaperMakerDraft');
-if(!d){alert('کوئی Draft موجود نہیں۔');return}
-loadFormData(JSON.parse(d));editingPaperId=null;alert('Draft کھل گیا۔');
-}catch(e){alert('Draft لوڈ نہیں ہوسکا۔')}
+
+if(!d){
+alert('کوئی Draft موجود نہیں۔');
+return;
 }
+
+loadFormData(JSON.parse(d));
+editingPaperId=null;
+alert('Draft کھل گیا۔');
+
+}catch(e){
+alert('Draft لوڈ نہیں ہوسکا۔');
+}
+}
+
+/* Clear Questions */
 
 function clearAll(){
 if(!confirm('کیا آپ تمام سوالات صاف کرنا چاہتے ہیں؟'))return;
-mcqs=[];shorts=[];longs=[];fills=[];tfs=[];
-renderMCQs();renderShorts();renderLongs();renderFills();renderTF();
-updatePaper();autoSave();
+
+mcqs=[];
+shorts=[];
+longs=[];
+fills=[];
+tfs=[];
+
+renderMCQs();
+renderShorts();
+renderLongs();
+renderFills();
+renderTF();
+
+updatePaper();
+autoSave();
 }
+
+/* Tabs */
 
 function showTab(tab){
 $('paperSection').classList.toggle('hidden',tab!=='paper');
 $('savedSection').classList.toggle('hidden',tab!=='saved');
 $('paperTab').classList.toggle('active',tab==='paper');
 $('savedTab').classList.toggle('active',tab==='saved');
-if(tab==='saved')renderSavedPapers();
+
+if(tab==='saved'){
+renderSavedPapers();
+}
 }
 
-function printDocument(){updatePaper();window.print()}
+/* Print */
+
+function printDocument(){
+updatePaper();
+window.print();
+}
+
+/* Download PNG */
 
 async function downloadPaper(){
 updatePaper();
-if(typeof html2canvas==='undefined'){alert('PNG کے لیے انٹرنیٹ آن کریں۔');return}
+
+if(typeof html2canvas==='undefined'){
+alert('PNG کے لیے انٹرنیٹ آن کریں۔');
+return;
+}
+
 try{
-if(document.fonts?.ready)await document.fonts.ready;
-if(window.MathJax?.startup?.promise){
-await MathJax.startup.promise;
-if(window.MathJax.typesetPromise){
-MathJax.typesetClear([$ ('paperPreview')]);
-await MathJax.typesetPromise([$ ('paperPreview')]);
+if(document.fonts?.ready){
+await document.fonts.ready;
 }
+
+await typesetPaper();
+
+const canvas=await html2canvas(
+$('paperPreview'),
+{
+scale:2,
+backgroundColor:'#ffffff',
+useCORS:true
 }
-const canvas=await html2canvas($('paperPreview'),{scale:2,backgroundColor:'#ffffff',useCORS:true});
+);
+
 const link=document.createElement('a');
 link.download='The-Risen-High-School-Paper.png';
 link.href=canvas.toDataURL('image/png');
 link.click();
-}catch(e){alert('PNG بنانے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔')}
+
+}catch(e){
+alert('PNG بنانے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔');
+console.error(e);
+}
 }
 
-/* Auto save */
+/* Auto Save */
+
 let autoTimer;
+
 function autoSave(){
 clearTimeout(autoTimer);
+
 autoTimer=setTimeout(()=>{
-try{localStorage.setItem('risenPaperMakerAutoSave',JSON.stringify(getFormData()))}catch(e){}
+try{
+localStorage.setItem(
+'risenPaperMakerAutoSave',
+JSON.stringify(getFormData())
+);
+}catch(e){}
 },700);
 }
+
 document.addEventListener('input',autoSave);
 document.addEventListener('change',autoSave);
 
+/* Keyboard Shortcuts */
+
 document.addEventListener('keydown',e=>{
-if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveDraft()}
-if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){e.preventDefault();printDocument()}
-if(e.key==='Escape'&&$('mathModal').style.display==='flex')closeMath();
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
+e.preventDefault();
+saveDraft();
+}
+
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){
+e.preventDefault();
+printDocument();
+}
+
+if(e.key==='Escape' && $('mathModal').style.display==='flex'){
+closeMath();
+}
 });
 
-/* Initial setup */
-renderMCQs();renderShorts();renderLongs();renderFills();renderTF();
-changeLanguage();updatePaper();renderSavedPapers();
+/* Initial Setup */
+
+renderMCQs();
+renderShorts();
+renderLongs();
+renderFills();
+renderTF();
+
+changeLanguage();
+updatePaper();
+renderSavedPapers();
+
 </script>
 
+<!-- Service Worker -->
+
 <script>
-if('serviceWorker'in navigator){
+if('serviceWorker' in navigator){
 window.addEventListener('load',function(){
 navigator.serviceWorker.register('./service-worker.js')
-.then(r=>{console.log('Risen Paper Offline Ready');r.update()})
+.then(r=>{
+console.log('Risen Paper Offline Ready');
+r.update();
+})
 .catch(e=>console.error('Offline Error:',e));
 });
 }
 </script>
+
 </body>
 </html>
