@@ -1,33 +1,61 @@
 
-const CACHE_NAME = "risen-paper-v3";
+const CACHE_NAME = "risen-paper-v4";
 
-const APP_FILES = [
+const REQUIRED_FILES = [
   "./",
-  "./index.html",
+  "./index.html"
+];
+
+const OPTIONAL_FILES = [
   "./manifest.json",
+  "./logo.png",
   "./file_000000007574821088b2eb83486c4b24.png"
 ];
 
+const APP_URL = new URL("./index.html", self.registration.scope).href;
+
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      // ضروری فائلیں محفوظ کریں
+      for (const file of REQUIRED_FILES) {
+        const url = new URL(file, self.registration.scope).href;
+        await cache.add(url);
+      }
+
+      // اضافی فائلیں موجود ہوں تو محفوظ کریں
+      for (const file of OPTIONAL_FILES) {
+        try {
+          const url = new URL(file, self.registration.scope).href;
+          await cache.add(url);
+        } catch (error) {
+          console.log("Optional file skipped:", file);
+        }
+      }
+
+      await self.skipWaiting();
+    })()
   );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
         keys
           .filter(key =>
             key.startsWith("risen-paper-") &&
             key !== CACHE_NAME
           )
           .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+      );
+
+      await self.clients.claim();
+    })()
   );
 });
 
@@ -38,60 +66,56 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  if (url.origin !== self.location.origin) {
+  // صفحہ کھولنے کے لیے
+  if (request.mode === "navigate") {
     event.respondWith(
-      caches.open(CACHE_NAME).then(async cache => {
-        const cached = await cache.match(request);
-        if (cached) return cached;
-
+      (async () => {
         try {
           const response = await fetch(request);
 
-          if (response.ok || response.type === "opaque") {
-            cache.put(request, response.clone()).catch(() => {});
+          if (response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(APP_URL, response.clone());
           }
 
           return response;
         } catch (error) {
-          return Response.error();
-        }
-      })
-    );
-    return;
-  }
+          const cached =
+            await caches.match(APP_URL) ||
+            await caches.match(new URL("./", self.registration.scope).href);
 
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            caches.open(CACHE_NAME).then(cache =>
-              cache.put("./index.html", response.clone())
-            );
-          }
-          return response;
-        })
-        .catch(async () => {
-          return await caches.match("./index.html") ||
-                 await caches.match("./") ||
-                 Response.error();
-        })
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(request).then(response => {
-        if (response.ok) {
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put(request, response.clone())
+          return cached || new Response(
+            "Offline page available nahi hai. Pehle internet ke sath app open karein.",
+            {
+              status: 503,
+              headers: { "Content-Type": "text/plain; charset=utf-8" }
+            }
           );
         }
+      })()
+    );
+    return;
+  }
+
+  // باقی فائلوں کے لیے
+  event.respondWith(
+    (async () => {
+      const cached = await caches.match(request);
+
+      if (cached) return cached;
+
+      try {
+        const response = await fetch(request);
+
+        if (response.ok || response.type === "opaque") {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+
         return response;
-      });
-    })
+      } catch (error) {
+        return Response.error();
+      }
+    })()
   );
 });
