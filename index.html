@@ -1,14 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#176b55">
+<link rel="manifest" href="./manifest.json">
 <title>The Risen High School Paper Maker</title>
 
 <style>
-/* فونٹ اب ایپ کے اپنے فولڈر سے لوڈ ہوگا */
 @font-face{
 font-family:'Jameel';
 src:url('./JameelNooriNastaleeq.woff') format('woff');
@@ -409,178 +408,6 @@ border-radius:9px;
 margin-bottom:10px;
 }
 
-/* Math Editor Popup */
-
-.math-modal{
-display:none;
-position:fixed;
-inset:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.86);
-z-index:999999;
-align-items:center;
-justify-content:center;
-padding:0;
-}
-
-.math-box{
-background:white;
-width:100%;
-height:100%;
-max-width:760px;
-overflow-y:auto;
-overscroll-behavior:contain;
-padding:16px;
-padding-bottom:35px;
-border-radius:0;
-}
-
-.math-box h2{
-color:#1457d9;
-margin:8px 0 12px;
-font-size:24px;
-text-align:center;
-}
-
-.math-close{
-position:sticky;
-top:0;
-float:left;
-border:0;
-background:#d93636;
-color:white;
-border-radius:7px;
-padding:10px 15px;
-font-size:17px;
-z-index:5;
-}
-
-.math-help{
-font-size:14px;
-color:#555;
-line-height:1.8;
-clear:both;
-padding-top:8px;
-}
-
-.math-heading{
-background:#eef2ff;
-color:#123e82;
-padding:10px;
-border-radius:8px;
-margin:18px 0 10px;
-font-size:18px;
-font-weight:bold;
-}
-
-.math-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:9px;
-}
-
-.math-grid button{
-min-height:54px;
-padding:10px;
-border:1px solid #ccd5e3;
-background:#f5f7fb;
-border-radius:9px;
-font-family:'Jameel',Arial,sans-serif;
-font-size:19px;
-}
-
-.math-grid button:active{background:#dce9ff}
-
-.math-inputs{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px;
-margin-top:12px;
-}
-
-.math-inputs input{
-min-width:0;
-height:48px;
-text-align:center;
-font-size:18px;
-}
-
-.math-preview{
-padding:15px;
-background:#eef2ff;
-border:1px solid #cbdaf5;
-border-radius:8px;
-margin:12px 0;
-min-height:75px;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-font-size:27px;
-direction:ltr;
-overflow-x:auto;
-}
-
-.math-preview mjx-container{max-width:100%}
-
-.math-modal-actions{
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-margin-top:14px;
-}
-
-.math-modal-actions button{
-flex:1;
-min-height:48px;
-font-family:'Jameel',Arial,sans-serif;
-font-size:17px;
-}
-
-.fraction-button{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:12px;
-}
-
-.fraction-display{
-display:inline-flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-direction:ltr;
-font-family:Arial,sans-serif;
-font-size:20px;
-line-height:1.05;
-min-width:23px;
-}
-
-.fraction-display .fraction-line{
-width:100%;
-min-width:22px;
-border-top:2px solid #111;
-margin:2px 0;
-}
-
-.fraction-label{font-family:'Jameel',Arial,sans-serif}
-
-.symbol-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
-}
-
-.symbol-grid button{
-min-height:54px;
-border:1px solid #ccd5e3;
-background:#f5f7fb;
-border-radius:8px;
-font-size:22px;
-font-family:'Jameel',Arial,sans-serif;
-}
-
 @media(max-width:950px){
 .workspace{grid-template-columns:1fr}
 }
@@ -592,17 +419,6 @@ font-family:'Jameel',Arial,sans-serif;
 .tabs{flex-direction:column}
 .mcq-options{grid-template-columns:1fr}
 .paper-stage{padding:4px}
-.math-modal{padding:0}
-.math-box{
-width:100%;
-height:100%;
-max-width:none;
-padding:13px;
-padding-bottom:30px;
-}
-.math-grid button{font-size:17px;min-height:52px}
-.math-preview{font-size:22px}
-.symbol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @page{size:A4;margin:0}
@@ -635,18 +451,6 @@ print-color-adjust:exact;
 }
 </style>
 
-<script>
-window.MathJax={
-tex:{
-inlineMath:[['\\(','\\)']],
-displayMath:[['\\[','\\]']]
-},
-svg:{fontCache:'global'},
-startup:{typeset:false}
-};
-</script>
-
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 
@@ -736,9 +540,6 @@ startup:{typeset:false}
 <input id="sectionName" oninput="updatePaper()">
 </div>
 </div>
-
-<h3>Math Symbols / ریاضی کی علامات</h3>
-<button class="btn blue" onclick="openMath()">Open Math Formula Editor</button>
 
 <div class="section-box">
 <div class="section-head">
@@ -830,142 +631,6 @@ startup:{typeset:false}
 
 </main>
 
-<div class="math-modal" id="mathModal">
-<div class="math-box">
-
-<button class="math-close" onclick="closeMath()">✕ بند کریں</button>
-
-<h2>Math Formula Editor</h2>
-
-<p class="math-help">
-فارمولے کی قسم منتخب کریں، خانے پُر کریں اور فارمولا سوال میں شامل کریں۔
-</p>
-
-<div class="math-heading">فارمولے بنائیں</div>
-
-<div class="math-grid">
-<button onclick="setMathType('fraction')">کسر بنائیں ½</button>
-<button onclick="setMathType('root')">مربع جذر √</button>
-<button onclick="setMathType('cubeRoot')">مکعب جذر ∛</button>
-<button onclick="setMathType('power')">طاقت x²</button>
-</div>
-
-<div id="mathFields" class="math-inputs">
-<input id="mathA" placeholder="اوپر والا عدد">
-<input id="mathB" placeholder="نیچے والا عدد">
-</div>
-
-<div class="math-preview" id="mathPreview">
-فارمولہ یہاں نظر آئے گا
-</div>
-
-<div class="math-modal-actions">
-<button class="btn blue" onclick="insertMathFormula()">سوال میں شامل کریں</button>
-<button class="btn gray" onclick="closeMath()">بند کریں</button>
-</div>
-
-<div class="math-heading">کسری علامات</div>
-
-<div class="math-grid">
-<button class="fraction-button" onclick="insertPresetFraction(1,2)">
-<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>2</span></span>
-<span class="fraction-label">آدھا</span>
-</button>
-
-<button class="fraction-button" onclick="insertPresetFraction(1,3)">
-<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>3</span></span>
-<span class="fraction-label">ایک تہائی</span>
-</button>
-
-<button class="fraction-button" onclick="insertPresetFraction(2,3)">
-<span class="fraction-display"><span>2</span><span class="fraction-line"></span><span>3</span></span>
-<span class="fraction-label">دو تہائی</span>
-</button>
-
-<button class="fraction-button" onclick="insertPresetFraction(1,4)">
-<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>4</span></span>
-<span class="fraction-label">چوتھائی</span>
-</button>
-
-<button class="fraction-button" onclick="insertPresetFraction(3,4)">
-<span class="fraction-display"><span>3</span><span class="fraction-line"></span><span>4</span></span>
-<span class="fraction-label">تین چوتھائی</span>
-</button>
-
-<button class="fraction-button" onclick="insertPresetFraction(1,5)">
-<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>5</span></span>
-<span class="fraction-label">ایک پانچواں</span>
-</button>
-
-<button class="fraction-button" onclick="insertPresetFraction(1,6)">
-<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>6</span></span>
-<span class="fraction-label">ایک چھٹا</span>
-</button>
-
-<button class="fraction-button" onclick="insertPresetFraction(1,8)">
-<span class="fraction-display"><span>1</span><span class="fraction-line"></span><span>8</span></span>
-<span class="fraction-label">ایک آٹھواں</span>
-</button>
-</div>
-
-<div class="math-heading">بنیادی ریاضی کی علامات</div>
-
-<div class="symbol-grid">
-<button onclick="insertSymbol('+')">+ جمع</button>
-<button onclick="insertSymbol('−')">− تفریق</button>
-<button onclick="insertSymbol('×')">× ضرب</button>
-<button onclick="insertSymbol('÷')">÷ تقسیم</button>
-<button onclick="insertSymbol('=')">= برابر</button>
-<button onclick="insertSymbol('≠')">≠ برابر نہیں</button>
-<button onclick="insertSymbol('±')">± جمع تفریق</button>
-<button onclick="insertSymbol('∓')">∓ تفریق جمع</button>
-<button onclick="insertSymbol('%')">% فیصد</button>
-<button onclick="insertSymbol('≈')">≈ تقریباً برابر</button>
-<button onclick="insertSymbol('≡')">≡ مماثل</button>
-<button onclick="insertSymbol('∞')">∞ لامحدود</button>
-</div>
-
-<div class="math-heading">موازنہ اور دیگر علامات</div>
-
-<div class="symbol-grid">
-<button onclick="insertSymbol('<')">&lt; کم</button>
-<button onclick="insertSymbol('>')">&gt; زیادہ</button>
-<button onclick="insertSymbol('≤')">≤ چھوٹا یا برابر</button>
-<button onclick="insertSymbol('≥')">≥ بڑا یا برابر</button>
-<button onclick="insertSymbol('∴')">∴ لہٰذا</button>
-<button onclick="insertSymbol('∵')">∵ کیونکہ</button>
-<button onclick="insertSymbol('°')">° ڈگری</button>
-<button onclick="insertSymbol('∠')">∠ زاویہ</button>
-<button onclick="insertSymbol('∈')">∈ رکن ہے</button>
-<button onclick="insertSymbol('∉')">∉ رکن نہیں</button>
-<button onclick="insertSymbol('∩')">∩ اشتراک</button>
-<button onclick="insertSymbol('∪')">∪ اتحاد</button>
-<button onclick="insertSymbol('⊂')">⊂ ذیلی مجموعہ</button>
-<button onclick="insertSymbol('⊆')">⊆ ذیلی یا برابر</button>
-<button onclick="insertSymbol('∅')">∅ خالی مجموعہ</button>
-<button onclick="insertSymbol('∴')">∴ نتیجہ</button>
-</div>
-
-<div class="math-heading">جذر، طاقت اور یونانی علامات</div>
-
-<div class="symbol-grid">
-<button onclick="insertSymbol('√')">√ مربع جذر</button>
-<button onclick="insertSymbol('∛')">∛ مکعب جذر</button>
-<button onclick="insertSymbol('²')">x² مربع</button>
-<button onclick="insertSymbol('³')">x³ مکعب</button>
-<button onclick="insertSymbol('π')">π پائی</button>
-<button onclick="insertSymbol('θ')">θ تھیٹا</button>
-<button onclick="insertSymbol('α')">α الفا</button>
-<button onclick="insertSymbol('β')">β بیٹا</button>
-<button onclick="insertSymbol('Δ')">Δ ڈیلٹا</button>
-<button onclick="insertSymbol('∑')">∑ مجموعہ</button>
-<button onclick="insertSymbol('∫')">∫ انٹیگرل</button>
-<button onclick="insertSymbol('μ')">μ میو</button>
-</div>
-
-</div>
-</div>
-
 <script>
 const $=id=>document.getElementById(id);
 
@@ -977,10 +642,6 @@ let tfs=[];
 
 let logoData='';
 let editingPaperId=null;
-let lastTarget=null;
-let mathType='fraction';
-let mathRenderNumber=0;
-let typesetQueue=Promise.resolve();
 
 let sectionMarks={
 mcq:'',
@@ -1043,12 +704,9 @@ return String(v??'').replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
+/* Text formatting: plain text and line breaks only */
 function formatText(v){
-let s=escapeHTML(v).replace(/\n/g,'<br>');
-return s.replace(
-/\\\(([\s\S]*?)\\\)/g,
-(_,f)=>'<span class="math-formula">\\('+f+'\\)</span>'
-);
+return escapeHTML(v).replace(/\n/g,'<br>');
 }
 
 function marksText(v){
@@ -1059,16 +717,6 @@ return v===undefined||v===null||String(v).trim()===''
 function sectionTitle(t,v){
 return t+marksText(v);
 }
-
-function rememberTarget(el){
-if(el && el.classList && el.classList.contains('question-input')){
-lastTarget=el;
-}
-}
-
-document.addEventListener('focusin',function(e){
-rememberTarget(e.target);
-});
 
 /* Add Questions */
 
@@ -1145,7 +793,6 @@ $('mcqItems').innerHTML=mcqs.map((m,i)=>`
 
 <textarea class="urdu-input question-input"
 placeholder="سوال لکھیں"
-onfocus="rememberTarget(this)"
 oninput="mcqs[${i}].question=this.value;updatePaper()">${escapeHTML(m.question)}</textarea>
 
 <input class="question-marks-input"
@@ -1159,7 +806,6 @@ ${m.options.map((o,j)=>`
 <input class="urdu-input question-input"
 placeholder="Option ${'ABCD'[j]}"
 value="${escapeHTML(o)}"
-onfocus="rememberTarget(this)"
 oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()">
 `).join('')}
 </div>
@@ -1187,7 +833,6 @@ $('shortItems').innerHTML=shorts.map((o,i)=>`
 
 <textarea class="urdu-input question-input"
 placeholder="مختصر سوال لکھیں"
-onfocus="rememberTarget(this)"
 oninput="shorts[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
 
 <input class="question-marks-input"
@@ -1211,7 +856,6 @@ $('longItems').innerHTML=longs.map((o,i)=>`
 
 <textarea class="urdu-input question-input"
 placeholder="تفصیلی سوال لکھیں"
-onfocus="rememberTarget(this)"
 oninput="longs[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
 
 <input class="question-marks-input"
@@ -1235,7 +879,6 @@ $('fillItems').innerHTML=fills.map((o,i)=>`
 
 <textarea class="urdu-input question-input"
 placeholder="خالی جگہ والا سوال لکھیں"
-onfocus="rememberTarget(this)"
 oninput="fills[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
 
 <input class="question-marks-input"
@@ -1259,7 +902,6 @@ $('tfItems').innerHTML=tfs.map((o,i)=>`
 
 <textarea class="urdu-input question-input"
 placeholder="جملہ لکھیں"
-onfocus="rememberTarget(this)"
 oninput="tfs[${i}].statement=this.value;updatePaper()">${escapeHTML(o.statement)}</textarea>
 
 <input class="question-marks-input"
@@ -1275,58 +917,6 @@ oninput="tfs[${i}].marks=this.value;updatePaper()">
 </select>
 </div>
 `).join('');
-}
-
-/* MathJax Ready */
-
-async function waitForMathJax(){
-let tries=0;
-
-while(tries<150){
-if(window.MathJax && MathJax.startup && MathJax.tex2svgPromise){
-try{
-await MathJax.startup.promise;
-return true;
-}catch(e){}
-}
-
-await new Promise(resolve=>setTimeout(resolve,100));
-tries++;
-}
-
-return false;
-}
-
-/* Formula Preview */
-
-async function renderFormulaPreview(){
-const preview=$('mathPreview');
-const renderId=++mathRenderNumber;
-const formula=makeFormula();
-
-preview.innerHTML='';
-
-const ready=await waitForMathJax();
-
-if(renderId!==mathRenderNumber)return;
-
-if(!ready){
-preview.textContent='فارمولہ دکھانے کے لیے MathJax لوڈ نہیں ہوا۔ انٹرنیٹ آن کرکے دوبارہ کوشش کریں۔';
-return;
-}
-
-try{
-const output=await MathJax.tex2svgPromise(formula,{display:true});
-
-if(renderId!==mathRenderNumber)return;
-
-preview.innerHTML='';
-preview.appendChild(output);
-
-}catch(error){
-preview.textContent='فارمولے میں غلطی ہے۔ دوبارہ کوشش کریں۔';
-console.error('Formula preview error:',error);
-}
 }
 
 /* Update Paper Preview */
@@ -1543,28 +1133,6 @@ $('paperPreview').style.setProperty(
 '--watermark',
 logoData?'url("'+logoData+'")':'none'
 );
-
-typesetPaper();
-}
-
-/* Serialize MathJax typesetting */
-
-function typesetPaper(){
-typesetQueue=typesetQueue.then(async()=>{
-const ready=await waitForMathJax();
-
-if(!ready)return;
-
-try{
-const paper=$('paperPreview');
-MathJax.typesetClear([paper]);
-await MathJax.typesetPromise([paper]);
-}catch(e){
-console.error('Paper MathJax error:',e);
-}
-});
-
-return typesetQueue;
 }
 
 /* Language */
@@ -1595,141 +1163,6 @@ document.documentElement.dir=lang()==='ur'?'rtl':'ltr';
 
 updatePaper();
 }
-
-/* MATH EDITOR */
-
-function openMath(){
-if(!lastTarget || !document.body.contains(lastTarget)){
-alert('پہلے سوال لکھنے والے خانے میں کلک کریں، پھر Math Editor کھولیں۔');
-return;
-}
-
-$('mathModal').style.display='flex';
-document.body.style.overflow='hidden';
-setMathType('fraction');
-}
-
-function closeMath(){
-$('mathModal').style.display='none';
-document.body.style.overflow='';
-}
-
-/* Formula Type */
-
-function setMathType(type){
-mathType=type;
-
-$('mathA').value='';
-$('mathB').value='';
-
-const a=$('mathA');
-const b=$('mathB');
-
-a.style.display='block';
-b.style.display='block';
-
-if(type==='fraction'){
-a.placeholder='اوپر والا عدد';
-b.placeholder='نیچے والا عدد';
-}
-else if(type==='root'){
-a.placeholder='جذر کے اندر عدد';
-b.style.display='none';
-}
-else if(type==='cubeRoot'){
-a.placeholder='مکعب جذر کے اندر عدد';
-b.style.display='none';
-}
-else if(type==='power'){
-a.placeholder='بنیادی عدد مثلاً x';
-b.placeholder='طاقت مثلاً 2';
-}
-
-renderFormulaPreview();
-}
-
-/* Formula Text */
-
-function makeFormula(){
-const a=$('mathA').value.trim()||'x';
-const b=$('mathB').value.trim()||'2';
-
-if(mathType==='fraction'){
-return '\\frac{'+a+'}{'+b+'}';
-}
-
-if(mathType==='root'){
-return '\\sqrt{'+a+'}';
-}
-
-if(mathType==='cubeRoot'){
-return '\\sqrt[3]{'+a+'}';
-}
-
-if(mathType==='power'){
-return '{'+a+'}^{'+b+'}';
-}
-
-return a;
-}
-
-$('mathA').addEventListener('input',renderFormulaPreview);
-$('mathB').addEventListener('input',renderFormulaPreview);
-
-/* Insert Formula into Question */
-
-function insertMathFormula(){
-if(!lastTarget)return;
-
-const formula='\\('+makeFormula()+'\\)';
-insertIntoTarget(formula);
-closeMath();
-}
-
-/* Insert Ready Fraction */
-
-function insertPresetFraction(top,bottom){
-const formula='\\(\\frac{'+top+'}{'+bottom+'}\\)';
-insertIntoTarget(formula);
-}
-
-/* Insert Symbols */
-
-function insertSymbol(symbol){
-insertIntoTarget(symbol);
-}
-
-/* Insert at Cursor Position */
-
-function insertIntoTarget(value){
-const target=lastTarget;
-
-if(!target || !document.body.contains(target))return;
-
-const start=target.selectionStart??target.value.length;
-const end=target.selectionEnd??target.value.length;
-const oldValue=target.value;
-
-target.value=
-oldValue.substring(0,start)+
-value+
-oldValue.substring(end);
-
-target.focus();
-
-const newPosition=start+value.length;
-target.setSelectionRange(newPosition,newPosition);
-
-target.dispatchEvent(new Event('input',{bubbles:true}));
-}
-
-/* Preserve question cursor while tapping Math Editor */
-
-document.addEventListener('pointerdown',function(e){
-if(e.target.closest('.math-box button')){
-e.preventDefault();
-}
-});
 
 /* Upload Logo */
 
@@ -2002,7 +1435,7 @@ renderSavedPapers();
 }
 }
 
-/* Print: Wait for fonts and MathJax */
+/* Print */
 
 async function printDocument(){
 updatePaper();
@@ -2013,11 +1446,7 @@ await document.fonts.load('19px Jameel');
 await document.fonts.ready;
 }
 
-await typesetPaper();
-
-setTimeout(()=>{
 window.print();
-},150);
 
 }catch(e){
 console.error('Print preparation error:',e);
@@ -2040,8 +1469,6 @@ if(document.fonts){
 await document.fonts.load('19px Jameel');
 await document.fonts.ready;
 }
-
-await typesetPaper();
 
 const canvas=await html2canvas(
 $('paperPreview'),
@@ -2095,10 +1522,6 @@ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){
 e.preventDefault();
 printDocument();
 }
-
-if(e.key==='Escape' && $('mathModal').style.display==='flex'){
-closeMath();
-}
 });
 
 /* Initial Setup */
@@ -2128,7 +1551,8 @@ loadFormData(parsed);
 console.log('Auto restore skipped:',e);
 }
 
-/* فونٹ لوڈ ہونے کی تصدیق */
+/* Confirm font loading */
+
 window.addEventListener('load',async()=>{
 try{
 if(document.fonts){
