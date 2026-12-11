@@ -8,9 +8,10 @@
 <title>The Risen High School Paper Maker</title>
 
 <style>
+/* فونٹ اب ایپ کے اپنے فولڈر سے لوڈ ہوگا */
 @font-face{
 font-family:'Jameel';
-src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
+src:url('./JameelNooriNastaleeq.woff') format('woff');
 font-weight:normal;
 font-style:normal;
 font-display:swap;
@@ -2007,7 +2008,8 @@ async function printDocument(){
 updatePaper();
 
 try{
-if(document.fonts && document.fonts.ready){
+if(document.fonts){
+await document.fonts.load('19px Jameel');
 await document.fonts.ready;
 }
 
@@ -2029,12 +2031,13 @@ async function downloadPaper(){
 updatePaper();
 
 if(typeof html2canvas==='undefined'){
-alert('PNG کے لیے انٹرنیٹ آن کریں۔');
+alert('PNG کے لیے متعلقہ لائبریری لوڈ نہیں ہوئی۔');
 return;
 }
 
 try{
-if(document.fonts?.ready){
+if(document.fonts){
+await document.fonts.load('19px Jameel');
 await document.fonts.ready;
 }
 
@@ -2124,6 +2127,21 @@ loadFormData(parsed);
 }catch(e){
 console.log('Auto restore skipped:',e);
 }
+
+/* فونٹ لوڈ ہونے کی تصدیق */
+window.addEventListener('load',async()=>{
+try{
+if(document.fonts){
+await document.fonts.load('19px Jameel');
+console.log(
+'Jameel font loaded:',
+document.fonts.check('19px Jameel')
+);
+}
+}catch(error){
+console.warn('Jameel font loading error:',error);
+}
+});
 </script>
 
 <script>
