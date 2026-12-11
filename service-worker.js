@@ -1,11 +1,7 @@
-
-const CACHE_NAME = "risen-paper-v9";
+const CACHE_NAME = "risen-paper-v10";
 
 const FONT_URL =
 "https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff";
-
-const MATHJAX_URL =
-"https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js";
 
 const HTML2CANVAS_URL =
 "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
@@ -49,7 +45,7 @@ self.addEventListener("install", event => {
 event.waitUntil((async () => {
 const cache = await caches.open(CACHE_NAME);
 
-/* بنیادی ایپ فائلیں */
+/* App ki bunyadi files */
 for (const file of APP_FILES) {
 try {
 await cache.add(file);
@@ -58,26 +54,20 @@ console.warn("App file not cached:", file, error);
 }
 }
 
-/* Jameel فونٹ کو مقامی راستے پر محفوظ کریں */
+/* Jameel font ko local URL par cache karein */
 await cacheExternalFile(
 cache,
 FONT_URL,
 FONT_LOCAL_URL
 );
 
-/* MathJax */
-await cacheExternalFile(
-cache,
-MATHJAX_URL
-);
-
-/* PNG لائبریری */
+/* PNG download library cache karein */
 await cacheExternalFile(
 cache,
 HTML2CANVAS_URL
 );
 
-/* نئی سروس ورکر فائل فعال کریں */
+/* Naya service worker activate karein */
 await self.skipWaiting();
 
 })());
@@ -112,7 +102,7 @@ return;
 
 const url = new URL(request.url);
 
-/* مقامی فونٹ */
+/* Jameel font */
 if (url.href === FONT_LOCAL_URL) {
 event.respondWith((async () => {
 const cache = await caches.open(CACHE_NAME);
@@ -134,7 +124,7 @@ return await cache.match(FONT_LOCAL_URL);
 }
 
 return new Response(
-"Jameel font is not available offline.",
+"Jameel font is not available offline yet.",
 {
 status: 503,
 headers: {
@@ -147,7 +137,7 @@ headers: {
 return;
 }
 
-/* ایپ کا مرکزی صفحہ */
+/* App ka main page */
 if (
 request.mode === "navigate" ||
 url.pathname.endsWith("/index.html")
@@ -189,7 +179,7 @@ headers: {
 return;
 }
 
-/* دوسری فائلیں اور لائبریریاں */
+/* Doosri files aur libraries */
 event.respondWith((async () => {
 const cache = await caches.open(CACHE_NAME);
 
