@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "risen-paper-v7";
+const CACHE_NAME = "risen-paper-v8";
 
 const FONT_URL =
   "https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff";
@@ -17,7 +17,7 @@ self.addEventListener("install", event => {
 
     for (const file of APP_FILES) {
       try {
-        const response = await fetch(file);
+        const response = await fetch(file, { cache: "reload" });
         if (response.ok) {
           await cache.put(file, response);
         }
@@ -27,7 +27,10 @@ self.addEventListener("install", event => {
     }
 
     try {
-      const response = await fetch(FONT_URL, { mode: "cors" });
+      const response = await fetch(FONT_URL, {
+        mode: "cors",
+        cache: "reload"
+      });
 
       if (response.ok) {
         await cache.put(FONT_URL, response.clone());
@@ -65,7 +68,6 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // Jameel Noori Nastaleeq font
   if (url.href === FONT_URL) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -89,7 +91,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Website navigation
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -117,7 +118,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Other files and libraries
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const saved = await cache.match(request);
