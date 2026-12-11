@@ -3,278 +3,443 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#176b55">
-<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1457d9">
 <title>The Risen High School Paper Maker</title>
 
 <style>
 @font-face{
 font-family:'Jameel';
-src:url('./JameelNooriNastaleeq.woff') format('woff');
-font-weight:normal;
+src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
 font-style:normal;
+font-weight:400;
 font-display:swap;
+}
+
+:root{
+--primary:#1457d9;
+--primary2:#0b3d91;
+--secondary:#eef4ff;
+--success:#138a4b;
+--danger:#d93636;
+--warning:#e69b00;
+--dark:#172033;
+--muted:#6b7280;
+--border:#d9e0eb;
+--bg:#f3f6fb;
+--shadow:0 8px 30px rgba(0,0,0,.08);
 }
 
 *{box-sizing:border-box}
 
 body{
 margin:0;
-background:#f2f5fa;
-color:#172033;
-font-family:'Jameel',Arial,sans-serif;
+background:var(--bg);
+color:var(--dark);
+font-family:Jameel,'Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
 }
 
 input,select,textarea,button{
-font-family:'Jameel',Arial,sans-serif;
+font-family:Jameel,'Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
 }
 
 button{cursor:pointer}
 
-.topbar{
-background:linear-gradient(135deg,#0b3d91,#1457d9);
-color:white;
-padding:18px;
-text-align:center;
+.urdu-input{
+font-family:Jameel,'Noto Nastaliq Urdu',serif!important;
+direction:rtl;
+text-align:right;
+font-size:18px;
 }
 
-.topbar h1{margin:0;font-size:26px}
+.topbar{
+background:linear-gradient(135deg,#0b3d91,#1457d9,#2879ef);
+color:#fff;
+padding:18px 20px;
+box-shadow:0 4px 20px #0002;
+}
+
+.topbar-inner{
+max-width:1500px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-box{
+width:60px;
+height:60px;
+border-radius:15px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+border:3px solid #ffffffb3;
+flex:none;
+}
+
+.logo-box img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.logo-placeholder{
+color:#1457d9;
+font-size:26px;
+font-weight:900;
+}
+
+.brand h1{margin:0;font-size:25px}
+.brand p{margin:4px 0 0;opacity:.9;font-size:14px}
+
+.header-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.header-buttons button{
+border:0;
+border-radius:9px;
+padding:10px 13px;
+background:#ffffff29;
+color:#fff;
+font-weight:bold;
+}
 
 .main{
-max-width:1450px;
+max-width:1500px;
 margin:auto;
-padding:16px;
+padding:20px;
 }
 
 .tabs{
 display:flex;
-gap:8px;
-margin-bottom:15px;
+gap:10px;
+margin-bottom:20px;
+background:#fff;
+padding:8px;
+border-radius:14px;
+box-shadow:var(--shadow);
 }
-
-.btn{
-border:0;
-border-radius:7px;
-padding:10px 13px;
-font-weight:bold;
-margin:2px;
-}
-
-.blue{background:#1457d9;color:white}
-.green{background:#138a4b;color:white}
-.red{background:#d93636;color:white}
-.gray{background:#e5eaf2;color:#172033}
 
 .tab{
 flex:1;
-padding:12px;
 border:0;
-border-radius:8px;
-background:#e1e8f3;
+padding:14px;
+border-radius:10px;
+background:#f1f4f9;
+color:#394150;
+font-size:17px;
 font-weight:bold;
-font-size:16px;
 }
 
-.tab.active{background:#1457d9;color:white}
+.tab.active{
+background:var(--primary);
+color:white;
+}
 
 .workspace{
 display:grid;
-grid-template-columns:minmax(300px,480px) minmax(0,1fr);
-gap:15px;
+grid-template-columns:minmax(330px,520px) minmax(500px,1fr);
+gap:20px;
 align-items:start;
 }
 
 .panel{
 background:white;
-padding:16px;
-border-radius:12px;
-box-shadow:0 3px 14px #00000012;
-margin-bottom:15px;
-min-width:0;
+border-radius:16px;
+box-shadow:var(--shadow);
+padding:18px;
 }
 
-.panel h2{
-font-size:21px;
-color:#0b3d91;
-margin-top:0;
+.panel-title{
+margin:0 0 15px;
+font-size:22px;
+color:var(--primary2);
+border-bottom:2px solid var(--secondary);
+padding-bottom:10px;
 }
 
 .form-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:10px;
+gap:12px;
 }
 
-.field{margin-bottom:10px}
-.field.full{grid-column:1/-1}
+.form-group{margin-bottom:12px}
+.form-group.full{grid-column:1/-1}
 
-.field label{
+.form-group label{
 display:block;
-margin-bottom:4px;
 font-weight:bold;
+margin-bottom:5px;
 }
 
 input,select,textarea{
 width:100%;
-padding:10px;
-border:1px solid #cbd5e1;
-border-radius:7px;
-font-size:16px;
+border:1px solid var(--border);
+border-radius:9px;
+padding:10px 12px;
+font-size:15px;
+outline:none;
+background:white;
 }
 
 textarea{
-min-height:65px;
+min-height:80px;
 resize:vertical;
 }
 
-.urdu-input{
-font-family:'Jameel',Arial,sans-serif!important;
-direction:rtl;
-text-align:right;
-font-size:19px;
-}
-
 .section-box{
-border:1px solid #d7deea;
-border-radius:9px;
-margin-top:15px;
+margin-top:18px;
+border:1px solid var(--border);
+border-radius:12px;
 overflow:hidden;
 }
 
 .section-head{
-background:#eef4ff;
-padding:10px;
+background:#f5f8fd;
+padding:11px 13px;
 display:flex;
-justify-content:space-between;
 align-items:center;
-gap:6px;
-flex-wrap:wrap;
+justify-content:space-between;
+gap:10px;
+border-bottom:1px solid var(--border);
 }
 
-.section-head h3{margin:0;font-size:18px}
+.section-head h3{
+margin:0;
+color:var(--primary2);
+font-size:18px;
+}
 
-.items{padding:9px}
+.add-btn{
+background:var(--success);
+color:#fff;
+border:0;
+border-radius:8px;
+padding:8px 12px;
+font-weight:bold;
+}
+
+.items{padding:10px}
 
 .item{
-border:1px solid #dce2ec;
-padding:10px;
-border-radius:8px;
-margin-bottom:9px;
+border:1px solid #e1e6ef;
+border-radius:10px;
+padding:12px;
+margin-bottom:10px;
+background:#fff;
 }
 
 .item-top{
 display:flex;
-justify-content:space-between;
 align-items:center;
-margin-bottom:7px;
+justify-content:space-between;
+margin-bottom:10px;
+gap:10px;
+}
+
+.item-number{
+font-weight:bold;
+color:var(--primary);
+}
+
+.remove-btn{
+border:0;
+background:#fff0f0;
+color:var(--danger);
+padding:6px 9px;
+border-radius:7px;
+font-weight:bold;
 }
 
 .mcq-options{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:7px;
+gap:8px;
 margin-top:8px;
 }
 
-.section-marks-control{
+.option-wrap{
+display:flex;
+gap:6px;
+align-items:center;
+}
+
+.option-letter{
+width:27px;
+height:27px;
+border-radius:50%;
+background:#eaf1ff;
+color:var(--primary);
 display:flex;
 align-items:center;
-gap:5px;
-font-size:13px;
+justify-content:center;
+font-weight:bold;
+flex:none;
 }
 
-.section-marks-input{
-width:75px;
-padding:7px;
+.correct-answer-box{
+margin-top:10px;
+padding:9px;
+background:#f3fbf6;
+border:1px solid #c9ead6;
+border-radius:9px;
 }
 
-.question-marks-input{
-width:90px;
-padding:7px;
-margin-top:8px;
+.correct-answer-title{
+font-weight:bold;
+color:var(--success);
+margin-bottom:7px;
 }
 
-/* A4 Paper */
+.answer-choice-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px;
+}
+
+.answer-choice{
+display:flex;
+align-items:center;
+gap:6px;
+padding:6px 8px;
+border:1px solid #dfe8e2;
+border-radius:7px;
+cursor:pointer;
+background:white;
+}
+
+.answer-choice input{
+width:auto;
+margin:0;
+accent-color:var(--success);
+}
+
+.answer-choice.selected{
+background:#e9f8ef;
+border-color:var(--success);
+font-weight:bold;
+}
+
+.toolbar{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:18px;
+padding-top:15px;
+border-top:1px solid var(--border);
+}
+
+.btn{
+border:0;
+border-radius:9px;
+padding:10px 14px;
+font-weight:bold;
+font-size:14px;
+}
+
+.btn-primary{background:var(--primary);color:white}
+.btn-success{background:var(--success);color:white}
+.btn-danger{background:var(--danger);color:white}
+.btn-secondary{background:#e9eef6;color:#273449}
+.btn-warning{background:#fff2cc;color:#825f00}
+
+.preview-panel{
+position:sticky;
+top:10px;
+}
+
+.preview-tools{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:12px;
+}
+
+.preview-tools h2{
+margin:0;
+color:var(--primary2);
+}
 
 .paper-stage{
 background:#dce2eb;
-padding:12px;
+padding:25px 10px;
+border-radius:12px;
 overflow:auto;
-border-radius:9px;
+min-height:500px;
 }
 
 .a4{
 width:210mm;
 min-height:297mm;
-background:white;
-margin:auto;
-padding:12mm;
-position:relative;
+background:#fff;
+margin:0 auto;
+padding:14mm;
 color:#111;
-font-family:'Jameel',Arial,sans-serif;
-box-shadow:0 3px 15px #0002;
-isolation:isolate;
+box-shadow:0 5px 25px #0002;
+position:relative;
+font-family:Jameel,'Noto Nastaliq Urdu',serif;
 }
-
-.a4:before{
-content:"";
-position:absolute;
-inset:0;
-background-image:var(--watermark);
-background-repeat:no-repeat;
-background-position:center center;
-background-size:125mm 125mm;
-opacity:.09;
-pointer-events:none;
-z-index:0;
-}
-
-.a4>*{position:relative;z-index:1}
 
 .paper-header{
-border:2px solid #111;
 text-align:center;
-padding:7px;
-margin-bottom:0;
+border-bottom:2px solid #111;
+padding-bottom:7px;
+margin-bottom:8px;
+border:2px solid #111!important;
+padding:8px!important;
+margin-bottom:8px!important;
 }
 
 .preview-school{
-font-family:Arial,sans-serif;
-font-size:23px;
+font-family:'Segoe UI',Arial,sans-serif;
 font-weight:900;
+font-size:22px;
 direction:ltr;
-padding:4px;
-overflow-wrap:anywhere;
+border-bottom:1px solid #111;
+padding:3px 4px 6px;
+margin-bottom:3px;
 }
 
 .preview-exam{
 font-size:21px;
 font-weight:bold;
-padding:4px;
-}
-
-.preview-subject{
-font-size:19px;
-font-weight:bold;
-padding:4px;
+border-bottom:1px solid #111;
+padding:3px;
+margin-bottom:3px;
 }
 
 .preview-meta{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
+grid-template-columns:1fr 1fr 1fr;
+gap:0;
+font-family:'Segoe UI',Arial,sans-serif;
 direction:ltr;
-margin-top:5px;
+font-size:12px;
+margin-top:8px!important;
 border-top:1px solid #111;
 border-left:1px solid #111;
-font-family:Arial,sans-serif;
-font-size:12px;
 }
 
 .meta-cell{
-border-right:1px solid #111;
-border-bottom:1px solid #111;
-padding:7px 4px;
-min-height:30px;
+border:0!important;
+border-right:1px solid #111!important;
+border-bottom:1px solid #111!important;
+padding:6px!important;
+min-height:30px!important;
 overflow-wrap:anywhere;
 }
 
@@ -282,172 +447,192 @@ overflow-wrap:anywhere;
 display:grid;
 grid-template-columns:2fr 1fr 1fr 1fr;
 direction:ltr;
-border-left:1px solid #111;
-margin-bottom:8px;
-font-family:Arial,sans-serif;
-font-size:12px;
+margin:0!important;
+border:1px solid #111;
 }
 
 .student-cell{
+min-height:29px;
+padding:5px;
 border-right:1px solid #111;
-border-bottom:1px solid #111;
-padding:8px 4px;
-min-height:32px;
+font-family:'Segoe UI',Arial,sans-serif;
+font-size:12px;
 overflow-wrap:anywhere;
 }
 
-.paper-section{
-margin-top:13px;
-direction:inherit;
-text-align:start;
-}
+.student-cell:last-child{border-right:0}
+
+.paper-section{margin-top:13px}
 
 .paper-section-title{
-font-weight:bold;
 font-size:18px;
+font-weight:bold;
 border-bottom:1px solid #111;
-margin-bottom:7px;
-padding-bottom:3px;
+padding-bottom:2px;
+margin-bottom:5px;
 }
 
 .mcq-preview{
 display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px 18px;
-align-items:start;
+grid-template-columns:1fr 1fr;
+gap:7px 20px;
 }
 
-.mcq-preview-item{
-min-width:0;
-margin-bottom:4px;
-break-inside:avoid;
-line-height:1.8;
-overflow-wrap:anywhere;
-}
-
-.question-text{
-direction:inherit;
-text-align:start;
-overflow-wrap:anywhere;
-min-width:0;
-}
+.mcq-preview-item{break-inside:avoid}
 
 .mcq-options-preview{
 display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:3px 8px;
+grid-template-columns:1fr 1fr;
 font-size:14px;
-margin-top:4px;
-direction:ltr;
-text-align:left;
-line-height:1.7;
-}
-
-.mcq-options-preview>div{
-min-width:0;
-overflow-wrap:anywhere;
+margin-top:2px;
 }
 
 .q-row{
-display:inline-flex;
-vertical-align:top;
-width:49%;
-gap:5px;
-margin:0 0 10px;
+display:flex;
+gap:7px;
+margin-bottom:8px;
 line-height:1.8;
 break-inside:avoid;
-align-items:flex-start;
-overflow-wrap:anywhere;
 }
 
 .q-number{
-flex:0 0 auto;
-min-width:22px;
 font-weight:bold;
+min-width:25px;
 }
 
 .long-answer{
 margin-bottom:12px;
 break-inside:avoid;
-line-height:1.8;
+}
+
+.answer-lines{
+height:65px;
+margin-top:4px;
+background:repeating-linear-gradient(
+to bottom,
+transparent 0,
+transparent 22px,
+#999 23px
+);
 }
 
 .fill-row{
 margin-bottom:8px;
 line-height:1.8;
-text-align:start;
-overflow-wrap:anywhere;
 }
 
 .truefalse{
 display:grid;
 grid-template-columns:1fr auto;
-gap:8px;
-margin-bottom:8px;
-line-height:1.8;
+gap:10px;
+margin-bottom:7px;
+}
+
+.tf-options{
+font-family:'Segoe UI',Arial,sans-serif;
+white-space:nowrap;
 }
 
 .paper-footer{
-margin-top:35px;
+position:absolute;
+bottom:7mm;
+left:14mm;
+right:14mm;
 border-top:1px solid #555;
-padding-top:8px;
+padding-top:3px;
 display:flex;
 justify-content:space-between;
-gap:12px;
-font-family:Arial,sans-serif;
-font-size:11px;
+font-family:'Segoe UI',Arial,sans-serif;
+font-size:10px;
 }
 
 .hidden{display:none!important}
 
+.empty-message{
+text-align:center;
+color:#888;
+padding:20px;
+}
+
 .saved-card{
-background:white;
-border:1px solid #d7deea;
-padding:13px;
-border-radius:9px;
+border:1px solid var(--border);
+border-radius:12px;
+padding:15px;
+margin-bottom:12px;
+background:#fff;
+box-shadow:0 3px 12px #0000000d;
+}
+
+.saved-card-title{
+font-size:20px;
+font-weight:bold;
+color:var(--primary2);
+margin-bottom:6px;
+}
+
+.saved-card-info{
+color:#555;
+line-height:1.8;
+font-size:15px;
 margin-bottom:10px;
 }
 
-@media(max-width:950px){
-.workspace{grid-template-columns:1fr}
+.saved-card-actions{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
 }
 
-@media(max-width:600px){
-.main{padding:8px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
+.lang-row{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:14px;
+}
+
+.lang-row select{max-width:180px}
+.signature-note{font-size:12px;color:#555}
+
+@media(max-width:1000px){
+.workspace{grid-template-columns:1fr}
+.preview-panel{position:relative;top:auto}
+}
+
+@media(max-width:650px){
+.main{padding:10px}
+.topbar-inner{flex-direction:column}
+.brand{justify-content:center;text-align:center}
 .tabs{flex-direction:column}
+.form-grid{grid-template-columns:1fr}
+.form-group.full{grid-column:auto}
 .mcq-options{grid-template-columns:1fr}
-.paper-stage{padding:4px}
+.answer-choice-row{grid-template-columns:1fr}
+.preview-tools{flex-direction:column;align-items:stretch}
+.paper-stage{padding:10px 0}
+.header-buttons{justify-content:center}
+.header-buttons button{flex:1;min-width:100px}
+.saved-card-actions{flex-direction:column}
+.saved-card-actions .btn{width:100%}
 }
 
 @page{size:A4;margin:0}
 
 @media print{
 body *{visibility:hidden!important}
-
-#paperPreview,#paperPreview *{
-visibility:visible!important;
-}
-
-#paperPreview{
+#printArea,#printArea *{visibility:visible!important}
+#printArea{
 position:absolute!important;
 left:0!important;
 top:0!important;
-margin:0!important;
-box-shadow:none!important;
+width:100%!important;
+display:block!important;
 }
-
 .a4{
-margin:0!important;
 box-shadow:none!important;
+margin:0 auto!important;
 }
-
-.a4:before{
-opacity:.09!important;
-print-color-adjust:exact;
--webkit-print-color-adjust:exact;
-}
+.topbar.no-print{display:none!important}
+.main.no-print{display:block!important}
 }
 </style>
 
@@ -456,175 +641,228 @@ print-color-adjust:exact;
 
 <body>
 
-<header class="topbar">
+<header class="topbar no-print">
+<div class="topbar-inner">
+
+<div class="brand">
+<div class="logo-box">
+<img id="headerLogo" class="hidden" alt="School Logo">
+<div id="logoPlaceholder" class="logo-placeholder">R</div>
+</div>
+
+<div>
 <h1>The Risen High School</h1>
-<div>Paper and Test Maker</div>
+<p>Paper Maker</p>
+</div>
+</div>
+
+<div class="header-buttons">
+<button onclick="savePaper()">📄 Save Paper</button>
+<button onclick="saveDraft()">💾 Save Draft</button>
+<button onclick="loadDraft()">📂 Load Draft</button>
+<button onclick="clearAll()">🗑 Clear</button>
+<button onclick="printDocument()">🖨 Print / PDF</button>
+</div>
+
+</div>
 </header>
 
-<main class="main">
+<main class="main no-print">
 
 <div class="tabs">
-<button class="tab active" id="paperTab" onclick="showTab('paper')">Paper Maker</button>
-<button class="tab" id="savedTab" onclick="showTab('saved')">Saved Papers</button>
+<button class="tab active" id="paperTab" onclick="showTab('paper')">📄 Paper Maker</button>
+<button class="tab" id="savedPapersTab" onclick="showTab('savedPapers')">💾 Saved Papers</button>
 </div>
 
 <section id="paperSection">
+
 <div class="workspace">
 
 <div class="panel">
-<h2>پرچے کی معلومات</h2>
 
-<div class="field">
-<label>Language / زبان</label>
+<h2 class="panel-title">📄 Paper Settings</h2>
+
+<div class="lang-row">
+<label for="paperLanguage"><b>Paper Language / پرچے کی زبان</b></label>
 <select id="paperLanguage" onchange="changeLanguage()">
 <option value="ur">اردو</option>
 <option value="en">English</option>
 </select>
 </div>
 
-<div class="field">
-<label>School Name</label>
+<div class="form-grid">
+
+<div class="form-group full">
+<label data-ur="اسکول کا نام" data-en="School Name">اسکول کا نام</label>
 <input id="schoolName" value="The Risen High School" oninput="updatePaper()">
 </div>
 
-<div class="field">
-<label>School Logo / Watermark</label>
-<input id="logoUpload" type="file" accept="image/*" onchange="uploadLogo(event)">
-<button class="btn gray" onclick="removeLogo()">Remove Logo</button>
-<p id="logoStatus" style="font-size:13px;color:#138a4b"></p>
+<div class="form-group">
+<label data-ur="امتحان / ٹیسٹ" data-en="Exam / Test">امتحان / ٹیسٹ</label>
+<input id="examName" value="Monthly Test" oninput="updatePaper()">
 </div>
 
-<div class="form-grid">
-<div class="field">
-<label id="lblExam">امتحان</label>
-<input id="examName" value="ماہانہ ٹیسٹ" oninput="updatePaper()">
+<div class="form-group">
+<label data-ur="جماعت" data-en="Class">جماعت</label>
+<select id="paperClass" onchange="updatePaper()">
+<option>Playgroup</option>
+<option>Nursery</option>
+<option>Prep</option>
+<option>1st</option>
+<option>2nd</option>
+<option>3rd</option>
+<option>4th</option>
+<option>5th</option>
+<option>6th</option>
+<option>7th</option>
+<option>8th</option>
+<option selected>9th</option>
+<option>10th</option>
+<option>11th / FA Part 1</option>
+<option>12th / FA Part 2</option>
+</select>
 </div>
-<div class="field">
-<label id="lblClass">جماعت</label>
-<input id="paperClass" placeholder="مثلاً 9th" oninput="updatePaper()">
+
+<div class="form-group">
+<label data-ur="مضمون" data-en="Subject">مضمون</label>
+<input id="paperSubject" class="urdu-input" placeholder="مثلاً طبیعیات" oninput="updatePaper()">
 </div>
-<div class="field">
-<label id="lblSubject">مضمون</label>
-<input id="paperSubject" oninput="updatePaper()">
+
+<div class="form-group">
+<label data-ur="باب / یونٹ" data-en="Chapter / Unit">باب / یونٹ</label>
+<input id="paperChapter" placeholder="Chapter 1" oninput="updatePaper()">
 </div>
-<div class="field">
-<label id="lblChapter">باب / ٹاپک</label>
-<input id="paperChapter" oninput="updatePaper()">
+
+<div class="form-group">
+<label data-ur="تاریخ" data-en="Date">تاریخ</label>
+<input type="date" id="paperDate" onchange="updatePaper()">
 </div>
-<div class="field">
-<label id="lblDate">تاریخ</label>
-<input id="paperDate" type="date" oninput="updatePaper()">
-</div>
-<div class="field">
-<label id="lblTime">وقت</label>
+
+<div class="form-group">
+<label data-ur="وقت" data-en="Time">وقت</label>
 <input id="paperTime" value="2 Hours" oninput="updatePaper()">
 </div>
-<div class="field">
-<label id="lblMarks">کل نمبر</label>
-<input id="totalMarks" type="number" value="50" oninput="updatePaper()">
+
+<div class="form-group">
+<label data-ur="کل نمبر" data-en="Total Marks">کل نمبر</label>
+<input type="number" id="totalMarks" value="50" oninput="updatePaper()">
 </div>
-<div class="field">
-<label id="lblTeacher">استاد</label>
-<input id="teacherName" value="Sir Rana Faisal" oninput="updatePaper()">
+
 </div>
-<div class="field">
-<label id="lblStudent">طالب علم کا نام</label>
-<input id="studentName" oninput="updatePaper()">
+
+<div class="section-box">
+<div class="section-head">
+<h3>👨‍🎓 Student Information / طالب علم کی معلومات</h3>
 </div>
-<div class="field">
-<label id="lblRoll">رول نمبر</label>
+
+<div class="items">
+<div class="form-grid">
+
+<div class="form-group">
+<label data-ur="طالب علم کا نام" data-en="Student Name">طالب علم کا نام</label>
+<input id="studentName" class="urdu-input" placeholder="نام طالب علم" oninput="updatePaper()">
+</div>
+
+<div class="form-group">
+<label data-ur="رول نمبر" data-en="Roll Number">رول نمبر</label>
 <input id="rollNumber" oninput="updatePaper()">
 </div>
-<div class="field">
-<label id="lblSection">سیکشن</label>
+
+<div class="form-group">
+<label data-ur="سیکشن" data-en="Section">سیکشن</label>
 <input id="sectionName" oninput="updatePaper()">
 </div>
+
+<div class="form-group">
+<label data-ur="استاد" data-en="Teacher">استاد</label>
+<input id="teacherName" value="Sir Rana Faisal" oninput="updatePaper()">
+</div>
+
+</div>
+</div>
 </div>
 
 <div class="section-box">
 <div class="section-head">
-<h3>MCQs</h3>
-<div class="section-marks-control">
-کل نمبر
-<input id="mcqSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.mcq=this.value;updatePaper()">
+<h3>🏫 School Logo</h3>
 </div>
-<button class="btn green" onclick="addMCQ()">+ Add MCQ</button>
+<div class="items">
+<input type="file" id="logoUpload" accept="image/*" onchange="uploadLogo(event)">
 </div>
-<div class="items" id="mcqItems"></div>
 </div>
 
 <div class="section-box">
 <div class="section-head">
-<h3>Short Questions</h3>
-<div class="section-marks-control">
-کل نمبر
-<input id="shortSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.short=this.value;updatePaper()">
+<h3 id="mcqHeading">① کثیر الانتخابی سوالات (MCQs)</h3>
+<button class="add-btn" onclick="addMCQ()" id="addMcqBtn">+ MCQ شامل کریں</button>
 </div>
-<button class="btn green" onclick="addShort()">+ Add</button>
-</div>
-<div class="items" id="shortItems"></div>
+<div id="mcqEditor" class="items"></div>
 </div>
 
 <div class="section-box">
 <div class="section-head">
-<h3>Long Questions</h3>
-<div class="section-marks-control">
-کل نمبر
-<input id="longSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.long=this.value;updatePaper()">
+<h3 id="shortHeading">② مختصر سوالات</h3>
+<button class="add-btn" onclick="addShort()" id="addShortBtn">+ سوال شامل کریں</button>
 </div>
-<button class="btn green" onclick="addLong()">+ Add</button>
-</div>
-<div class="items" id="longItems"></div>
+<div id="shortEditor" class="items"></div>
 </div>
 
 <div class="section-box">
 <div class="section-head">
-<h3>Fill in the Blanks</h3>
-<div class="section-marks-control">
-کل نمبر
-<input id="fillSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.fill=this.value;updatePaper()">
+<h3 id="longHeading">③ تفصیلی سوالات</h3>
+<button class="add-btn" onclick="addLong()" id="addLongBtn">+ سوال شامل کریں</button>
 </div>
-<button class="btn green" onclick="addFill()">+ Add</button>
-</div>
-<div class="items" id="fillItems"></div>
+<div id="longEditor" class="items"></div>
 </div>
 
 <div class="section-box">
 <div class="section-head">
-<h3>True / False</h3>
-<div class="section-marks-control">
-کل نمبر
-<input id="tfSectionMarks" class="section-marks-input" type="number" oninput="sectionMarks.tf=this.value;updatePaper()">
+<h3 id="fillHeading">④ خالی جگہیں پُر کریں</h3>
+<button class="add-btn" onclick="addFill()" id="addFillBtn">+ شامل کریں</button>
 </div>
-<button class="btn green" onclick="addTF()">+ Add</button>
-</div>
-<div class="items" id="tfItems"></div>
+<div id="fillEditor" class="items"></div>
 </div>
 
-<hr>
+<div class="section-box">
+<div class="section-head">
+<h3 id="tfHeading">⑤ درست / غلط</h3>
+<button class="add-btn" onclick="addTF()" id="addTFBtn">+ شامل کریں</button>
+</div>
+<div id="tfEditor" class="items"></div>
+</div>
 
-<button class="btn blue" onclick="savePaper()">Save Paper</button>
-<button class="btn green" onclick="saveDraft()">Save Draft</button>
-<button class="btn gray" onclick="loadDraft()">Load Draft</button>
-<button class="btn red" onclick="clearAll()">Clear Questions</button>
+<div class="toolbar">
+<button class="btn btn-primary" onclick="updatePaper()">🔄 Update Preview</button>
+<button class="btn btn-success" onclick="printDocument()">🖨 Print / Save PDF</button>
+<button class="btn btn-warning" onclick="downloadPaper()">📥 Download Paper PNG</button>
+<button class="btn btn-secondary" onclick="saveDraft()">💾 Save Draft</button>
+</div>
+
 </div>
 
 <div class="panel preview-panel">
-<h2>Paper Preview</h2>
-<button class="btn blue" onclick="printDocument()">Print / PDF</button>
-<button class="btn green" onclick="downloadPaper()">Download PNG</button>
+
+<div class="preview-tools">
+<h2>👁 Live Preview</h2>
+<div>
+<button class="btn btn-primary" onclick="printDocument()">Print A4</button>
+<button class="btn btn-warning" onclick="downloadPaper()">📥 Download</button>
+</div>
+</div>
 
 <div class="paper-stage">
-<div class="a4" id="paperPreview"></div>
+<div id="printArea">
+<div id="paperPreview" class="a4"></div>
 </div>
 </div>
 
+</div>
 </div>
 </section>
 
-<section id="savedSection" class="hidden">
+<section id="savedPapersSection" class="hidden">
 <div class="panel">
-<h2>Saved Papers</h2>
+<h2 class="panel-title">💾 Saved Papers</h2>
 <div id="savedPapersList"></div>
 </div>
 </section>
@@ -632,778 +870,738 @@ print-color-adjust:exact;
 </main>
 
 <script>
+let mcqs=[],shorts=[],longs=[],fills=[],tfs=[];
+let currentTab='paper',logoData='',editingPaperId=null;
+
 const $=id=>document.getElementById(id);
+const lang=()=> $('paperLanguage').value;
 
-let mcqs=[];
-let shorts=[];
-let longs=[];
-let fills=[];
-let tfs=[];
-
-let logoData='';
-let editingPaperId=null;
-
-let sectionMarks={
-mcq:'',
-short:'',
-long:'',
-fill:'',
-tf:''
-};
-
-const words={
-ur:{
-exam:'امتحان',
-cls:'جماعت',
-subject:'مضمون',
-chapter:'باب / ٹاپک',
-date:'تاریخ',
-time:'وقت',
-marks:'کل نمبر',
-teacher:'استاد',
-student:'طالب علم کا نام',
-roll:'رول نمبر',
-section:'سیکشن',
-mcq:'حصہ اوّل: کثیر الانتخابی سوالات',
-short:'حصہ دوم: مختصر سوالات',
-long:'حصہ سوم: تفصیلی سوالات',
-fill:'خالی جگہیں پُر کریں',
-tf:'درست / غلط'
-},
-en:{
-exam:'Exam',
-cls:'Class',
-subject:'Subject',
-chapter:'Chapter / Topic',
-date:'Date',
-time:'Time',
-marks:'Total Marks',
-teacher:'Teacher',
-student:'Student Name',
-roll:'Roll No',
-section:'Section',
-mcq:'Section I: Multiple Choice Questions',
-short:'Section II: Short Questions',
-long:'Section III: Long Questions',
-fill:'Fill in the Blanks',
-tf:'True / False'
-}
-};
-
-function lang(){
-return $('paperLanguage').value==='en'?'en':'ur';
+function esc(v){
+return String(v??'')
+.replace(/&/g,'&amp;')
+.replace(/</g,'&lt;')
+.replace(/>/g,'&gt;')
+.replace(/"/g,'&quot;')
+.replace(/'/g,'&#039;');
 }
 
-function escapeHTML(v){
-return String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
+function nl(v){
+return esc(v||'').replace(/\n/g,'<br>');
 }
 
-/* Text formatting: plain text and line breaks only */
-function formatText(v){
-return escapeHTML(v).replace(/\n/g,'<br>');
+function showTab(t){
+currentTab=t;
+$('paperSection').classList.toggle('hidden',t!=='paper');
+$('savedPapersSection').classList.toggle('hidden',t!=='savedPapers');
+$('paperTab').classList.toggle('active',t==='paper');
+$('savedPapersTab').classList.toggle('active',t==='savedPapers');
+
+if(t==='paper')updatePaper();
+else renderSavedPapers();
 }
 
-function marksText(v){
-return v===undefined||v===null||String(v).trim()===''
-?'':` (${escapeHTML(v)})`;
-}
+function changeLanguage(){
 
-function sectionTitle(t,v){
-return t+marksText(v);
-}
+const en=lang()==='en';
 
-/* Add Questions */
+document.documentElement.lang=en?'en':'ur';
+document.documentElement.dir=en?'ltr':'rtl';
 
-function addMCQ(d={}){
-mcqs.push({
-question:d.question||'',
-options:d.options||['','','',''],
-answer:d.answer||'',
-marks:d.marks??''
+document.querySelectorAll('[data-ur][data-en]').forEach(el=>{
+el.textContent=en?el.dataset.en:el.dataset.ur;
 });
+
+$('mcqHeading').textContent=en?'① MCQs':'① کثیر الانتخابی سوالات (MCQs)';
+$('shortHeading').textContent=en?'② Short Questions':'② مختصر سوالات';
+$('longHeading').textContent=en?'③ Long Questions':'③ تفصیلی سوالات';
+$('fillHeading').textContent=en?'④ Fill in the Blanks':'④ خالی جگہیں پُر کریں';
+$('tfHeading').textContent=en?'⑤ True / False':'⑤ درست / غلط';
+
+$('addMcqBtn').textContent=en?'+ Add MCQ':'+ MCQ شامل کریں';
+$('addShortBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
+$('addLongBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
+$('addFillBtn').textContent=en?'+ Add':'+ شامل کریں';
+$('addTFBtn').textContent=en?'+ Add':'+ شامل کریں';
+
 renderMCQs();
-updatePaper();
-}
-
-function addShort(d={}){
-shorts.push({question:d.question||'',marks:d.marks??''});
 renderShorts();
-updatePaper();
-}
-
-function addLong(d={}){
-longs.push({question:d.question||'',marks:d.marks??''});
 renderLongs();
-updatePaper();
-}
-
-function addFill(d={}){
-fills.push({question:d.question||'',marks:d.marks??''});
 renderFills();
-updatePaper();
-}
-
-function addTF(d={}){
-tfs.push({
-statement:d.statement||'',
-answer:d.answer||'',
-marks:d.marks??''
-});
 renderTF();
 updatePaper();
 }
 
-/* Delete Questions */
+function setToday(){
+const d=new Date();
+$('paperDate').value=
+`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+setToday();
 
-function deleteItem(type,i){
-({
-mcq:mcqs,
-short:shorts,
-long:longs,
-fill:fills,
-tf:tfs
-}[type]).splice(i,1);
-
-({
-mcq:renderMCQs,
-short:renderShorts,
-long:renderLongs,
-fill:renderFills,
-tf:renderTF
-}[type])();
-
+function addMCQ(d){
+d=d||{question:'',options:['','','',''],answer:''};
+d.options=Array.isArray(d.options)?d.options:['','','',''];
+while(d.options.length<4)d.options.push('');
+mcqs.push(d);
+renderMCQs();
 updatePaper();
 }
 
-/* Render MCQs */
+function removeMCQ(i){
+mcqs.splice(i,1);
+renderMCQs();
+updatePaper();
+}
 
 function renderMCQs(){
-$('mcqItems').innerHTML=mcqs.map((m,i)=>`
-<div class="item">
+
+const b=$('mcqEditor');
+b.innerHTML='';
+
+if(!mcqs.length){
+b.innerHTML='<div class="empty-message">ابھی کوئی MCQ شامل نہیں کیا گیا۔</div>';
+return;
+}
+
+mcqs.forEach((m,i)=>{
+
+const d=document.createElement('div');
+d.className='item';
+
+d.innerHTML=`
 <div class="item-top">
-<strong>MCQ ${i+1}</strong>
-<button class="btn red" onclick="deleteItem('mcq',${i})">Delete</button>
+<span class="item-number">MCQ ${i+1}</span>
+<button class="remove-btn" onclick="removeMCQ(${i})">حذف کریں</button>
 </div>
 
-<textarea class="urdu-input question-input"
-placeholder="سوال لکھیں"
-oninput="mcqs[${i}].question=this.value;updatePaper()">${escapeHTML(m.question)}</textarea>
-
-<input class="question-marks-input"
-type="number"
-placeholder="اس سوال کے نمبر"
-value="${escapeHTML(m.marks)}"
-oninput="mcqs[${i}].marks=this.value;updatePaper()">
+<textarea data-focus="mcq-q-${i}" class="urdu-input"
+placeholder="MCQ سوال لکھیں..."
+oninput="mcqs[${i}].question=this.value;updatePaper()">${esc(m.question)}</textarea>
 
 <div class="mcq-options">
-${m.options.map((o,j)=>`
-<input class="urdu-input question-input"
-placeholder="Option ${'ABCD'[j]}"
-value="${escapeHTML(o)}"
+
+${['A','B','C','D'].map((l,j)=>`
+<div class="option-wrap">
+<span class="option-letter">${l}</span>
+<input data-focus="mcq-${i}-${j}" class="urdu-input"
+placeholder="Option ${l}"
+value="${esc(m.options[j]||'')}"
 oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()">
+</div>
 `).join('')}
+
 </div>
 
-<label>Correct Answer</label>
-<select onchange="mcqs[${i}].answer=this.value;updatePaper()">
-<option value="">Select correct answer</option>
-${['A','B','C','D'].map(a=>`
-<option value="${a}" ${m.answer===a?'selected':''}>${a}</option>
+<div class="correct-answer-box">
+<div class="correct-answer-title">✓ صحیح جواب منتخب کریں</div>
+
+<div class="answer-choice-row">
+
+${['A','B','C','D'].map(l=>`
+<label class="answer-choice ${m.answer===l?'selected':''}">
+<input type="radio" name="ans${i}" value="${l}"
+${m.answer===l?'checked':''}
+onchange="mcqs[${i}].answer=this.value;renderMCQs();updatePaper()">
+<span>${l} — درست جواب</span>
+</label>
 `).join('')}
-</select>
+
 </div>
-`).join('');
+</div>
+`;
+
+b.appendChild(d);
+});
 }
 
-/* Render Short Questions */
+function addShort(d){
+shorts.push(d||{question:''});
+renderShorts();
+updatePaper();
+}
+
+function removeShort(i){
+shorts.splice(i,1);
+renderShorts();
+updatePaper();
+}
 
 function renderShorts(){
-$('shortItems').innerHTML=shorts.map((o,i)=>`
-<div class="item">
-<div class="item-top">
-<strong>Short Question ${i+1}</strong>
-<button class="btn red" onclick="deleteItem('short',${i})">Delete</button>
-</div>
-
-<textarea class="urdu-input question-input"
-placeholder="مختصر سوال لکھیں"
-oninput="shorts[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
-
-<input class="question-marks-input"
-type="number"
-placeholder="اس سوال کے نمبر"
-value="${escapeHTML(o.marks)}"
-oninput="shorts[${i}].marks=this.value;updatePaper()">
-</div>
-`).join('');
+renderSimple('shortEditor',shorts,'question','سوال','addShort');
 }
 
-/* Render Long Questions */
+function addLong(d){
+longs.push(d||{question:''});
+renderLongs();
+updatePaper();
+}
+
+function removeLong(i){
+longs.splice(i,1);
+renderLongs();
+updatePaper();
+}
 
 function renderLongs(){
-$('longItems').innerHTML=longs.map((o,i)=>`
-<div class="item">
-<div class="item-top">
-<strong>Long Question ${i+1}</strong>
-<button class="btn red" onclick="deleteItem('long',${i})">Delete</button>
-</div>
-
-<textarea class="urdu-input question-input"
-placeholder="تفصیلی سوال لکھیں"
-oninput="longs[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
-
-<input class="question-marks-input"
-type="number"
-placeholder="اس سوال کے نمبر"
-value="${escapeHTML(o.marks)}"
-oninput="longs[${i}].marks=this.value;updatePaper()">
-</div>
-`).join('');
+renderSimple('longEditor',longs,'question','طویل سوال','addLong');
 }
 
-/* Render Fill Blanks */
+function addFill(d){
+fills.push(d||{question:''});
+renderFills();
+updatePaper();
+}
+
+function removeFill(i){
+fills.splice(i,1);
+renderFills();
+updatePaper();
+}
 
 function renderFills(){
-$('fillItems').innerHTML=fills.map((o,i)=>`
-<div class="item">
-<div class="item-top">
-<strong>Fill Blank ${i+1}</strong>
-<button class="btn red" onclick="deleteItem('fill',${i})">Delete</button>
-</div>
-
-<textarea class="urdu-input question-input"
-placeholder="خالی جگہ والا سوال لکھیں"
-oninput="fills[${i}].question=this.value;updatePaper()">${escapeHTML(o.question)}</textarea>
-
-<input class="question-marks-input"
-type="number"
-placeholder="اس سوال کے نمبر"
-value="${escapeHTML(o.marks)}"
-oninput="fills[${i}].marks=this.value;updatePaper()">
-</div>
-`).join('');
+renderSimple('fillEditor',fills,'question','خالی جگہ والا سوال','addFill');
 }
 
-/* Render True False */
+function renderSimple(id,arr,key,placeholder,kind){
+
+const b=$(id);
+b.innerHTML='';
+
+if(!arr.length){
+b.innerHTML='<div class="empty-message">ابھی کوئی سوال شامل نہیں کیا گیا۔</div>';
+return;
+}
+
+arr.forEach((o,i)=>{
+
+const d=document.createElement('div');
+d.className='item';
+
+d.innerHTML=`
+<div class="item-top">
+<span class="item-number">${i+1}</span>
+<button class="remove-btn" onclick="remove${kind.slice(3)}(${i})">حذف کریں</button>
+</div>
+
+<textarea data-focus="${kind}-${i}" class="urdu-input"
+placeholder="${placeholder} لکھیں..."
+oninput="${kind==='addShort'?'shorts':kind==='addLong'?'longs':'fills'}[${i}].${key}=this.value;updatePaper()">${esc(o[key])}</textarea>
+`;
+
+b.appendChild(d);
+});
+}
+
+function addTF(d){
+tfs.push(d||{statement:'',answer:''});
+renderTF();
+updatePaper();
+}
+
+function removeTF(i){
+tfs.splice(i,1);
+renderTF();
+updatePaper();
+}
 
 function renderTF(){
-$('tfItems').innerHTML=tfs.map((o,i)=>`
-<div class="item">
-<div class="item-top">
-<strong>Statement ${i+1}</strong>
-<button class="btn red" onclick="deleteItem('tf',${i})">Delete</button>
-</div>
 
-<textarea class="urdu-input question-input"
-placeholder="جملہ لکھیں"
-oninput="tfs[${i}].statement=this.value;updatePaper()">${escapeHTML(o.statement)}</textarea>
+const b=$('tfEditor');
+b.innerHTML='';
 
-<input class="question-marks-input"
-type="number"
-placeholder="اس سوال کے نمبر"
-value="${escapeHTML(o.marks)}"
-oninput="tfs[${i}].marks=this.value;updatePaper()">
-
-<select onchange="tfs[${i}].answer=this.value;updatePaper()">
-<option value="">Correct answer</option>
-<option value="true" ${o.answer==='true'?'selected':''}>True / درست</option>
-<option value="false" ${o.answer==='false'?'selected':''}>False / غلط</option>
-</select>
-</div>
-`).join('');
+if(!tfs.length){
+b.innerHTML='<div class="empty-message">ابھی کوئی True / False سوال شامل نہیں کیا گیا۔</div>';
+return;
 }
 
-/* Update Paper Preview */
+tfs.forEach((o,i)=>{
+
+const d=document.createElement('div');
+d.className='item';
+
+d.innerHTML=`
+<div class="item-top">
+<span class="item-number">${i+1}</span>
+<button class="remove-btn" onclick="removeTF(${i})">حذف کریں</button>
+</div>
+
+<textarea class="urdu-input"
+placeholder="Statement لکھیں..."
+oninput="tfs[${i}].statement=this.value;updatePaper()">${esc(o.statement)}</textarea>
+
+<select style="margin-top:8px"
+onchange="tfs[${i}].answer=this.value;updatePaper()">
+
+<option value="">جواب منتخب کریں</option>
+<option value="True" ${o.answer==='True'?'selected':''}>True / درست</option>
+<option value="False" ${o.answer==='False'?'selected':''}>False / غلط</option>
+
+</select>
+`;
+
+b.appendChild(d);
+});
+}
 
 function updatePaper(){
-const w=words[lang()];
-const get=id=>$(id).value.trim();
 
-const direction=lang()==='en'?'ltr':'rtl';
-const alignment=lang()==='en'?'left':'right';
+const en=lang()==='en';
+const v=id=>$(id).value;
 
-let dateText=get('paperDate');
+const school=v('schoolName');
+const exam=v('examName');
+const cls=v('paperClass');
+const subject=v('paperSubject');
+const chapter=v('paperChapter');
+const date=v('paperDate');
+const time=v('paperTime');
+const marks=v('totalMarks');
+const student=v('studentName');
+const roll=v('rollNumber');
+const section=v('sectionName');
+const teacher=v('teacherName');
 
-if(dateText){
-const dateParts=dateText.split('-');
-dateText=dateParts.length===3
-?dateParts[2]+'/'+dateParts[1]+'/'+dateParts[0]
-:dateText;
+let dateText='';
+
+if(date){
+const dt=new Date(date+'T00:00:00');
+dateText=dt.toLocaleDateString('en-GB',{
+day:'2-digit',
+month:'2-digit',
+year:'numeric'
+});
 }
 
-let html=`
-<div class="paper-header" dir="${direction}">
+let h=`
+
+<div class="paper-header">
+
 <div class="preview-school">
-${escapeHTML(get('schoolName')||'The Risen High School')}
+${esc(school||'The Risen High School')}
 </div>
 
 <div class="preview-exam">
-${escapeHTML(get('examName')||'Examination')}
+${esc(exam||'Test')}
 </div>
 
-${get('paperSubject')?`
-<div class="preview-subject" dir="${direction}" style="text-align:${alignment}">
-${escapeHTML(get('paperSubject'))}
+<div style="font-size:17px">
+${esc(subject)}
 </div>
-`:''}
 
-${get('paperChapter')?`
-<div dir="${direction}" style="text-align:${alignment}">
-${lang()==='en'?'Chapter / Topic:':'باب / ٹاپک:'}
-${escapeHTML(get('paperChapter'))}
-</div>
-`:''}
+${chapter?`<div style="font-size:15px">${esc(chapter)}</div>`:''}
 
 <div class="preview-meta">
-<div class="meta-cell">Class: ${escapeHTML(get('paperClass'))}</div>
-<div class="meta-cell">Time: ${escapeHTML(get('paperTime'))}</div>
-<div class="meta-cell">Total Marks: ${escapeHTML(get('totalMarks'))}</div>
-<div class="meta-cell">Date: ${escapeHTML(dateText)}</div>
-<div class="meta-cell">Teacher: ${escapeHTML(get('teacherName'))}</div>
-<div class="meta-cell">School: ${escapeHTML(get('schoolName'))}</div>
+
+<div class="meta-cell">${en?'Class':'جماعت'}: ${esc(cls)}</div>
+<div class="meta-cell">${en?'Time':'وقت'}: ${esc(time)}</div>
+<div class="meta-cell">${en?'Total Marks':'کل نمبر'}: ${esc(marks)}</div>
+<div class="meta-cell">${en?'Date':'تاریخ'}: ${esc(dateText)}</div>
+<div class="meta-cell">${en?'Teacher':'استاد'}: ${esc(teacher)}</div>
+<div class="meta-cell">The Risen High School</div>
+
 </div>
 </div>
 
 <div class="student-row">
-<div class="student-cell">Name: ${escapeHTML(get('studentName'))}</div>
-<div class="student-cell">Roll No: ${escapeHTML(get('rollNumber'))}</div>
-<div class="student-cell">Section: ${escapeHTML(get('sectionName'))}</div>
-<div class="student-cell">Marks Obtained: ______</div>
+
+<div class="student-cell">${en?'Name':'نام'}: ${esc(student)}</div>
+<div class="student-cell">${en?'Roll No':'رول نمبر'}: ${esc(roll)}</div>
+<div class="student-cell">${en?'Section':'سیکشن'}: ${esc(section)}</div>
+<div class="student-cell">${en?'Marks':'نمبر'}: ______</div>
+
 </div>
 `;
 
-/* MCQs */
-
 if(mcqs.length){
-html+=`
-<div class="paper-section" dir="${direction}">
-<div class="paper-section-title">${sectionTitle(w.mcq,sectionMarks.mcq)}</div>
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Section I: Multiple Choice Questions (MCQs)':'حصہ اوّل: کثیر الانتخابی سوالات (MCQs)'}
+</div>
 <div class="mcq-preview">
 `;
 
 mcqs.forEach((m,i)=>{
-html+=`
+
+h+=`
 <div class="mcq-preview-item">
-<div class="question-text" dir="${direction}">
-<strong>${i+1}.</strong>
-${formatText(m.question)}
-${marksText(m.marks)}
+
+<div>
+<strong>${i+1}۔</strong>
+${nl(m.question)}
 </div>
 
 <div class="mcq-options-preview">
-${m.options.map((o,j)=>`
-<div>
-(${ 'ABCD'[j] })
-<span dir="${direction}">${formatText(o)}</span>
-</div>
-`).join('')}
+
+<div>${m.answer==='A'?'✓ ':''}ⓐ ${esc(m.options[0]||'')}</div>
+<div>${m.answer==='B'?'✓ ':''}ⓑ ${esc(m.options[1]||'')}</div>
+<div>${m.answer==='C'?'✓ ':''}ⓒ ${esc(m.options[2]||'')}</div>
+<div>${m.answer==='D'?'✓ ':''}ⓓ ${esc(m.options[3]||'')}</div>
+
 </div>
 </div>
 `;
+
 });
 
-html+='</div></div>';
+h+='</div></div>';
 }
 
-/* Short Questions */
-
 if(shorts.length){
-html+=`
-<div class="paper-section" dir="${direction}">
-<div class="paper-section-title">${sectionTitle(w.short,sectionMarks.short)}</div>
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Section II: Short Questions':'حصہ دوم: مختصر سوالات'}
+</div>
 `;
 
 shorts.forEach((o,i)=>{
-html+=`
-<div class="q-row" dir="${direction}">
+h+=`
+<div class="q-row">
 <div class="q-number">${i+1}.</div>
-<div class="question-text">
-${formatText(o.question)}
-${marksText(o.marks)}
-</div>
+<div>${nl(o.question)}</div>
 </div>
 `;
 });
 
-html+='</div>';
+h+='</div>';
 }
 
-/* Long Questions */
-
 if(longs.length){
-html+=`
-<div class="paper-section" dir="${direction}">
-<div class="paper-section-title">${sectionTitle(w.long,sectionMarks.long)}</div>
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Section III: Long Questions':'حصہ سوم: تفصیلی سوالات'}
+</div>
 `;
 
 longs.forEach((o,i)=>{
-html+=`
-<div class="long-answer" dir="${direction}">
-<div class="question-text">
-<strong>${i+1}.</strong>
-${formatText(o.question)}
-${marksText(o.marks)}
-</div>
+h+=`
+<div class="long-answer">
+<div><strong>${i+1}۔</strong> ${nl(o.question)}</div>
+<div class="answer-lines"></div>
 </div>
 `;
 });
 
-html+='</div>';
+h+='</div>';
 }
 
-/* Fill Blanks */
-
 if(fills.length){
-html+=`
-<div class="paper-section" dir="${direction}">
-<div class="paper-section-title">${sectionTitle(w.fill,sectionMarks.fill)}</div>
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Fill in the Blanks':'خالی جگہیں پُر کریں'}
+</div>
 `;
 
 fills.forEach((o,i)=>{
-html+=`
-<div class="fill-row" dir="${direction}">
-${i+1}.
-${formatText(o.question)}
-${marksText(o.marks)}
-</div>
-`;
+h+=`<div class="fill-row">${i+1}۔ ${nl(o.question)}</div>`;
 });
 
-html+='</div>';
+h+='</div>';
 }
 
-/* True False */
-
 if(tfs.length){
-html+=`
-<div class="paper-section" dir="${direction}">
-<div class="paper-section-title">${sectionTitle(w.tf,sectionMarks.tf)}</div>
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'True / False':'درست / غلط'}
+</div>
 `;
 
 tfs.forEach((o,i)=>{
-html+=`
-<div class="truefalse" dir="${direction}">
-<div>
-${i+1}.
-${formatText(o.statement)}
-${marksText(o.marks)}
+h+=`
+<div class="truefalse">
+<div>${i+1}۔ ${nl(o.statement)}</div>
+<div class="tf-options">
+☐ ${en?'True':'درست'} &nbsp;&nbsp;
+☐ ${en?'False':'غلط'}
 </div>
-<div dir="ltr">☐ True &nbsp; ☐ False</div>
 </div>
 `;
 });
 
-html+='</div>';
+h+='</div>';
 }
 
-/* Empty Paper */
-
 if(!mcqs.length&&!shorts.length&&!longs.length&&!fills.length&&!tfs.length){
-html+=`
-<div style="padding:45px;text-align:center">
-${lang()==='en'
-?'Add questions to create your paper.'
-:'سوال شامل کریں، آپ کا پرچہ یہاں نظر آئے گا۔'}
+
+h+=`
+<div style="text-align:center;padding:50px 20px;font-size:20px;color:#777">
+${en?'Your questions will appear here.':'یہاں آپ کے سوالات کا پرچہ ظاہر ہوگا۔'}
+<br>
+${en?'Add questions using the buttons on the left.':'بائیں طرف سے MCQs یا سوالات شامل کریں۔'}
 </div>
 `;
 }
 
-/* Footer */
-
-html+=`
+h+=`
 <div class="paper-footer">
-<span>${escapeHTML(get('schoolName'))}</span>
-<span>Teacher: ${escapeHTML(get('teacherName'))}</span>
+<span>${esc(school||'The Risen High School')}</span>
+<span>Teacher: ${esc(teacher)}</span>
 <span>Signature: __________</span>
 </div>
 `;
 
-$('paperPreview').innerHTML=html;
-$('paperPreview').dir=direction;
-$('paperPreview').style.direction=direction;
-$('paperPreview').style.textAlign=alignment;
-
-$('paperPreview').style.setProperty(
-'--watermark',
-logoData?'url("'+logoData+'")':'none'
-);
+$('paperPreview').innerHTML=h;
 }
 
-/* Language */
+function uploadLogo(e){
 
-function changeLanguage(){
-const w=words[lang()];
+const f=e.target.files[0];
+if(!f)return;
 
-const ids={
-lblExam:'exam',
-lblClass:'cls',
-lblSubject:'subject',
-lblChapter:'chapter',
-lblDate:'date',
-lblTime:'time',
-lblMarks:'marks',
-lblTeacher:'teacher',
-lblStudent:'student',
-lblRoll:'roll',
-lblSection:'section'
+const r=new FileReader();
+
+r.onload=ev=>{
+logoData=ev.target.result;
+$('headerLogo').src=logoData;
+$('headerLogo').classList.remove('hidden');
+$('logoPlaceholder').classList.add('hidden');
 };
 
-Object.entries(ids).forEach(([id,key])=>{
-$(id).textContent=w[key];
-});
-
-document.documentElement.lang=lang();
-document.documentElement.dir=lang()==='ur'?'rtl':'ltr';
-
-updatePaper();
+r.readAsDataURL(f);
 }
 
-/* Upload Logo */
+function paperData(){
 
-function uploadLogo(event){
-const file=event.target.files[0];
-if(!file)return;
+const data={};
 
-if(!file.type.startsWith('image/')){
-alert('براہ کرم تصویر منتخب کریں۔');
-return;
-}
-
-if(file.size>5*1024*1024){
-alert('براہ کرم 5 MB سے چھوٹا لوگو منتخب کریں۔');
-event.target.value='';
-return;
-}
-
-const reader=new FileReader();
-
-reader.onload=e=>{
-logoData=e.target.result;
-$('logoStatus').textContent=
-'آپ کا لوگو اپلوڈ ہوگیا ہے۔ اب ہر صفحے پر Watermark نظر آئے گا۔';
-updatePaper();
-autoSave();
-};
-
-reader.readAsDataURL(file);
-}
-
-/* Remove Logo */
-
-function removeLogo(){
-logoData='';
-$('logoUpload').value='';
-$('logoStatus').textContent='لوگو ہٹا دیا گیا ہے۔';
-updatePaper();
-autoSave();
-}
-
-/* Get Form Data */
-
-function getFormData(){
-return{
-schoolName:$('schoolName').value,
-examName:$('examName').value,
-paperClass:$('paperClass').value,
-paperSubject:$('paperSubject').value,
-paperChapter:$('paperChapter').value,
-paperDate:$('paperDate').value,
-paperTime:$('paperTime').value,
-totalMarks:$('totalMarks').value,
-teacherName:$('teacherName').value,
-studentName:$('studentName').value,
-rollNumber:$('rollNumber').value,
-sectionName:$('sectionName').value,
-paperLanguage:$('paperLanguage').value,
-mcqs,shorts,longs,fills,tfs,
-sectionMarks,
-logoData
-};
-}
-
-/* Load Form Data */
-
-function loadFormData(d){
-const ids=[
+[
 'schoolName','examName','paperClass','paperSubject',
 'paperChapter','paperDate','paperTime','totalMarks',
-'teacherName','studentName','rollNumber','sectionName',
+'studentName','rollNumber','sectionName','teacherName',
 'paperLanguage'
-];
+].forEach(id=>{
+data[id]=$(id).value;
+});
 
-ids.forEach(id=>{
-if(d[id]!==undefined){
-$(id).value=d[id];
+Object.assign(data,{mcqs,shorts,longs,fills,tfs,logoData});
+
+return JSON.parse(JSON.stringify(data));
 }
+
+function applyData(p){
+
+[
+'schoolName','examName','paperClass','paperSubject',
+'paperChapter','paperDate','paperTime','totalMarks',
+'studentName','rollNumber','sectionName','teacherName',
+'paperLanguage'
+].forEach(id=>{
+if(p[id]!==undefined)$(id).value=p[id];
 });
 
-mcqs=d.mcqs||[];
-shorts=d.shorts||[];
-longs=d.longs||[];
-fills=d.fills||[];
-tfs=d.tfs||[];
+mcqs=p.mcqs||[];
+shorts=p.shorts||[];
+longs=p.longs||[];
+fills=p.fills||[];
+tfs=p.tfs||[];
+logoData=p.logoData||'';
 
-sectionMarks={
-mcq:'',
-short:'',
-long:'',
-fill:'',
-tf:'',
-...(d.sectionMarks||{})
-};
+if(logoData){
+$('headerLogo').src=logoData;
+$('headerLogo').classList.remove('hidden');
+$('logoPlaceholder').classList.add('hidden');
+}else{
+$('headerLogo').classList.add('hidden');
+$('logoPlaceholder').classList.remove('hidden');
+}
 
-Object.keys(sectionMarks).forEach(k=>{
-$(k+'SectionMarks').value=sectionMarks[k];
-});
-
-mcqs=mcqs.map(o=>({...o,marks:o.marks??''}));
-shorts=shorts.map(o=>({...o,marks:o.marks??''}));
-longs=longs.map(o=>({...o,marks:o.marks??''}));
-fills=fills.map(o=>({...o,marks:o.marks??''}));
-tfs=tfs.map(o=>({...o,marks:o.marks??''}));
-
-logoData=d.logoData||'';
-$('logoStatus').textContent=logoData?'لوگو موجود ہے۔':'';
-
+changeLanguage();
 renderMCQs();
 renderShorts();
 renderLongs();
 renderFills();
 renderTF();
-
-changeLanguage();
+updatePaper();
 }
-
-/* Saved Papers */
 
 function getSavedPapers(){
 try{
 return JSON.parse(localStorage.getItem('risenSavedPapers')||'[]');
 }catch(e){
-return[];
+return [];
 }
 }
 
 function savePaper(){
+
+let old='';
+
+if(editingPaperId){
+const x=getSavedPapers().find(a=>String(a.id)===String(editingPaperId));
+if(x)old=x.title;
+}
+
 const title=prompt(
-'پرچے کا نام لکھیں:',
-$('paperSubject').value||
-$('examName').value||
-'New Paper'
+'Paper کا نام لکھیں:',
+old||$('paperSubject').value||$('examName').value||'New Paper'
 );
 
 if(title===null)return;
 
-const saved=getSavedPapers();
+let saved=getSavedPapers();
 
-const paper={
-id:Date.now().toString(),
+if(editingPaperId){
+
+const i=saved.findIndex(x=>String(x.id)===String(editingPaperId));
+
+if(i!==-1){
+saved[i].title=title;
+saved[i].data=paperData();
+saved[i].savedAt=new Date().toLocaleString();
+
+localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
+
+alert('Paper update ہو گیا ہے۔');
+renderSavedPapers();
+return;
+}
+}
+
+const item={
+id:Date.now().toString()+Math.random().toString(36).slice(2),
 title,
-data:getFormData(),
+data:paperData(),
 savedAt:new Date().toLocaleString()
 };
 
-saved.unshift(paper);
+saved.unshift(item);
 
-try{
 localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
-editingPaperId=paper.id;
-alert('پرچہ محفوظ ہوگیا۔');
+
+editingPaperId=item.id;
+
+alert('Paper محفوظ ہو گیا ہے۔');
 renderSavedPapers();
-}catch(e){
-alert('محفوظ کرنے میں مسئلہ آیا۔ لوگو کا سائز کم کرکے کوشش کریں۔');
-}
 }
 
-/* Render Saved Papers */
+function openSavedPaper(id){
 
-function renderSavedPapers(){
-const saved=getSavedPapers();
+const item=getSavedPapers().find(x=>String(x.id)===String(id));
 
-if(!saved.length){
-$('savedPapersList').innerHTML='<p>ابھی کوئی پرچہ محفوظ نہیں ہے۔</p>';
+if(!item){
+alert('Paper نہیں ملا۔');
 return;
 }
 
-$('savedPapersList').innerHTML=saved.map(p=>`
-<div class="saved-card">
-<strong>${escapeHTML(p.title)}</strong>
-<br>
-<small>${escapeHTML(p.savedAt||'')}</small>
-<br>
-<button class="btn blue" onclick="openSavedPaper('${p.id}')">Open / Edit</button>
-<button class="btn red" onclick="deleteSavedPaper('${p.id}')">Delete</button>
-</div>
-`).join('');
-}
-
-/* Open Saved Paper */
-
-function openSavedPaper(id){
-const p=getSavedPapers().find(p=>p.id===id);
-if(!p)return;
-
-loadFormData(p.data);
-editingPaperId=p.id;
+applyData(item.data||{});
+editingPaperId=item.id;
 showTab('paper');
-}
 
-/* Delete Saved Paper */
+alert('Paper کھل گیا ہے۔ Edit کرکے دوبارہ Save Paper دبائیں۔');
+}
 
 function deleteSavedPaper(id){
-if(!confirm('کیا آپ یہ پرچہ حذف کرنا چاہتے ہیں؟'))return;
+
+if(!confirm('کیا آپ یہ محفوظ Paper حذف کرنا چاہتے ہیں؟'))return;
 
 localStorage.setItem(
 'risenSavedPapers',
-JSON.stringify(getSavedPapers().filter(p=>p.id!==id))
-);
+JSON.stringify(getSavedPapers().filter(x=>String(x.id)!==String(id))
+));
+
+if(String(editingPaperId)===String(id))editingPaperId=null;
 
 renderSavedPapers();
 }
 
-/* Save Draft */
+function renderSavedPapers(){
 
-function saveDraft(){
-try{
-localStorage.setItem(
-'risenPaperMakerDraft',
-JSON.stringify(getFormData())
-);
-alert('Draft محفوظ ہوگیا۔');
-}catch(e){
-alert('Draft محفوظ نہیں ہوسکا۔ لوگو کا سائز کم کرکے کوشش کریں۔');
-}
-}
+const b=$('savedPapersList');
+const s=getSavedPapers();
 
-/* Load Draft */
-
-function loadDraft(){
-try{
-const d=localStorage.getItem('risenPaperMakerDraft');
-
-if(!d){
-alert('کوئی Draft موجود نہیں۔');
+if(!s.length){
+b.innerHTML=`
+<div class="empty-message">
+ابھی کوئی Paper محفوظ نہیں ہے۔
+<br>
+Paper Maker میں پرچہ بنائیں اور Save Paper دبائیں۔
+</div>
+`;
 return;
 }
 
-loadFormData(JSON.parse(d));
+b.innerHTML=s.map(x=>{
+
+const d=x.data||{};
+
+return `
+<div class="saved-card">
+
+<div class="saved-card-title">
+📄 ${esc(x.title)}
+</div>
+
+<div class="saved-card-info">
+جماعت: ${esc(d.paperClass||'')}
+&nbsp; | &nbsp;
+مضمون: ${esc(d.paperSubject||'')}
+<br>
+محفوظ کیا گیا: ${esc(x.savedAt||'')}
+</div>
+
+<div class="saved-card-actions">
+
+<button class="btn btn-primary"
+onclick="openSavedPaper('${esc(x.id)}')">
+✏️ Open & Edit
+</button>
+
+<button class="btn btn-danger"
+onclick="deleteSavedPaper('${esc(x.id)}')">
+🗑 Delete
+</button>
+
+</div>
+</div>
+`;
+
+}).join('');
+}
+
+function saveDraft(){
+
+try{
+localStorage.setItem('risenPaperMakerDraft',JSON.stringify(paperData()));
+alert('Draft محفوظ ہو گیا ہے۔');
+}catch(e){
+alert('Draft محفوظ نہیں ہو سکا۔ ممکن ہے لوگو بہت بڑی تصویر ہو؛ چھوٹا لوگو استعمال کریں۔');
+}
+
+}
+
+function loadDraft(){
+
+try{
+
+const s=localStorage.getItem('risenPaperMakerDraft');
+
+if(!s){
+alert('کوئی محفوظ Draft نہیں ملا۔');
+return;
+}
+
+applyData(JSON.parse(s));
 editingPaperId=null;
-alert('Draft کھل گیا۔');
+
+alert('Draft load ہو گیا ہے۔');
 
 }catch(e){
-alert('Draft لوڈ نہیں ہوسکا۔');
-}
+alert('Draft load نہیں ہو سکا۔');
 }
 
-/* Clear Questions */
+}
 
 function clearAll(){
+
 if(!confirm('کیا آپ تمام سوالات صاف کرنا چاہتے ہیں؟'))return;
 
 mcqs=[];
@@ -1411,108 +1609,118 @@ shorts=[];
 longs=[];
 fills=[];
 tfs=[];
+logoData='';
+editingPaperId=null;
+
+$('examName').value='Monthly Test';
+$('paperSubject').value='';
+$('paperChapter').value='';
+$('paperTime').value='2 Hours';
+$('totalMarks').value='50';
+$('studentName').value='';
+$('rollNumber').value='';
+$('sectionName').value='';
+$('teacherName').value='Sir Rana Faisal';
+
+$('headerLogo').classList.add('hidden');
+$('logoPlaceholder').classList.remove('hidden');
+$('logoUpload').value='';
 
 renderMCQs();
 renderShorts();
 renderLongs();
 renderFills();
 renderTF();
-
 updatePaper();
-autoSave();
 }
-
-/* Tabs */
-
-function showTab(tab){
-$('paperSection').classList.toggle('hidden',tab!=='paper');
-$('savedSection').classList.toggle('hidden',tab!=='saved');
-$('paperTab').classList.toggle('active',tab==='paper');
-$('savedTab').classList.toggle('active',tab==='saved');
-
-if(tab==='saved'){
-renderSavedPapers();
-}
-}
-
-/* Print */
-
-async function printDocument(){
-updatePaper();
-
-try{
-if(document.fonts){
-await document.fonts.load('19px Jameel');
-await document.fonts.ready;
-}
-
-window.print();
-
-}catch(e){
-console.error('Print preparation error:',e);
-window.print();
-}
-}
-
-/* Download PNG */
 
 async function downloadPaper(){
+
 updatePaper();
 
 if(typeof html2canvas==='undefined'){
-alert('PNG کے لیے متعلقہ لائبریری لوڈ نہیں ہوئی۔');
+alert('PNG download کے لیے Internet آن کرکے صفحہ دوبارہ کھولیں۔');
 return;
 }
 
 try{
-if(document.fonts){
-await document.fonts.load('19px Jameel');
+
+if(document.fonts&&document.fonts.ready){
 await document.fonts.ready;
 }
 
-const canvas=await html2canvas(
-$('paperPreview'),
-{
-scale:2,
-backgroundColor:'#ffffff',
-useCORS:true
-}
-);
+await new Promise(r=>setTimeout(r,500));
 
-const link=document.createElement('a');
-link.download='The-Risen-High-School-Paper.png';
-link.href=canvas.toDataURL('image/png');
-link.click();
+const canvas=await html2canvas($('paperPreview'),{
+scale:2,
+useCORS:true,
+backgroundColor:'#fff',
+logging:false
+});
+
+canvas.toBlob(blob=>{
+
+if(!blob){
+alert('Paper image نہیں بن سکی۔');
+return;
+}
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+
+let sub=$('paperSubject').value||'Paper';
+sub=sub.replace(/[\\/:*?"<>|]/g,'-');
+
+a.href=url;
+a.download='The Risen High School - '+sub+'.png';
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),3000);
+
+},'image/png');
 
 }catch(e){
-alert('PNG بنانے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔');
 console.error(e);
-}
+alert('Paper download کرتے وقت مسئلہ آیا۔');
 }
 
-/* Auto Save */
+}
+
+function printDocument(){
+
+updatePaper();
+document.title='The Risen High School - Paper';
+setTimeout(()=>window.print(),200);
+
+}
 
 let autoTimer;
 
 function autoSave(){
+
 clearTimeout(autoTimer);
 
 autoTimer=setTimeout(()=>{
+
 try{
 localStorage.setItem(
 'risenPaperMakerAutoSave',
-JSON.stringify(getFormData())
+JSON.stringify(paperData())
 );
 }catch(e){}
+
 },700);
+
 }
 
 document.addEventListener('input',autoSave);
 document.addEventListener('change',autoSave);
 
-/* Keyboard Shortcuts */
-
 document.addEventListener('keydown',e=>{
+
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
 e.preventDefault();
 saveDraft();
@@ -1522,64 +1730,47 @@ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){
 e.preventDefault();
 printDocument();
 }
-});
 
-/* Initial Setup */
+});
 
 renderMCQs();
 renderShorts();
 renderLongs();
 renderFills();
 renderTF();
-
-changeLanguage();
 updatePaper();
 renderSavedPapers();
 
-/* Restore automatic draft if available */
-
 try{
-const autoData=localStorage.getItem('risenPaperMakerAutoSave');
-
-if(autoData){
-const parsed=JSON.parse(autoData);
-if(parsed && parsed.paperLanguage){
-loadFormData(parsed);
+const auto=localStorage.getItem('risenPaperMakerAutoSave');
+if(auto){
+/* autosave is available for recovery via Load Draft only when explicitly saved */
 }
-}
-}catch(e){
-console.log('Auto restore skipped:',e);
-}
+}catch(e){}
 
-/* Confirm font loading */
-
+// Jameel font loading check
 window.addEventListener('load',async()=>{
+
 try{
-if(document.fonts){
-await document.fonts.load('19px Jameel');
-console.log(
-'Jameel font loaded:',
-document.fonts.check('19px Jameel')
-);
+if(document.fonts&&document.fonts.load){
+await document.fonts.load('18px Jameel');
 }
 }catch(error){
-console.warn('Jameel font loading error:',error);
+console.warn('Jameel font could not be loaded:',error);
 }
-});
-</script>
 
-<script>
-if('serviceWorker' in navigator){
-window.addEventListener('load',function(){
+});
+
+// Register service worker for hosted app
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+
+window.addEventListener('load',()=>{
+
 navigator.serviceWorker.register('./service-worker.js')
-.then(registration=>{
-console.log('Risen Paper Offline Ready');
-registration.update();
-})
-.catch(error=>{
-console.error('Offline Error:',error);
+.catch(error=>console.warn('Service worker registration failed:',error));
+
 });
-});
+
 }
 </script>
 
