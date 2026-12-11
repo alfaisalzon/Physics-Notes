@@ -1,139 +1,228 @@
 
-const CACHE_NAME = "risen-paper-v8";
+const CACHE_NAME = "risen-paper-v9";
 
 const FONT_URL =
-  "https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff";
+"https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff";
+
+const MATHJAX_URL =
+"https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js";
+
+const HTML2CANVAS_URL =
+"https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
 
 const APP_FILES = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./file_000000007574821088b2eb83486c4b24.png"
+"./",
+"./index.html",
+"./manifest.json",
+"./file_000000007574821088b2eb83486c4b24.png"
 ];
 
+const FONT_LOCAL_URL =
+new URL("./JameelNooriNastaleeq.woff", self.location.href).href;
+
+async function cacheExternalFile(cache, url, localKey = null) {
+try {
+const response = await fetch(url, {
+mode: "cors",
+cache: "reload"
+});
+
+if (!response.ok) {
+throw new Error("Download failed: " + url);
+}
+
+await cache.put(
+localKey || url,
+response.clone()
+);
+
+console.log("Cached:", url);
+return true;
+
+} catch (error) {
+console.warn("Could not cache:", url, error);
+return false;
+}
+}
+
 self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
+event.waitUntil((async () => {
+const cache = await caches.open(CACHE_NAME);
 
-    for (const file of APP_FILES) {
-      try {
-        const response = await fetch(file, { cache: "reload" });
-        if (response.ok) {
-          await cache.put(file, response);
-        }
-      } catch (error) {
-        console.log("App file not cached:", file);
-      }
-    }
+/* بنیادی ایپ فائلیں */
+for (const file of APP_FILES) {
+try {
+await cache.add(file);
+} catch (error) {
+console.warn("App file not cached:", file, error);
+}
+}
 
-    try {
-      const response = await fetch(FONT_URL, {
-        mode: "cors",
-        cache: "reload"
-      });
+/* Jameel فونٹ کو مقامی راستے پر محفوظ کریں */
+await cacheExternalFile(
+cache,
+FONT_URL,
+FONT_LOCAL_URL
+);
 
-      if (response.ok) {
-        await cache.put(FONT_URL, response.clone());
-        console.log("Jameel font saved offline");
-      }
-    } catch (error) {
-      console.log("Font download failed:", error);
-    }
+/* MathJax */
+await cacheExternalFile(
+cache,
+MATHJAX_URL
+);
 
-    await self.skipWaiting();
-  })());
+/* PNG لائبریری */
+await cacheExternalFile(
+cache,
+HTML2CANVAS_URL
+);
+
+/* نئی سروس ورکر فائل فعال کریں */
+await self.skipWaiting();
+
+})());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
+event.waitUntil((async () => {
+const keys = await caches.keys();
 
-    await Promise.all(
-      keys
-        .filter(key =>
-          key.startsWith("risen-paper-") &&
-          key !== CACHE_NAME
-        )
-        .map(key => caches.delete(key))
-    );
+await Promise.all(
+keys.map(key => {
+if (
+key.startsWith("risen-paper-") &&
+key !== CACHE_NAME
+) {
+return caches.delete(key);
+}
+})
+);
 
-    await self.clients.claim();
-  })());
+await self.clients.claim();
+
+})());
 });
 
 self.addEventListener("fetch", event => {
-  const request = event.request;
+const request = event.request;
 
-  if (request.method !== "GET") return;
+if (request.method !== "GET") {
+return;
+}
 
-  const url = new URL(request.url);
+const url = new URL(request.url);
 
-  if (url.href === FONT_URL) {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const savedFont = await cache.match(FONT_URL);
+/* مقامی فونٹ */
+if (url.href === FONT_LOCAL_URL) {
+event.respondWith((async () => {
+const cache = await caches.open(CACHE_NAME);
 
-      if (savedFont) return savedFont;
+const cached = await cache.match(FONT_LOCAL_URL);
 
-      try {
-        const response = await fetch(request);
+if (cached) {
+return cached;
+}
 
-        if (response.ok) {
-          await cache.put(FONT_URL, response.clone());
-        }
+const downloaded = await cacheExternalFile(
+cache,
+FONT_URL,
+FONT_LOCAL_URL
+);
 
-        return response;
-      } catch (error) {
-        return new Response("", { status: 503 });
-      }
-    })());
+if (downloaded) {
+return await cache.match(FONT_LOCAL_URL);
+}
 
-    return;
-  }
+return new Response(
+"Jameel font is not available offline.",
+{
+status: 503,
+headers: {
+"Content-Type": "text/plain"
+}
+}
+);
+})());
 
-  if (request.mode === "navigate") {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
+return;
+}
 
-        if (response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put("./index.html", response.clone());
-        }
+/* ایپ کا مرکزی صفحہ */
+if (
+request.mode === "navigate" ||
+url.pathname.endsWith("/index.html")
+) {
+event.respondWith((async () => {
+const cache = await caches.open(CACHE_NAME);
 
-        return response;
-      } catch (error) {
-        const cache = await caches.open(CACHE_NAME);
+try {
+const fresh = await fetch(request);
 
-        return (
-          await cache.match("./index.html") ||
-          await cache.match("./") ||
-          new Response("Offline page not available", {
-            status: 503
-          })
-        );
-      }
-    })());
+if (fresh && fresh.ok) {
+cache.put("./index.html", fresh.clone());
+}
 
-    return;
-  }
+return fresh;
 
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const saved = await cache.match(request);
+} catch (error) {
+const cached =
+await cache.match(request) ||
+await cache.match("./index.html") ||
+await cache.match("./");
 
-    if (saved) return saved;
+if (cached) {
+return cached;
+}
 
-    try {
-      const response = await fetch(request);
+return new Response(
+"App is not available offline yet. Open it once with internet.",
+{
+status: 503,
+headers: {
+"Content-Type": "text/plain"
+}
+}
+);
+}
+})());
 
-      if (response.ok || response.type === "opaque") {
-        await cache.put(request, response.clone());
-      }
+return;
+}
 
-      return response;
-    } catch (error) {
-      return Response.error();
-    }
-  })());
+/* دوسری فائلیں اور لائبریریاں */
+event.respondWith((async () => {
+const cache = await caches.open(CACHE_NAME);
+
+const cached = await cache.match(request);
+
+if (cached) {
+return cached;
+}
+
+try {
+const response = await fetch(request);
+
+if (
+response &&
+response.ok &&
+url.origin === self.location.origin
+) {
+cache.put(request, response.clone());
+}
+
+return response;
+
+} catch (error) {
+return new Response(
+"Resource unavailable offline.",
+{
+status: 503,
+headers: {
+"Content-Type": "text/plain"
+}
+}
+);
+}
+})());
+
 });
