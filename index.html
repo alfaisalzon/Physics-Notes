@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1457d9">
 <title>The Risen High School Paper Maker</title>
 
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff" as="font" type="font/woff" crossorigin>
 
 <style>
@@ -15,7 +15,7 @@
 font-family:'Jameel';
 src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
 font-style:normal;
-font-weight:400;
+font-weight:100 900;
 font-display:swap;
 }
 
@@ -39,17 +39,29 @@ body{
 margin:0;
 background:var(--bg);
 color:var(--dark);
-font-family:Jameel,'Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
+font-family:'Jameel','Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
 }
 
 input,select,textarea,button{
-font-family:Jameel,'Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
+font-family:'Jameel','Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
 }
 
 button{cursor:pointer}
 
+.urdu-input,
+.paper-section,
+.paper-section-title,
+.mcq-preview,
+.mcq-preview-item,
+.mcq-options-preview,
+.q-row,
+.long-answer,
+.fill-row,
+.truefalse{
+font-family:'Jameel','Noto Nastaliq Urdu',serif!important;
+}
+
 .urdu-input{
-font-family:Jameel,'Noto Nastaliq Urdu',serif!important;
 direction:rtl;
 text-align:right;
 font-size:18px;
@@ -396,10 +408,8 @@ color:#111;
 box-shadow:0 5px 25px #0002;
 position:relative;
 isolation:isolate;
-font-family:Jameel,'Noto Nastaliq Urdu',serif;
+font-family:'Jameel','Noto Nastaliq Urdu',serif;
 }
-
-/* WATERMARK */
 
 .watermark-layer{
 position:absolute;
@@ -750,7 +760,6 @@ margin:0 auto!important;
 </div>
 
 <section id="paperSection">
-
 <div class="workspace">
 
 <div class="panel">
@@ -829,7 +838,6 @@ margin:0 auto!important;
 <div class="section-head">
 <h3>👨‍🎓 Student Information / طالب علم کی معلومات</h3>
 </div>
-
 <div class="items">
 <div class="form-grid">
 
@@ -857,24 +865,15 @@ margin:0 auto!important;
 </div>
 </div>
 
-<!-- SCHOOL LOGO -->
-
 <div class="section-box">
-<div class="section-head">
-<h3>🏫 School Logo</h3>
-</div>
+<div class="section-head"><h3>🏫 School Logo</h3></div>
 <div class="items">
 <input type="file" id="logoUpload" accept="image/*" onchange="uploadLogo(event)">
 </div>
 </div>
 
-<!-- NEW WATERMARK SECTION -->
-
 <div class="section-box">
-<div class="section-head">
-<h3>🖼️ Paper Watermark</h3>
-</div>
-
+<div class="section-head"><h3>🖼️ Paper Watermark</h3></div>
 <div class="items">
 
 <div class="watermark-info">
@@ -889,33 +888,16 @@ margin:0 auto!important;
 </div>
 
 <div class="watermark-settings">
+<label>Transparency / شفافیت: <span id="opacityValue">15%</span></label>
+<input type="range" id="watermarkOpacity" min="5" max="60" value="15" oninput="changeWatermarkSettings()">
 
-<label>
-Transparency / شفافیت:
-<span id="opacityValue">15%</span>
-</label>
-
-<input type="range" id="watermarkOpacity"
-min="5" max="60" value="15"
-oninput="changeWatermarkSettings()">
-
-<label>
-Watermark Size / سائز:
-<span id="sizeValue">60%</span>
-</label>
-
-<input type="range" id="watermarkSize"
-min="20" max="100" value="60"
-oninput="changeWatermarkSettings()">
+<label>Watermark Size / سائز: <span id="sizeValue">60%</span></label>
+<input type="range" id="watermarkSize" min="20" max="100" value="60" oninput="changeWatermarkSettings()">
 
 <div style="margin-top:15px">
-<button class="btn btn-danger" onclick="removeWatermark()">
-🗑 Remove Watermark
-</button>
+<button class="btn btn-danger" onclick="removeWatermark()">🗑 Remove Watermark</button>
 </div>
-
 </div>
-
 </div>
 </div>
 
@@ -969,7 +951,6 @@ oninput="changeWatermarkSettings()">
 </div>
 
 <div class="panel preview-panel">
-
 <div class="preview-tools">
 <h2>👁 Live Preview</h2>
 <div>
@@ -983,8 +964,8 @@ oninput="changeWatermarkSettings()">
 <div id="paperPreview" class="a4"></div>
 </div>
 </div>
-
 </div>
+
 </div>
 </section>
 
@@ -1005,7 +986,7 @@ let watermarkData='';
 let editingPaperId=null;
 
 const $=id=>document.getElementById(id);
-const lang=()=> $('paperLanguage').value;
+const lang=()=>$('paperLanguage').value;
 
 function esc(v){
 return String(v??'')
@@ -1018,6 +999,40 @@ return String(v??'')
 
 function nl(v){
 return esc(v||'').replace(/\n/g,'<br>');
+}
+
+/* FONT LOADER */
+
+let jameelFontPromise=null;
+
+function loadJameelFont(){
+
+if(!document.fonts)return Promise.resolve(false);
+
+if(!jameelFontPromise){
+
+jameelFontPromise=(async()=>{
+
+try{
+
+const loaded=await document.fonts.load('18px "Jameel"');
+
+await document.fonts.ready;
+
+return loaded.length>0 && document.fonts.check('18px "Jameel"');
+
+}catch(error){
+
+console.warn('Jameel font loading failed:',error);
+return false;
+
+}
+
+})();
+
+}
+
+return jameelFontPromise;
 }
 
 function showTab(t){
@@ -1107,29 +1122,23 @@ d.innerHTML=`
 <button class="remove-btn" onclick="removeMCQ(${i})">حذف کریں</button>
 </div>
 
-<textarea class="urdu-input"
-placeholder="MCQ سوال لکھیں..."
+<textarea class="urdu-input" placeholder="MCQ سوال لکھیں..."
 oninput="mcqs[${i}].question=this.value;updatePaper()">${esc(m.question)}</textarea>
 
 <div class="mcq-options">
-
 ${['A','B','C','D'].map((l,j)=>`
 <div class="option-wrap">
 <span class="option-letter">${l}</span>
-<input class="urdu-input"
-placeholder="Option ${l}"
+<input class="urdu-input" placeholder="Option ${l}"
 value="${esc(m.options[j]||'')}"
 oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()">
 </div>
 `).join('')}
-
 </div>
 
 <div class="correct-answer-box">
 <div class="correct-answer-title">✓ صحیح جواب منتخب کریں</div>
-
 <div class="answer-choice-row">
-
 ${['A','B','C','D'].map(l=>`
 <label class="answer-choice ${m.answer===l?'selected':''}">
 <input type="radio" name="ans${i}" value="${l}"
@@ -1138,7 +1147,6 @@ onchange="mcqs[${i}].answer=this.value;renderMCQs();updatePaper()">
 <span>${l} — درست جواب</span>
 </label>
 `).join('')}
-
 </div>
 </div>
 `;
@@ -1266,17 +1274,14 @@ d.innerHTML=`
 <button class="remove-btn" onclick="removeTF(${i})">حذف کریں</button>
 </div>
 
-<textarea class="urdu-input"
-placeholder="Statement لکھیں..."
+<textarea class="urdu-input" placeholder="Statement لکھیں..."
 oninput="tfs[${i}].statement=this.value;updatePaper()">${esc(o.statement)}</textarea>
 
 <select style="margin-top:8px"
 onchange="tfs[${i}].answer=this.value;updatePaper()">
-
 <option value="">جواب منتخب کریں</option>
 <option value="True" ${o.answer==='True'?'selected':''}>True / درست</option>
 <option value="False" ${o.answer==='False'?'selected':''}>False / غلط</option>
-
 </select>
 `;
 
@@ -1335,10 +1340,7 @@ alert('Watermark تصویر تیار نہیں ہو سکی۔');
 
 };
 
-img.onerror=()=>{
-alert('تصویر کھولنے میں مسئلہ آیا۔');
-};
-
+img.onerror=()=>alert('تصویر کھولنے میں مسئلہ آیا۔');
 img.src=ev.target.result;
 };
 
@@ -1348,16 +1350,12 @@ reader.readAsDataURL(f);
 function showWatermarkPreview(){
 
 if(watermarkData){
-
 $('watermarkPreviewImage').src=watermarkData;
 $('watermarkPreviewImage').classList.remove('hidden');
 $('watermarkPlaceholder').classList.add('hidden');
-
 }else{
-
 $('watermarkPreviewImage').classList.add('hidden');
 $('watermarkPlaceholder').classList.remove('hidden');
-
 }
 }
 
@@ -1376,13 +1374,10 @@ autoSave();
 function removeWatermark(){
 
 watermarkData='';
-
 $('watermarkUpload').value='';
-
 showWatermarkPreview();
 updatePaper();
 autoSave();
-
 }
 
 /* PAPER PREVIEW */
@@ -1413,64 +1408,44 @@ let dateText='';
 if(date){
 const dt=new Date(date+'T00:00:00');
 dateText=dt.toLocaleDateString('en-GB',{
-day:'2-digit',
-month:'2-digit',
-year:'numeric'
+day:'2-digit',month:'2-digit',year:'numeric'
 });
 }
 
 let h='';
 
 if(watermarkData){
-
 h+=`
 <div class="watermark-layer">
-<img
-src="${watermarkData}"
+<img src="${watermarkData}"
 style="opacity:${opacity};width:${size}%;height:${size}%"
 alt="Paper Watermark">
 </div>
 `;
-
 }
 
 h+=`
-
 <div class="paper-header">
-
-<div class="preview-school">
-${esc(school||'The Risen High School')}
-</div>
-
-<div class="preview-exam">
-${esc(exam||'Test')}
-</div>
-
-<div style="font-size:17px">
-${esc(subject)}
-</div>
-
+<div class="preview-school">${esc(school||'The Risen High School')}</div>
+<div class="preview-exam">${esc(exam||'Test')}</div>
+<div style="font-size:17px">${esc(subject)}</div>
 ${chapter?`<div style="font-size:15px">${esc(chapter)}</div>`:''}
 
 <div class="preview-meta">
-
 <div class="meta-cell">Class: ${esc(cls)}</div>
 <div class="meta-cell">Time: ${esc(time)}</div>
 <div class="meta-cell">Total Marks: ${esc(marks)}</div>
 <div class="meta-cell">Date: ${esc(dateText)}</div>
 <div class="meta-cell">Teacher: ${esc(teacher)}</div>
 <div class="meta-cell">The Risen High School</div>
-
 </div>
 </div>
 
 <div class="student-row">
-
 <div class="student-cell">Name: ${esc(student)}</div>
 <div class="student-cell">Roll No: ${esc(roll)}</div>
 <div class="student-cell">Section: ${esc(section)}</div>
 <div class="student-cell">Marks: ______</div>
-
 </div>
 `;
 
@@ -1487,26 +1462,17 @@ ${en?'Section I: Multiple Choice Questions (MCQs)':'حصہ اوّل: کثیر ا
 `;
 
 mcqs.forEach((m,i)=>{
-
 h+=`
 <div class="mcq-preview-item">
-
-<div>
-<strong>${i+1}۔</strong>
-${nl(m.question)}
-</div>
-
+<div><strong>${i+1}۔</strong> ${nl(m.question)}</div>
 <div class="mcq-options-preview">
-
 <div>${m.answer==='A'?'✓ ':''}ⓐ ${esc(m.options[0]||'')}</div>
 <div>${m.answer==='B'?'✓ ':''}ⓑ ${esc(m.options[1]||'')}</div>
 <div>${m.answer==='C'?'✓ ':''}ⓒ ${esc(m.options[2]||'')}</div>
 <div>${m.answer==='D'?'✓ ':''}ⓓ ${esc(m.options[3]||'')}</div>
-
 </div>
 </div>
 `;
-
 });
 
 h+='</div></div>';
@@ -1664,9 +1630,7 @@ data[id]=$(id).value;
 });
 
 Object.assign(data,{
-mcqs,shorts,longs,fills,tfs,
-logoData,
-watermarkData
+mcqs,shorts,longs,fills,tfs,logoData,watermarkData
 });
 
 return JSON.parse(JSON.stringify(data));
@@ -1841,11 +1805,7 @@ const d=x.data||{};
 
 return `
 <div class="saved-card">
-
-<div class="saved-card-title">
-📄 ${esc(x.title)}
-</div>
-
+<div class="saved-card-title">📄 ${esc(x.title)}</div>
 <div class="saved-card-info">
 جماعت: ${esc(d.paperClass||'')}
 &nbsp; | &nbsp;
@@ -1853,19 +1813,9 @@ return `
 <br>
 محفوظ کیا گیا: ${esc(x.savedAt||'')}
 </div>
-
 <div class="saved-card-actions">
-
-<button class="btn btn-primary"
-onclick="openSavedPaper('${esc(x.id)}')">
-✏️ Open & Edit
-</button>
-
-<button class="btn btn-danger"
-onclick="deleteSavedPaper('${esc(x.id)}')">
-🗑 Delete
-</button>
-
+<button class="btn btn-primary" onclick="openSavedPaper('${esc(x.id)}')">✏️ Open & Edit</button>
+<button class="btn btn-danger" onclick="deleteSavedPaper('${esc(x.id)}')">🗑 Delete</button>
 </div>
 </div>
 `;
@@ -1969,14 +1919,18 @@ return;
 
 try{
 
-if(document.fonts&&document.fonts.ready){
-await document.fonts.ready;
+const fontLoaded=await loadJameelFont();
+
+if(!fontLoaded){
+console.warn('Jameel font could not be loaded. PNG will use the available fallback font.');
 }
 
 if(watermarkData){
 const imgs=$('paperPreview').querySelectorAll('img');
+
 await Promise.all(Array.from(imgs).map(img=>{
 if(img.complete)return Promise.resolve();
+
 return new Promise(resolve=>{
 img.onload=resolve;
 img.onerror=resolve;
@@ -1984,7 +1938,7 @@ img.onerror=resolve;
 }));
 }
 
-await new Promise(r=>setTimeout(r,500));
+await new Promise(r=>setTimeout(r,300));
 
 const canvas=await html2canvas($('paperPreview'),{
 scale:2,
@@ -2026,14 +1980,17 @@ alert('Paper download کرتے وقت مسئلہ آیا۔');
 
 /* PRINT */
 
-function printDocument(){
+async function printDocument(){
 
 updatePaper();
 
-document.title='The Risen High School - Paper';
+try{
+await loadJameelFont();
+}catch(e){
+console.warn('Font loading before print failed:',e);
+}
 
-setTimeout(()=>window.print(),200);
-
+window.print();
 }
 
 /* AUTO SAVE */
@@ -2090,22 +2047,12 @@ renderSavedPapers();
 
 window.addEventListener('load',async()=>{
 
-try{
+const loaded=await loadJameelFont();
 
-if(document.fonts&&document.fonts.load){
-
-await document.fonts.load('18px Jameel');
-
-if(document.fonts.check('18px Jameel')){
+if(loaded){
 console.log('Jameel Noori Nastaleeq font loaded successfully.');
 }else{
-console.warn('Jameel font is not available.');
-}
-
-}
-
-}catch(error){
-console.warn('Jameel font could not be loaded:',error);
+console.warn('Jameel font is not available. Check the font URL or network access.');
 }
 
 });
