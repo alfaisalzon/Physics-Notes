@@ -233,6 +233,21 @@ color:var(--primary2);
 font-size:18px;
 }
 
+.section-head-actions{
+display:flex;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.section-marks-input{
+width:75px;
+min-width:75px;
+padding:6px 7px;
+text-align:center;
+font-size:14px;
+}
+
 .add-btn{
 background:var(--success);
 color:#fff;
@@ -692,6 +707,8 @@ line-height:1.8;
 .header-buttons button{flex:1;min-width:100px}
 .saved-card-actions{flex-direction:column}
 .saved-card-actions .btn{width:100%}
+.section-head{flex-wrap:wrap}
+.section-head-actions{width:100%;justify-content:flex-end}
 }
 
 @page{size:A4;margin:0}
@@ -898,7 +915,10 @@ margin:0 auto!important;
 <div class="section-box">
 <div class="section-head">
 <h3 id="mcqHeading">① کثیر الانتخابی سوالات (MCQs)</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="mcqMarks" class="section-marks-input" placeholder="نمبر" title="MCQs کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addMCQ()" id="addMcqBtn">+ MCQ شامل کریں</button>
+</div>
 </div>
 <div id="mcqEditor" class="items"></div>
 </div>
@@ -906,7 +926,10 @@ margin:0 auto!important;
 <div class="section-box">
 <div class="section-head">
 <h3 id="shortHeading">② مختصر سوالات</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="shortMarks" class="section-marks-input" placeholder="نمبر" title="مختصر سوالات کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addShort()" id="addShortBtn">+ سوال شامل کریں</button>
+</div>
 </div>
 <div id="shortEditor" class="items"></div>
 </div>
@@ -914,7 +937,10 @@ margin:0 auto!important;
 <div class="section-box">
 <div class="section-head">
 <h3 id="longHeading">③ تفصیلی سوالات</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="longMarks" class="section-marks-input" placeholder="نمبر" title="تفصیلی سوالات کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addLong()" id="addLongBtn">+ سوال شامل کریں</button>
+</div>
 </div>
 <div id="longEditor" class="items"></div>
 </div>
@@ -922,7 +948,10 @@ margin:0 auto!important;
 <div class="section-box">
 <div class="section-head">
 <h3 id="fillHeading">④ خالی جگہیں پُر کریں</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="fillMarks" class="section-marks-input" placeholder="نمبر" title="خالی جگہوں کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addFill()" id="addFillBtn">+ شامل کریں</button>
+</div>
 </div>
 <div id="fillEditor" class="items"></div>
 </div>
@@ -930,7 +959,10 @@ margin:0 auto!important;
 <div class="section-box">
 <div class="section-head">
 <h3 id="tfHeading">⑤ درست / غلط</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="tfMarks" class="section-marks-input" placeholder="نمبر" title="درست غلط کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addTF()" id="addTFBtn">+ شامل کریں</button>
+</div>
 </div>
 <div id="tfEditor" class="items"></div>
 </div>
@@ -993,6 +1025,13 @@ return String(v??'')
 
 function nl(v){
 return esc(v||'').replace(/\n/g,'<br>');
+}
+
+/* SECTION TOTAL MARKS */
+
+function sectionMarks(id){
+const value=$(id).value.trim();
+return value!==''?` (${esc(value)})`:'';
 }
 
 /* NOTO NASTALIQ FONT LOADER */
@@ -1450,7 +1489,7 @@ if(mcqs.length){
 h+=`
 <div class="paper-section">
 <div class="paper-section-title">
-${en?'Section I: Multiple Choice Questions (MCQs)':'حصہ اوّل: کثیر الانتخابی سوالات (MCQs)'}
+${en?'Section I: Multiple Choice Questions (MCQs)':'حصہ اوّل: کثیر الانتخابی سوالات (MCQs)'}${sectionMarks('mcqMarks')}
 </div>
 <div class="mcq-preview">
 `;
@@ -1479,7 +1518,7 @@ if(shorts.length){
 h+=`
 <div class="paper-section">
 <div class="paper-section-title">
-${en?'Section II: Short Questions':'حصہ دوم: مختصر سوالات'}
+${en?'Section II: Short Questions':'حصہ دوم: مختصر سوالات'}${sectionMarks('shortMarks')}
 </div>
 `;
 
@@ -1502,7 +1541,7 @@ if(longs.length){
 h+=`
 <div class="paper-section">
 <div class="paper-section-title">
-${en?'Section III: Long Questions':'حصہ سوم: تفصیلی سوالات'}
+${en?'Section III: Long Questions':'حصہ سوم: تفصیلی سوالات'}${sectionMarks('longMarks')}
 </div>
 `;
 
@@ -1525,7 +1564,7 @@ if(fills.length){
 h+=`
 <div class="paper-section">
 <div class="paper-section-title">
-${en?'Fill in the Blanks':'خالی جگہیں پُر کریں'}
+${en?'Fill in the Blanks':'خالی جگہیں پُر کریں'}${sectionMarks('fillMarks')}
 </div>
 `;
 
@@ -1543,7 +1582,7 @@ if(tfs.length){
 h+=`
 <div class="paper-section">
 <div class="paper-section-title">
-${en?'True / False':'درست / غلط'}
+${en?'True / False':'درست / غلط'}${sectionMarks('tfMarks')}
 </div>
 `;
 
@@ -1618,7 +1657,8 @@ const data={};
 'schoolName','examName','paperClass','paperSubject',
 'paperChapter','paperDate','paperTime','totalMarks',
 'studentName','rollNumber','sectionName','teacherName',
-'paperLanguage','watermarkOpacity','watermarkSize'
+'paperLanguage','watermarkOpacity','watermarkSize',
+'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks'
 ].forEach(id=>{
 data[id]=$(id).value;
 });
@@ -1638,7 +1678,8 @@ function applyData(p){
 'schoolName','examName','paperClass','paperSubject',
 'paperChapter','paperDate','paperTime','totalMarks',
 'studentName','rollNumber','sectionName','teacherName',
-'paperLanguage','watermarkOpacity','watermarkSize'
+'paperLanguage','watermarkOpacity','watermarkSize',
+'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks'
 ].forEach(id=>{
 if(p[id]!==undefined)$(id).value=p[id];
 });
@@ -1877,6 +1918,12 @@ $('studentName').value='';
 $('rollNumber').value='';
 $('sectionName').value='';
 $('teacherName').value='Sir Rana Faisal';
+
+$('mcqMarks').value='';
+$('shortMarks').value='';
+$('longMarks').value='';
+$('fillMarks').value='';
+$('tfMarks').value='';
 
 $('headerLogo').classList.add('hidden');
 $('logoPlaceholder').classList.remove('hidden');
