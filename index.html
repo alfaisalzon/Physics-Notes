@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -5,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1457d9">
 <title>The Risen High School Paper Maker</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff" as="font" type="font/woff" crossorigin>
 
 <style>
 @font-face{
@@ -391,14 +395,37 @@ padding:14mm;
 color:#111;
 box-shadow:0 5px 25px #0002;
 position:relative;
+isolation:isolate;
 font-family:Jameel,'Noto Nastaliq Urdu',serif;
+}
+
+/* WATERMARK */
+
+.watermark-layer{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+pointer-events:none;
+z-index:0;
+}
+
+.watermark-layer img{
+display:block;
+object-fit:contain;
+max-width:100%;
+max-height:100%;
+}
+
+.a4>*:not(.watermark-layer){
+position:relative;
+z-index:1;
 }
 
 .paper-header{
 text-align:center;
-border-bottom:2px solid #111;
-padding-bottom:7px;
-margin-bottom:8px;
 border:2px solid #111!important;
 padding:8px!important;
 margin-bottom:8px!important;
@@ -415,11 +442,13 @@ margin-bottom:3px;
 }
 
 .preview-exam{
+font-family:'Segoe UI',Arial,sans-serif;
 font-size:21px;
 font-weight:bold;
 border-bottom:1px solid #111;
 padding:3px;
 margin-bottom:3px;
+direction:ltr;
 }
 
 .preview-meta{
@@ -534,7 +563,7 @@ white-space:nowrap;
 }
 
 .paper-footer{
-position:absolute;
+position:absolute!important;
 bottom:7mm;
 left:14mm;
 right:14mm;
@@ -544,6 +573,8 @@ display:flex;
 justify-content:space-between;
 font-family:'Segoe UI',Arial,sans-serif;
 font-size:10px;
+direction:ltr;
+z-index:2!important;
 }
 
 .hidden{display:none!important}
@@ -591,7 +622,51 @@ margin-bottom:14px;
 }
 
 .lang-row select{max-width:180px}
-.signature-note{font-size:12px;color:#555}
+
+.watermark-settings{
+padding:12px;
+background:#f5f8fd;
+border:1px solid var(--border);
+border-radius:10px;
+margin-top:10px;
+}
+
+.watermark-settings label{
+display:block;
+font-weight:bold;
+margin:12px 0 5px;
+}
+
+.watermark-settings input[type=range]{
+padding:0;
+border:0;
+accent-color:var(--primary);
+}
+
+.watermark-preview{
+width:100%;
+height:120px;
+border:1px dashed #aaa;
+background:white;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:10px;
+overflow:hidden;
+}
+
+.watermark-preview img{
+max-width:90%;
+max-height:90%;
+object-fit:contain;
+}
+
+.watermark-info{
+font-size:13px;
+color:#666;
+line-height:1.8;
+}
 
 @media(max-width:1000px){
 .workspace{grid-template-columns:1fr}
@@ -782,12 +857,65 @@ margin:0 auto!important;
 </div>
 </div>
 
+<!-- SCHOOL LOGO -->
+
 <div class="section-box">
 <div class="section-head">
 <h3>🏫 School Logo</h3>
 </div>
 <div class="items">
 <input type="file" id="logoUpload" accept="image/*" onchange="uploadLogo(event)">
+</div>
+</div>
+
+<!-- NEW WATERMARK SECTION -->
+
+<div class="section-box">
+<div class="section-head">
+<h3>🖼️ Paper Watermark</h3>
+</div>
+
+<div class="items">
+
+<div class="watermark-info">
+اپنی مرضی کی تصویر یا اسکول کا لوگو اپلوڈ کریں۔ یہ پرچے کے درمیان پس منظر میں نظر آئے گا۔
+</div>
+
+<input type="file" id="watermarkUpload" accept="image/*" onchange="uploadWatermark(event)">
+
+<div class="watermark-preview" id="watermarkPreview">
+<span id="watermarkPlaceholder">Watermark Preview</span>
+<img id="watermarkPreviewImage" class="hidden" alt="Watermark">
+</div>
+
+<div class="watermark-settings">
+
+<label>
+Transparency / شفافیت:
+<span id="opacityValue">15%</span>
+</label>
+
+<input type="range" id="watermarkOpacity"
+min="5" max="60" value="15"
+oninput="changeWatermarkSettings()">
+
+<label>
+Watermark Size / سائز:
+<span id="sizeValue">60%</span>
+</label>
+
+<input type="range" id="watermarkSize"
+min="20" max="100" value="60"
+oninput="changeWatermarkSettings()">
+
+<div style="margin-top:15px">
+<button class="btn btn-danger" onclick="removeWatermark()">
+🗑 Remove Watermark
+</button>
+</div>
+
+</div>
+
 </div>
 </div>
 
@@ -871,7 +999,10 @@ margin:0 auto!important;
 
 <script>
 let mcqs=[],shorts=[],longs=[],fills=[],tfs=[];
-let currentTab='paper',logoData='',editingPaperId=null;
+let currentTab='paper';
+let logoData='';
+let watermarkData='';
+let editingPaperId=null;
 
 const $=id=>document.getElementById(id);
 const lang=()=> $('paperLanguage').value;
@@ -938,6 +1069,8 @@ $('paperDate').value=
 }
 setToday();
 
+/* MCQs */
+
 function addMCQ(d){
 d=d||{question:'',options:['','','',''],answer:''};
 d.options=Array.isArray(d.options)?d.options:['','','',''];
@@ -974,7 +1107,7 @@ d.innerHTML=`
 <button class="remove-btn" onclick="removeMCQ(${i})">حذف کریں</button>
 </div>
 
-<textarea data-focus="mcq-q-${i}" class="urdu-input"
+<textarea class="urdu-input"
 placeholder="MCQ سوال لکھیں..."
 oninput="mcqs[${i}].question=this.value;updatePaper()">${esc(m.question)}</textarea>
 
@@ -983,7 +1116,7 @@ oninput="mcqs[${i}].question=this.value;updatePaper()">${esc(m.question)}</texta
 ${['A','B','C','D'].map((l,j)=>`
 <div class="option-wrap">
 <span class="option-letter">${l}</span>
-<input data-focus="mcq-${i}-${j}" class="urdu-input"
+<input class="urdu-input"
 placeholder="Option ${l}"
 value="${esc(m.options[j]||'')}"
 oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()">
@@ -1014,6 +1147,8 @@ b.appendChild(d);
 });
 }
 
+/* SHORT QUESTIONS */
+
 function addShort(d){
 shorts.push(d||{question:''});
 renderShorts();
@@ -1030,6 +1165,8 @@ function renderShorts(){
 renderSimple('shortEditor',shorts,'question','سوال','addShort');
 }
 
+/* LONG QUESTIONS */
+
 function addLong(d){
 longs.push(d||{question:''});
 renderLongs();
@@ -1045,6 +1182,8 @@ updatePaper();
 function renderLongs(){
 renderSimple('longEditor',longs,'question','طویل سوال','addLong');
 }
+
+/* FILL IN THE BLANKS */
 
 function addFill(d){
 fills.push(d||{question:''});
@@ -1083,7 +1222,7 @@ d.innerHTML=`
 <button class="remove-btn" onclick="remove${kind.slice(3)}(${i})">حذف کریں</button>
 </div>
 
-<textarea data-focus="${kind}-${i}" class="urdu-input"
+<textarea class="urdu-input"
 placeholder="${placeholder} لکھیں..."
 oninput="${kind==='addShort'?'shorts':kind==='addLong'?'longs':'fills'}[${i}].${key}=this.value;updatePaper()">${esc(o[key])}</textarea>
 `;
@@ -1091,6 +1230,8 @@ oninput="${kind==='addShort'?'shorts':kind==='addLong'?'longs':'fills'}[${i}].${
 b.appendChild(d);
 });
 }
+
+/* TRUE FALSE */
 
 function addTF(d){
 tfs.push(d||{statement:'',answer:''});
@@ -1143,6 +1284,109 @@ b.appendChild(d);
 });
 }
 
+/* WATERMARK FUNCTIONS */
+
+function uploadWatermark(e){
+
+const f=e.target.files[0];
+if(!f)return;
+
+if(!f.type.startsWith('image/')){
+alert('براہ کرم تصویر منتخب کریں۔');
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=ev=>{
+
+const img=new Image();
+
+img.onload=()=>{
+
+try{
+
+const max=1200;
+let w=img.width;
+let h=img.height;
+
+if(w>max||h>max){
+const ratio=Math.min(max/w,max/h);
+w=Math.round(w*ratio);
+h=Math.round(h*ratio);
+}
+
+const canvas=document.createElement('canvas');
+canvas.width=w;
+canvas.height=h;
+
+const ctx=canvas.getContext('2d');
+ctx.drawImage(img,0,0,w,h);
+
+watermarkData=canvas.toDataURL('image/png');
+
+showWatermarkPreview();
+updatePaper();
+autoSave();
+
+}catch(error){
+alert('Watermark تصویر تیار نہیں ہو سکی۔');
+}
+
+};
+
+img.onerror=()=>{
+alert('تصویر کھولنے میں مسئلہ آیا۔');
+};
+
+img.src=ev.target.result;
+};
+
+reader.readAsDataURL(f);
+}
+
+function showWatermarkPreview(){
+
+if(watermarkData){
+
+$('watermarkPreviewImage').src=watermarkData;
+$('watermarkPreviewImage').classList.remove('hidden');
+$('watermarkPlaceholder').classList.add('hidden');
+
+}else{
+
+$('watermarkPreviewImage').classList.add('hidden');
+$('watermarkPlaceholder').classList.remove('hidden');
+
+}
+}
+
+function changeWatermarkSettings(){
+
+const opacity=$('watermarkOpacity').value;
+const size=$('watermarkSize').value;
+
+$('opacityValue').textContent=opacity+'%';
+$('sizeValue').textContent=size+'%';
+
+updatePaper();
+autoSave();
+}
+
+function removeWatermark(){
+
+watermarkData='';
+
+$('watermarkUpload').value='';
+
+showWatermarkPreview();
+updatePaper();
+autoSave();
+
+}
+
+/* PAPER PREVIEW */
+
 function updatePaper(){
 
 const en=lang()==='en';
@@ -1161,6 +1405,9 @@ const roll=v('rollNumber');
 const section=v('sectionName');
 const teacher=v('teacherName');
 
+const opacity=Number($('watermarkOpacity').value)/100;
+const size=$('watermarkSize').value;
+
 let dateText='';
 
 if(date){
@@ -1172,7 +1419,22 @@ year:'numeric'
 });
 }
 
-let h=`
+let h='';
+
+if(watermarkData){
+
+h+=`
+<div class="watermark-layer">
+<img
+src="${watermarkData}"
+style="opacity:${opacity};width:${size}%;height:${size}%"
+alt="Paper Watermark">
+</div>
+`;
+
+}
+
+h+=`
 
 <div class="paper-header">
 
@@ -1192,11 +1454,11 @@ ${chapter?`<div style="font-size:15px">${esc(chapter)}</div>`:''}
 
 <div class="preview-meta">
 
-<div class="meta-cell">${en?'Class':'جماعت'}: ${esc(cls)}</div>
-<div class="meta-cell">${en?'Time':'وقت'}: ${esc(time)}</div>
-<div class="meta-cell">${en?'Total Marks':'کل نمبر'}: ${esc(marks)}</div>
-<div class="meta-cell">${en?'Date':'تاریخ'}: ${esc(dateText)}</div>
-<div class="meta-cell">${en?'Teacher':'استاد'}: ${esc(teacher)}</div>
+<div class="meta-cell">Class: ${esc(cls)}</div>
+<div class="meta-cell">Time: ${esc(time)}</div>
+<div class="meta-cell">Total Marks: ${esc(marks)}</div>
+<div class="meta-cell">Date: ${esc(dateText)}</div>
+<div class="meta-cell">Teacher: ${esc(teacher)}</div>
 <div class="meta-cell">The Risen High School</div>
 
 </div>
@@ -1204,13 +1466,15 @@ ${chapter?`<div style="font-size:15px">${esc(chapter)}</div>`:''}
 
 <div class="student-row">
 
-<div class="student-cell">${en?'Name':'نام'}: ${esc(student)}</div>
-<div class="student-cell">${en?'Roll No':'رول نمبر'}: ${esc(roll)}</div>
-<div class="student-cell">${en?'Section':'سیکشن'}: ${esc(section)}</div>
-<div class="student-cell">${en?'Marks':'نمبر'}: ______</div>
+<div class="student-cell">Name: ${esc(student)}</div>
+<div class="student-cell">Roll No: ${esc(roll)}</div>
+<div class="student-cell">Section: ${esc(section)}</div>
+<div class="student-cell">Marks: ______</div>
 
 </div>
 `;
+
+/* MCQs */
 
 if(mcqs.length){
 
@@ -1248,6 +1512,8 @@ ${nl(m.question)}
 h+='</div></div>';
 }
 
+/* SHORT QUESTIONS */
+
 if(shorts.length){
 
 h+=`
@@ -1268,6 +1534,8 @@ h+=`
 
 h+='</div>';
 }
+
+/* LONG QUESTIONS */
 
 if(longs.length){
 
@@ -1290,6 +1558,8 @@ h+=`
 h+='</div>';
 }
 
+/* FILL BLANKS */
+
 if(fills.length){
 
 h+=`
@@ -1305,6 +1575,8 @@ h+=`<div class="fill-row">${i+1}۔ ${nl(o.question)}</div>`;
 
 h+='</div>';
 }
+
+/* TRUE FALSE */
 
 if(tfs.length){
 
@@ -1330,6 +1602,8 @@ h+=`
 h+='</div>';
 }
 
+/* EMPTY PAPER */
+
 if(!mcqs.length&&!shorts.length&&!longs.length&&!fills.length&&!tfs.length){
 
 h+=`
@@ -1341,6 +1615,8 @@ ${en?'Add questions using the buttons on the left.':'بائیں طرف سے MCQs
 `;
 }
 
+/* ENGLISH FOOTER */
+
 h+=`
 <div class="paper-footer">
 <span>${esc(school||'The Risen High School')}</span>
@@ -1351,6 +1627,8 @@ h+=`
 
 $('paperPreview').innerHTML=h;
 }
+
+/* LOGO UPLOAD */
 
 function uploadLogo(e){
 
@@ -1364,10 +1642,13 @@ logoData=ev.target.result;
 $('headerLogo').src=logoData;
 $('headerLogo').classList.remove('hidden');
 $('logoPlaceholder').classList.add('hidden');
+autoSave();
 };
 
 r.readAsDataURL(f);
 }
+
+/* SAVE DATA */
 
 function paperData(){
 
@@ -1377,15 +1658,21 @@ const data={};
 'schoolName','examName','paperClass','paperSubject',
 'paperChapter','paperDate','paperTime','totalMarks',
 'studentName','rollNumber','sectionName','teacherName',
-'paperLanguage'
+'paperLanguage','watermarkOpacity','watermarkSize'
 ].forEach(id=>{
 data[id]=$(id).value;
 });
 
-Object.assign(data,{mcqs,shorts,longs,fills,tfs,logoData});
+Object.assign(data,{
+mcqs,shorts,longs,fills,tfs,
+logoData,
+watermarkData
+});
 
 return JSON.parse(JSON.stringify(data));
 }
+
+/* APPLY SAVED DATA */
 
 function applyData(p){
 
@@ -1393,7 +1680,7 @@ function applyData(p){
 'schoolName','examName','paperClass','paperSubject',
 'paperChapter','paperDate','paperTime','totalMarks',
 'studentName','rollNumber','sectionName','teacherName',
-'paperLanguage'
+'paperLanguage','watermarkOpacity','watermarkSize'
 ].forEach(id=>{
 if(p[id]!==undefined)$(id).value=p[id];
 });
@@ -1403,7 +1690,9 @@ shorts=p.shorts||[];
 longs=p.longs||[];
 fills=p.fills||[];
 tfs=p.tfs||[];
+
 logoData=p.logoData||'';
+watermarkData=p.watermarkData||'';
 
 if(logoData){
 $('headerLogo').src=logoData;
@@ -1414,6 +1703,11 @@ $('headerLogo').classList.add('hidden');
 $('logoPlaceholder').classList.remove('hidden');
 }
 
+showWatermarkPreview();
+
+$('opacityValue').textContent=$('watermarkOpacity').value+'%';
+$('sizeValue').textContent=$('watermarkSize').value+'%';
+
 changeLanguage();
 renderMCQs();
 renderShorts();
@@ -1422,6 +1716,8 @@ renderFills();
 renderTF();
 updatePaper();
 }
+
+/* SAVED PAPERS */
 
 function getSavedPapers(){
 try{
@@ -1458,7 +1754,12 @@ saved[i].title=title;
 saved[i].data=paperData();
 saved[i].savedAt=new Date().toLocaleString();
 
+try{
 localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
+}catch(e){
+alert('Storage بھر گئی ہے۔ ممکن ہے تصویر بہت بڑی ہو۔');
+return;
+}
 
 alert('Paper update ہو گیا ہے۔');
 renderSavedPapers();
@@ -1475,7 +1776,12 @@ savedAt:new Date().toLocaleString()
 
 saved.unshift(item);
 
+try{
 localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
+}catch(e){
+alert('Paper محفوظ نہیں ہو سکا۔ ممکن ہے Storage بھر گئی ہو یا تصویر بڑی ہو۔');
+return;
+}
 
 editingPaperId=item.id;
 
@@ -1505,8 +1811,8 @@ if(!confirm('کیا آپ یہ محفوظ Paper حذف کرنا چاہتے ہیں
 
 localStorage.setItem(
 'risenSavedPapers',
-JSON.stringify(getSavedPapers().filter(x=>String(x.id)!==String(id))
-));
+JSON.stringify(getSavedPapers().filter(x=>String(x.id)!==String(id)))
+);
 
 if(String(editingPaperId)===String(id))editingPaperId=null;
 
@@ -1567,13 +1873,15 @@ onclick="deleteSavedPaper('${esc(x.id)}')">
 }).join('');
 }
 
+/* DRAFT */
+
 function saveDraft(){
 
 try{
 localStorage.setItem('risenPaperMakerDraft',JSON.stringify(paperData()));
 alert('Draft محفوظ ہو گیا ہے۔');
 }catch(e){
-alert('Draft محفوظ نہیں ہو سکا۔ ممکن ہے لوگو بہت بڑی تصویر ہو؛ چھوٹا لوگو استعمال کریں۔');
+alert('Draft محفوظ نہیں ہو سکا۔ ممکن ہے تصویر بہت بڑی ہو؛ چھوٹا لوگو استعمال کریں۔');
 }
 
 }
@@ -1600,6 +1908,8 @@ alert('Draft load نہیں ہو سکا۔');
 
 }
 
+/* CLEAR ALL */
+
 function clearAll(){
 
 if(!confirm('کیا آپ تمام سوالات صاف کرنا چاہتے ہیں؟'))return;
@@ -1609,7 +1919,9 @@ shorts=[];
 longs=[];
 fills=[];
 tfs=[];
+
 logoData='';
+watermarkData='';
 editingPaperId=null;
 
 $('examName').value='Monthly Test';
@@ -1626,13 +1938,25 @@ $('headerLogo').classList.add('hidden');
 $('logoPlaceholder').classList.remove('hidden');
 $('logoUpload').value='';
 
+$('watermarkUpload').value='';
+$('watermarkOpacity').value=15;
+$('watermarkSize').value=60;
+
+$('opacityValue').textContent='15%';
+$('sizeValue').textContent='60%';
+
+showWatermarkPreview();
+
 renderMCQs();
 renderShorts();
 renderLongs();
 renderFills();
 renderTF();
+
 updatePaper();
 }
+
+/* PNG DOWNLOAD */
 
 async function downloadPaper(){
 
@@ -1647,6 +1971,17 @@ try{
 
 if(document.fonts&&document.fonts.ready){
 await document.fonts.ready;
+}
+
+if(watermarkData){
+const imgs=$('paperPreview').querySelectorAll('img');
+await Promise.all(Array.from(imgs).map(img=>{
+if(img.complete)return Promise.resolve();
+return new Promise(resolve=>{
+img.onload=resolve;
+img.onerror=resolve;
+});
+}));
 }
 
 await new Promise(r=>setTimeout(r,500));
@@ -1689,13 +2024,19 @@ alert('Paper download کرتے وقت مسئلہ آیا۔');
 
 }
 
+/* PRINT */
+
 function printDocument(){
 
 updatePaper();
+
 document.title='The Risen High School - Paper';
+
 setTimeout(()=>window.print(),200);
 
 }
+
+/* AUTO SAVE */
 
 let autoTimer;
 
@@ -1719,6 +2060,8 @@ JSON.stringify(paperData())
 document.addEventListener('input',autoSave);
 document.addEventListener('change',autoSave);
 
+/* KEYBOARD SHORTCUTS */
+
 document.addEventListener('keydown',e=>{
 
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
@@ -1733,6 +2076,8 @@ printDocument();
 
 });
 
+/* INITIALIZE */
+
 renderMCQs();
 renderShorts();
 renderLongs();
@@ -1741,27 +2086,32 @@ renderTF();
 updatePaper();
 renderSavedPapers();
 
-try{
-const auto=localStorage.getItem('risenPaperMakerAutoSave');
-if(auto){
-/* autosave is available for recovery via Load Draft only when explicitly saved */
-}
-}catch(e){}
+/* FONT LOADING CHECK */
 
-// Jameel font loading check
 window.addEventListener('load',async()=>{
 
 try{
+
 if(document.fonts&&document.fonts.load){
+
 await document.fonts.load('18px Jameel');
+
+if(document.fonts.check('18px Jameel')){
+console.log('Jameel Noori Nastaleeq font loaded successfully.');
+}else{
+console.warn('Jameel font is not available.');
 }
+
+}
+
 }catch(error){
 console.warn('Jameel font could not be loaded:',error);
 }
 
 });
 
-// Register service worker for hosted app
+/* SERVICE WORKER */
+
 if('serviceWorker' in navigator && location.protocol!=='file:'){
 
 window.addEventListener('load',()=>{
@@ -1772,6 +2122,7 @@ navigator.serviceWorker.register('./service-worker.js')
 });
 
 }
+
 </script>
 
 </body>
