@@ -548,6 +548,26 @@ font-weight:bold;
 min-width:25px;
 }
 
+/* MISSING LETTER: TWO QUESTIONS PER ROW */
+.missing-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px 20px;
+}
+
+.missing-grid-item{
+display:flex;
+gap:7px;
+margin-bottom:8px;
+line-height:1.8;
+break-inside:avoid;
+min-width:0;
+}
+
+.missing-grid-item .q-number{
+min-width:25px;
+}
+
 .long-answer{
 margin-bottom:12px;
 break-inside:avoid;
@@ -846,9 +866,7 @@ margin:0 auto!important;
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3>👨‍🎓 Student Information / طالب علم کی معلومات</h3>
-</div>
+<div class="section-head"><h3>👨‍🎓 Student Information / طالب علم کی معلومات</h3></div>
 <div class="items">
 <div class="form-grid">
 
@@ -1796,7 +1814,7 @@ h+=`
 h+='</div>';
 }
 
-/* MISSING LETTER */
+/* MISSING LETTER - TWO QUESTIONS PER ROW */
 
 if(missings.length){
 
@@ -1805,18 +1823,23 @@ h+=`
 <div class="paper-section-title">
 ${en?'Missing Letter':'Missing Letter'}${sectionMarks('missingMarks')}
 </div>
+
+<div class="missing-grid">
 `;
 
 missings.forEach((o,i)=>{
 h+=`
-<div class="q-row">
+<div class="missing-grid-item">
 <div class="q-number">${i+1}.</div>
 <div>${nl(o.question)}</div>
 </div>
 `;
 });
 
-h+='</div>';
+h+=`
+</div>
+</div>
+`;
 }
 
 /* TRANSLATION */
