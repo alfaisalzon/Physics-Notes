@@ -7,18 +7,12 @@
 <meta name="theme-color" content="#1457d9">
 <title>The Risen High School Paper Maker</title>
 
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff" as="font" type="font/woff" crossorigin>
+<!-- Google Noto Nastaliq Urdu Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@font-face{
-font-family:'Jameel';
-src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
-font-style:normal;
-font-weight:100 900;
-font-display:swap;
-}
-
 :root{
 --primary:#1457d9;
 --primary2:#0b3d91;
@@ -39,11 +33,11 @@ body{
 margin:0;
 background:var(--bg);
 color:var(--dark);
-font-family:'Jameel','Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
+font-family:"Noto Nastaliq Urdu",serif;
 }
 
 input,select,textarea,button{
-font-family:'Jameel','Noto Nastaliq Urdu','Segoe UI',Arial,sans-serif;
+font-family:"Noto Nastaliq Urdu",serif;
 }
 
 button{cursor:pointer}
@@ -58,7 +52,7 @@ button{cursor:pointer}
 .long-answer,
 .fill-row,
 .truefalse{
-font-family:'Jameel','Noto Nastaliq Urdu',serif!important;
+font-family:"Noto Nastaliq Urdu",serif!important;
 }
 
 .urdu-input{
@@ -408,7 +402,7 @@ color:#111;
 box-shadow:0 5px 25px #0002;
 position:relative;
 isolation:isolate;
-font-family:'Jameel','Noto Nastaliq Urdu',serif;
+font-family:"Noto Nastaliq Urdu",serif;
 }
 
 .watermark-layer{
@@ -1001,29 +995,29 @@ function nl(v){
 return esc(v||'').replace(/\n/g,'<br>');
 }
 
-/* FONT LOADER */
+/* NOTO NASTALIQ FONT LOADER */
 
-let jameelFontPromise=null;
+let notoFontPromise=null;
 
-function loadJameelFont(){
+function loadNotoFont(){
 
 if(!document.fonts)return Promise.resolve(false);
 
-if(!jameelFontPromise){
+if(!notoFontPromise){
 
-jameelFontPromise=(async()=>{
+notoFontPromise=(async()=>{
 
 try{
 
-const loaded=await document.fonts.load('18px "Jameel"');
+const loaded=await document.fonts.load('18px "Noto Nastaliq Urdu"');
 
 await document.fonts.ready;
 
-return loaded.length>0 && document.fonts.check('18px "Jameel"');
+return loaded.length>0 && document.fonts.check('18px "Noto Nastaliq Urdu"');
 
 }catch(error){
 
-console.warn('Jameel font loading failed:',error);
+console.warn('Noto Nastaliq Urdu font loading failed:',error);
 return false;
 
 }
@@ -1032,7 +1026,7 @@ return false;
 
 }
 
-return jameelFontPromise;
+return notoFontPromise;
 }
 
 function showTab(t){
@@ -1919,10 +1913,10 @@ return;
 
 try{
 
-const fontLoaded=await loadJameelFont();
+const fontLoaded=await loadNotoFont();
 
 if(!fontLoaded){
-console.warn('Jameel font could not be loaded. PNG will use the available fallback font.');
+console.warn('Noto Nastaliq Urdu font could not be loaded. PNG will use the available fallback font.');
 }
 
 if(watermarkData){
@@ -1985,9 +1979,10 @@ async function printDocument(){
 updatePaper();
 
 try{
-await loadJameelFont();
+await loadNotoFont();
+await document.fonts.ready;
 }catch(e){
-console.warn('Font loading before print failed:',e);
+console.warn('Noto font loading before print failed:',e);
 }
 
 window.print();
@@ -2047,12 +2042,12 @@ renderSavedPapers();
 
 window.addEventListener('load',async()=>{
 
-const loaded=await loadJameelFont();
+const loaded=await loadNotoFont();
 
 if(loaded){
-console.log('Jameel Noori Nastaleeq font loaded successfully.');
+console.log('Noto Nastaliq Urdu font loaded successfully.');
 }else{
-console.warn('Jameel font is not available. Check the font URL or network access.');
+console.warn('Noto Nastaliq Urdu font is not available. Check the Google Fonts connection.');
 }
 
 });
