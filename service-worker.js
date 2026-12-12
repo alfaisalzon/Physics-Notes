@@ -1,8 +1,8 @@
 
-const CACHE_NAME = "risen-paper-v12";
+const CACHE_NAME = "risen-paper-v13";
 
-const FONT_URL =
-"https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff";
+const FONT_CSS_URL =
+"https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap";
 
 const HTML2CANVAS_URL =
 "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
@@ -47,8 +47,8 @@ self.addEventListener("install", event => {
       }
     }
 
-    // Jameel Noori Nastaleeq font
-    await cacheExternalFile(cache, FONT_URL);
+    // Noto Nastaliq Urdu font CSS
+    await cacheExternalFile(cache, FONT_CSS_URL);
 
     // PNG download library
     await cacheExternalFile(cache, HTML2CANVAS_URL);
@@ -85,11 +85,11 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // Jameel font: cache first, then network
-  if (url.href === FONT_URL) {
+  // Google Fonts CSS: cache first, then network
+  if (url.href === FONT_CSS_URL) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(FONT_URL);
+      const cached = await cache.match(FONT_CSS_URL);
 
       if (cached) {
         return cached;
@@ -99,14 +99,52 @@ self.addEventListener("fetch", event => {
         const response = await fetch(request);
 
         if (response && response.ok) {
-          await cache.put(FONT_URL, response.clone());
+          await cache.put(FONT_CSS_URL, response.clone());
         }
 
         return response;
 
       } catch (error) {
         return new Response(
-          "Jameel font is not available offline yet.",
+          "Noto Nastaliq Urdu font CSS is not available offline.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain"
+            }
+          }
+        );
+      }
+    })());
+
+    return;
+  }
+
+  // Google Fonts actual font files
+  if (
+    url.hostname === "fonts.gstatic.com" &&
+    url.pathname.match(/\.(woff2?|ttf)$/i)
+  ) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+
+      if (cached) {
+        return cached;
+      }
+
+      try {
+        const response = await fetch(request);
+
+        if (response && response.ok) {
+          await cache.put(request, response.clone());
+        }
+
+        return response;
+
+      } catch (error) {
+        return new Response(
+          "Noto Nastaliq Urdu font is not available offline yet.",
           {
             status: 503,
             headers: {
