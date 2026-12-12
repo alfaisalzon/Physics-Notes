@@ -912,6 +912,7 @@ margin:0 auto!important;
 </div>
 </div>
 
+<!-- MCQs -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="mcqHeading">① کثیر الانتخابی سوالات (MCQs)</h3>
@@ -923,6 +924,7 @@ margin:0 auto!important;
 <div id="mcqEditor" class="items"></div>
 </div>
 
+<!-- SHORT QUESTIONS -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="shortHeading">② مختصر سوالات</h3>
@@ -934,6 +936,7 @@ margin:0 auto!important;
 <div id="shortEditor" class="items"></div>
 </div>
 
+<!-- LONG QUESTIONS -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="longHeading">③ تفصیلی سوالات</h3>
@@ -945,6 +948,7 @@ margin:0 auto!important;
 <div id="longEditor" class="items"></div>
 </div>
 
+<!-- FILL IN THE BLANKS -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="fillHeading">④ خالی جگہیں پُر کریں</h3>
@@ -956,6 +960,7 @@ margin:0 auto!important;
 <div id="fillEditor" class="items"></div>
 </div>
 
+<!-- TRUE FALSE -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="tfHeading">⑤ درست / غلط</h3>
@@ -965,6 +970,66 @@ margin:0 auto!important;
 </div>
 </div>
 <div id="tfEditor" class="items"></div>
+</div>
+
+<!-- ⑥ MISSING LETTER -->
+<div class="section-box">
+<div class="section-head">
+<h3 id="missingHeading">⑥ Missing Letter</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="missingMarks" class="section-marks-input" placeholder="نمبر" title="Missing Letter کے کل نمبر" oninput="updatePaper();autoSave()">
+<button class="add-btn" onclick="addMissing()" id="addMissingBtn">+ Add Question</button>
+</div>
+</div>
+<div id="missingEditor" class="items"></div>
+</div>
+
+<!-- ⑦ TRANSLATION -->
+<div class="section-box">
+<div class="section-head">
+<h3 id="translationHeading">⑦ Translation</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="translationMarks" class="section-marks-input" placeholder="نمبر" title="Translation کے کل نمبر" oninput="updatePaper();autoSave()">
+<button class="add-btn" onclick="addTranslation()" id="addTranslationBtn">+ Add Question</button>
+</div>
+</div>
+<div id="translationEditor" class="items"></div>
+</div>
+
+<!-- ⑧ GRAMMAR -->
+<div class="section-box">
+<div class="section-head">
+<h3 id="grammarHeading">⑧ Grammar</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="grammarMarks" class="section-marks-input" placeholder="نمبر" title="Grammar کے کل نمبر" oninput="updatePaper();autoSave()">
+<button class="add-btn" onclick="addGrammar()" id="addGrammarBtn">+ Add Question</button>
+</div>
+</div>
+<div id="grammarEditor" class="items"></div>
+</div>
+
+<!-- ⑨ LETTER WRITING -->
+<div class="section-box">
+<div class="section-head">
+<h3 id="letterHeading">⑨ Letter Writing</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="letterMarks" class="section-marks-input" placeholder="نمبر" title="Letter Writing کے کل نمبر" oninput="updatePaper();autoSave()">
+<button class="add-btn" onclick="addLetter()" id="addLetterBtn">+ Add Question</button>
+</div>
+</div>
+<div id="letterEditor" class="items"></div>
+</div>
+
+<!-- ⑩ APPLICATION WRITING -->
+<div class="section-box">
+<div class="section-head">
+<h3 id="applicationHeading">⑩ Application Writing</h3>
+<div class="section-head-actions">
+<input type="number" min="0" id="applicationMarks" class="section-marks-input" placeholder="نمبر" title="Application Writing کے کل نمبر" oninput="updatePaper();autoSave()">
+<button class="add-btn" onclick="addApplication()" id="addApplicationBtn">+ Add Question</button>
+</div>
+</div>
+<div id="applicationEditor" class="items"></div>
 </div>
 
 <div class="toolbar">
@@ -1006,6 +1071,8 @@ margin:0 auto!important;
 
 <script>
 let mcqs=[],shorts=[],longs=[],fills=[],tfs=[];
+let missings=[],translations=[],grammars=[],letters=[],applications=[];
+
 let currentTab='paper';
 let logoData='';
 let watermarkData='';
@@ -1096,17 +1163,34 @@ $('longHeading').textContent=en?'③ Long Questions':'③ تفصیلی سوال�
 $('fillHeading').textContent=en?'④ Fill in the Blanks':'④ خالی جگہیں پُر کریں';
 $('tfHeading').textContent=en?'⑤ True / False':'⑤ درست / غلط';
 
+$('missingHeading').textContent=en?'⑥ Missing Letter':'⑥ Missing Letter';
+$('translationHeading').textContent=en?'⑦ Translation':'⑦ Translation';
+$('grammarHeading').textContent=en?'⑧ Grammar':'⑧ Grammar';
+$('letterHeading').textContent=en?'⑨ Letter Writing':'⑨ Letter Writing';
+$('applicationHeading').textContent=en?'⑩ Application Writing':'⑩ Application Writing';
+
 $('addMcqBtn').textContent=en?'+ Add MCQ':'+ MCQ شامل کریں';
 $('addShortBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
 $('addLongBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
 $('addFillBtn').textContent=en?'+ Add':'+ شامل کریں';
 $('addTFBtn').textContent=en?'+ Add':'+ شامل کریں';
 
+$('addMissingBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
+$('addTranslationBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
+$('addGrammarBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
+$('addLetterBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
+$('addApplicationBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
+
 renderMCQs();
 renderShorts();
 renderLongs();
 renderFills();
 renderTF();
+renderMissing();
+renderTranslations();
+renderGrammars();
+renderLetters();
+renderApplications();
 updatePaper();
 }
 
@@ -1242,6 +1326,101 @@ function renderFills(){
 renderSimple('fillEditor',fills,'question','خالی جگہ والا سوال','addFill');
 }
 
+/* NEW SECTIONS */
+
+/* MISSING LETTER */
+
+function addMissing(d){
+missings.push(d||{question:''});
+renderMissing();
+updatePaper();
+}
+
+function removeMissing(i){
+missings.splice(i,1);
+renderMissing();
+updatePaper();
+}
+
+function renderMissing(){
+renderSimple('missingEditor',missings,'question','Missing Letter سوال','addMissing');
+}
+
+/* TRANSLATION */
+
+function addTranslation(d){
+translations.push(d||{question:''});
+renderTranslations();
+updatePaper();
+}
+
+function removeTranslation(i){
+translations.splice(i,1);
+renderTranslations();
+updatePaper();
+}
+
+function renderTranslations(){
+renderSimple('translationEditor',translations,'question','Translation سوال یا عبارت','addTranslation');
+}
+
+/* GRAMMAR */
+
+function addGrammar(d){
+grammars.push(d||{question:''});
+renderGrammars();
+updatePaper();
+}
+
+function removeGrammar(i){
+grammars.splice(i,1);
+renderGrammars();
+updatePaper();
+}
+
+function renderGrammars(){
+renderSimple('grammarEditor',grammars,'question','Grammar سوال','addGrammar');
+}
+
+/* LETTER WRITING */
+
+function addLetter(d){
+letters.push(d||{question:''});
+renderLetters();
+updatePaper();
+}
+
+function removeLetter(i){
+letters.splice(i,1);
+renderLetters();
+updatePaper();
+}
+
+function renderLetters(){
+renderSimple('letterEditor',letters,'question','خط لکھنے کا سوال','addLetter');
+}
+
+/* APPLICATION WRITING */
+
+function addApplication(d){
+applications.push(d||{question:''});
+renderApplications();
+updatePaper();
+}
+
+function removeApplication(i){
+applications.splice(i,1);
+renderApplications();
+updatePaper();
+}
+
+/* Application میں صرف سوال لکھنے کا خانہ ہوگا */
+function renderApplications(){
+renderSimple('applicationEditor',applications,'question','درخواست لکھنے کا سوال','addApplication');
+}
+
+/* COMMON SIMPLE QUESTION RENDERER */
+
 function renderSimple(id,arr,key,placeholder,kind){
 
 const b=$(id);
@@ -1265,11 +1444,27 @@ d.innerHTML=`
 
 <textarea class="urdu-input"
 placeholder="${placeholder} لکھیں..."
-oninput="${kind==='addShort'?'shorts':kind==='addLong'?'longs':'fills'}[${i}].${key}=this.value;updatePaper()">${esc(o[key])}</textarea>
+oninput="${getArrayName(kind)}[${i}].${key}=this.value;updatePaper()">${esc(o[key])}</textarea>
 `;
 
 b.appendChild(d);
 });
+}
+
+/* ARRAY NAME FOR COMMON RENDERER */
+
+function getArrayName(kind){
+const names={
+addShort:'shorts',
+addLong:'longs',
+addFill:'fills',
+addMissing:'missings',
+addTranslation:'translations',
+addGrammar:'grammars',
+addLetter:'letters',
+addApplication:'applications'
+};
+return names[kind]||'';
 }
 
 /* TRUE FALSE */
@@ -1601,9 +1796,127 @@ h+=`
 h+='</div>';
 }
 
+/* MISSING LETTER */
+
+if(missings.length){
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Missing Letter':'Missing Letter'}${sectionMarks('missingMarks')}
+</div>
+`;
+
+missings.forEach((o,i)=>{
+h+=`
+<div class="q-row">
+<div class="q-number">${i+1}.</div>
+<div>${nl(o.question)}</div>
+</div>
+`;
+});
+
+h+='</div>';
+}
+
+/* TRANSLATION */
+
+if(translations.length){
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Translation':'Translation'}${sectionMarks('translationMarks')}
+</div>
+`;
+
+translations.forEach((o,i)=>{
+h+=`
+<div class="q-row">
+<div class="q-number">${i+1}.</div>
+<div>${nl(o.question)}</div>
+</div>
+`;
+});
+
+h+='</div>';
+}
+
+/* GRAMMAR */
+
+if(grammars.length){
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Grammar':'Grammar'}${sectionMarks('grammarMarks')}
+</div>
+`;
+
+grammars.forEach((o,i)=>{
+h+=`
+<div class="q-row">
+<div class="q-number">${i+1}.</div>
+<div>${nl(o.question)}</div>
+</div>
+`;
+});
+
+h+='</div>';
+}
+
+/* LETTER WRITING */
+
+if(letters.length){
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Letter Writing':'خط نویسی'}${sectionMarks('letterMarks')}
+</div>
+`;
+
+letters.forEach((o,i)=>{
+h+=`
+<div class="q-row">
+<div class="q-number">${i+1}.</div>
+<div>${nl(o.question)}</div>
+</div>
+`;
+});
+
+h+='</div>';
+}
+
+/* APPLICATION WRITING */
+
+if(applications.length){
+
+h+=`
+<div class="paper-section">
+<div class="paper-section-title">
+${en?'Application Writing':'درخواست نویسی'}${sectionMarks('applicationMarks')}
+</div>
+`;
+
+applications.forEach((o,i)=>{
+h+=`
+<div class="q-row">
+<div class="q-number">${i+1}.</div>
+<div>${nl(o.question)}</div>
+</div>
+`;
+});
+
+h+='</div>';
+}
+
 /* EMPTY PAPER */
 
-if(!mcqs.length&&!shorts.length&&!longs.length&&!fills.length&&!tfs.length){
+if(
+!mcqs.length&&!shorts.length&&!longs.length&&!fills.length&&!tfs.length&&
+!missings.length&&!translations.length&&!grammars.length&&!letters.length&&!applications.length
+){
 
 h+=`
 <div style="text-align:center;padding:50px 20px;font-size:20px;color:#777">
@@ -1658,13 +1971,16 @@ const data={};
 'paperChapter','paperDate','paperTime','totalMarks',
 'studentName','rollNumber','sectionName','teacherName',
 'paperLanguage','watermarkOpacity','watermarkSize',
-'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks'
+'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks',
+'missingMarks','translationMarks','grammarMarks','letterMarks','applicationMarks'
 ].forEach(id=>{
 data[id]=$(id).value;
 });
 
 Object.assign(data,{
-mcqs,shorts,longs,fills,tfs,logoData,watermarkData
+mcqs,shorts,longs,fills,tfs,
+missings,translations,grammars,letters,applications,
+logoData,watermarkData
 });
 
 return JSON.parse(JSON.stringify(data));
@@ -1679,7 +1995,8 @@ function applyData(p){
 'paperChapter','paperDate','paperTime','totalMarks',
 'studentName','rollNumber','sectionName','teacherName',
 'paperLanguage','watermarkOpacity','watermarkSize',
-'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks'
+'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks',
+'missingMarks','translationMarks','grammarMarks','letterMarks','applicationMarks'
 ].forEach(id=>{
 if(p[id]!==undefined)$(id).value=p[id];
 });
@@ -1689,6 +2006,12 @@ shorts=p.shorts||[];
 longs=p.longs||[];
 fills=p.fills||[];
 tfs=p.tfs||[];
+
+missings=p.missings||[];
+translations=p.translations||[];
+grammars=p.grammars||[];
+letters=p.letters||[];
+applications=p.applications||[];
 
 logoData=p.logoData||'';
 watermarkData=p.watermarkData||'';
@@ -1713,6 +2036,11 @@ renderShorts();
 renderLongs();
 renderFills();
 renderTF();
+renderMissing();
+renderTranslations();
+renderGrammars();
+renderLetters();
+renderApplications();
 updatePaper();
 }
 
@@ -1905,6 +2233,12 @@ longs=[];
 fills=[];
 tfs=[];
 
+missings=[];
+translations=[];
+grammars=[];
+letters=[];
+applications=[];
+
 logoData='';
 watermarkData='';
 editingPaperId=null;
@@ -1925,6 +2259,12 @@ $('longMarks').value='';
 $('fillMarks').value='';
 $('tfMarks').value='';
 
+$('missingMarks').value='';
+$('translationMarks').value='';
+$('grammarMarks').value='';
+$('letterMarks').value='';
+$('applicationMarks').value='';
+
 $('headerLogo').classList.add('hidden');
 $('logoPlaceholder').classList.remove('hidden');
 $('logoUpload').value='';
@@ -1943,6 +2283,11 @@ renderShorts();
 renderLongs();
 renderFills();
 renderTF();
+renderMissing();
+renderTranslations();
+renderGrammars();
+renderLetters();
+renderApplications();
 
 updatePaper();
 }
@@ -2082,6 +2427,13 @@ renderShorts();
 renderLongs();
 renderFills();
 renderTF();
+
+renderMissing();
+renderTranslations();
+renderGrammars();
+renderLetters();
+renderApplications();
+
 updatePaper();
 renderSavedPapers();
 
