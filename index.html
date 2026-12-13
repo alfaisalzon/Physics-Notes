@@ -524,46 +524,53 @@ overflow-wrap:anywhere;
 
 .student-cell:last-child{border-right:0}
 
-.paper-section{margin-top:13px}
+/* PRINT SPACING IMPROVED */
+
+.paper-section{
+margin-top:18px;
+}
 
 .paper-section-title{
 font-size:18px;
 font-weight:bold;
 border-bottom:1px solid #111;
-padding-bottom:2px;
-margin-bottom:5px;
+padding-bottom:4px;
+margin-bottom:9px;
 }
 
 .mcq-preview{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:7px 20px;
+gap:12px 20px;
 }
 
 .mcq-preview-item{
 break-inside:avoid;
 page-break-inside:avoid;
 min-width:0;
+line-height:2;
 }
 
 .mcq-options-preview{
 display:grid;
 grid-template-columns:1fr 1fr;
 font-size:14px;
-margin-top:2px;
+margin-top:4px;
+row-gap:4px;
+line-height:1.9;
 }
 
 .two-question-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:7px 20px;
+gap:12px 20px;
 }
 
 .two-question-item{
 display:flex;
 gap:7px;
-margin-bottom:8px;
-line-height:1.8;
+margin-bottom:12px;
+line-height:2;
 break-inside:avoid;
 page-break-inside:avoid;
 min-width:0;
@@ -581,7 +588,7 @@ flex:none;
 display:grid;
 grid-template-columns:1fr 1fr;
 column-gap:20px;
-row-gap:3px;
+row-gap:10px;
 align-items:start;
 }
 
@@ -591,7 +598,7 @@ padding:0;
 break-inside:avoid;
 page-break-inside:avoid;
 min-width:0;
-line-height:1.8;
+line-height:2;
 align-self:start;
 }
 
@@ -607,8 +614,8 @@ display:none!important;
 .q-row{
 display:flex;
 gap:7px;
-margin-bottom:8px;
-line-height:1.8;
+margin-bottom:12px;
+line-height:2;
 break-inside:avoid;
 page-break-inside:avoid;
 }
@@ -619,17 +626,18 @@ min-width:25px;
 }
 
 .fill-row{
-margin-bottom:8px;
-line-height:1.8;
+margin-bottom:12px;
+line-height:2;
 }
 
 .truefalse{
 display:grid;
 grid-template-columns:1fr auto;
 gap:10px;
-margin-bottom:7px;
+margin-bottom:11px;
 break-inside:avoid;
 page-break-inside:avoid;
+line-height:2;
 }
 
 .tf-options{
@@ -767,30 +775,45 @@ line-height:1.8;
 .section-head-actions{width:100%;justify-content:flex-end}
 }
 
-@page{size:A4;margin:0}
+@page{
+size:A4 portrait;
+margin:0;
+}
 
 @media print{
+
 html,body{
+width:210mm!important;
 margin:0!important;
 padding:0!important;
 background:#fff!important;
+-webkit-print-color-adjust:exact!important;
+print-color-adjust:exact!important;
 }
 
-body *{visibility:hidden!important}
+body *{
+visibility:hidden!important;
+}
 
-#printArea,#printArea *{visibility:visible!important}
+#printArea,#printArea *{
+visibility:visible!important;
+}
 
 #printArea{
 position:absolute!important;
 left:0!important;
 top:0!important;
 width:210mm!important;
+margin:0!important;
+padding:0!important;
 display:block!important;
 }
 
 #paperPreview{
 display:block!important;
 width:210mm!important;
+margin:0!important;
+padding:0!important;
 gap:0!important;
 }
 
@@ -799,11 +822,12 @@ width:210mm!important;
 height:297mm!important;
 min-height:297mm!important;
 max-height:297mm!important;
-padding:14mm!important;
-padding-bottom:18mm!important;
+box-sizing:border-box!important;
+padding:14mm 14mm 18mm!important;
 margin:0!important;
 box-shadow:none!important;
 overflow:hidden!important;
+position:relative!important;
 page-break-after:always!important;
 break-after:page!important;
 }
@@ -814,12 +838,35 @@ break-after:auto!important;
 }
 
 .page-content{
+width:100%!important;
 height:265mm!important;
+max-height:265mm!important;
 overflow:hidden!important;
 }
 
-.topbar.no-print{display:none!important}
-.main.no-print{display:block!important}
+.paper-footer{
+position:absolute!important;
+bottom:7mm!important;
+}
+
+.topbar.no-print{
+display:none!important;
+}
+
+.main.no-print{
+display:block!important;
+max-width:none!important;
+margin:0!important;
+padding:0!important;
+}
+
+.paper-stage{
+background:#fff!important;
+padding:0!important;
+margin:0!important;
+overflow:visible!important;
+}
+
 }
 </style>
 
@@ -2588,6 +2635,13 @@ await document.fonts.ready;
 }catch(e){
 console.warn('Noto font loading before print failed:',e);
 }
+
+/* Wait for the preview layout to finish before opening print */
+await new Promise(resolve=>{
+requestAnimationFrame(()=>{
+requestAnimationFrame(resolve);
+});
+});
 
 window.print();
 }
