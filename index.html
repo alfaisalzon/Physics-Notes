@@ -575,28 +575,33 @@ min-width:25px;
 flex:none;
 }
 
+/* LONG QUESTIONS - COMPACT TWO COLUMN LAYOUT */
+
 .long-answer-grid{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:7px 20px;
+column-gap:20px;
+row-gap:3px;
+align-items:start;
 }
 
 .long-answer{
-margin-bottom:12px;
+margin:0;
+padding:0;
 break-inside:avoid;
 page-break-inside:avoid;
 min-width:0;
+line-height:1.8;
+align-self:start;
+}
+
+.long-answer>div:first-child{
+margin:0;
+padding:0;
 }
 
 .answer-lines{
-height:65px;
-margin-top:4px;
-background:repeating-linear-gradient(
-to bottom,
-transparent 0,
-transparent 22px,
-#999 23px
-);
+display:none!important;
 }
 
 .q-row{
@@ -1748,6 +1753,8 @@ h+=`
 return h+'</div></div>';
 }
 
+/* UPDATED LONG QUESTIONS */
+
 function buildLongSection(en){
 
 let h=`
@@ -1762,7 +1769,6 @@ longs.forEach((o,i)=>{
 h+=`
 <div class="long-answer">
 <div><strong>${i+1}۔</strong> ${nl(o.question)}</div>
-<div class="answer-lines"></div>
 </div>
 `;
 });
@@ -1851,28 +1857,16 @@ function pageIsOverflowing(content){
 return content.scrollHeight>content.clientHeight+1;
 }
 
-/*
-سیکشن کو چھوٹے سوالات میں تقسیم کیا جاتا ہے۔
-ہر سوال کو پہلے صفحے پر رکھ کر جگہ چیک ہوتی ہے۔
-جگہ نہ ہو تو پورا سوال اگلے صفحے پر منتقل ہوتا ہے۔
-*/
-
 function paginatePaper(headerHTML,sectionsHTML,school,teacher,opacity,size){
 
 const preview=$('paperPreview');
 preview.innerHTML='';
 
-let pages=[];
 let current=createPaperPage(true,school,teacher,opacity,size);
 
-pages.push(current);
 preview.appendChild(current.page);
 
-/* Front page پر header اور student information */
-
 current.content.insertAdjacentHTML('beforeend',headerHTML);
-
-/* عارضی DOM میں تمام sections تیار کریں */
 
 const temp=document.createElement('div');
 temp.innerHTML=sectionsHTML;
@@ -1906,14 +1900,11 @@ items=Array.from(sourceWrapper.children);
 items=Array.from(section.children).filter(el=>!el.classList.contains('paper-section-title'));
 }
 
-/* خالی section نظر انداز */
-
 if(!items.length)return;
 
 let fragment=null;
 let wrapper=null;
 let fragmentHasItems=false;
-let sectionTitlePending=true;
 
 function startFragment(includeTitle){
 
@@ -1945,38 +1936,27 @@ wrapper.appendChild(clone);
 
 if(pageIsOverflowing(current.content)){
 
-/* جگہ نہ ہونے پر سوال کو واپس نکالیں */
-
 clone.remove();
 
-/* اگر اس section کا کوئی سوال اس صفحے پر نہیں آیا */
 if(!fragmentHasItems){
 
 fragment.remove();
 
-/* اگلا صفحہ بنائیں */
 current=createPaperPage(false,school,teacher,opacity,size);
-pages.push(current);
 preview.appendChild(current.page);
 
-/* نئے صفحے پر section title بھی آئے گا */
 startFragment(true);
 
 }else{
 
-/* موجودہ section جاری ہے، نیا صفحہ بنائیں */
 current=createPaperPage(false,school,teacher,opacity,size);
-pages.push(current);
 preview.appendChild(current.page);
 
-/* جاری section کا عنوان دوبارہ نہیں دہرایا جائے گا */
 startFragment(false);
 }
 
-/* سوال نئے صفحے پر شامل کریں */
 wrapper.appendChild(clone);
 
-/* بہت بڑا سوال ہو تو اسے مکمل رکھنے کے لیے اسی صفحے پر رہنے دیں */
 if(pageIsOverflowing(current.content)){
 console.warn('A question is taller than the available page area.');
 }
@@ -2022,8 +2002,6 @@ dateText=dt.toLocaleDateString('en-GB',{
 day:'2-digit',month:'2-digit',year:'numeric'
 });
 }
-
-/* Header صرف Front page پر ہوگا */
 
 let headerHTML=`
 <div class="paper-header">
@@ -2135,8 +2113,6 @@ ${en?'Add questions using the buttons on the left.':'بائیں طرف سے MCQs
 `;
 
 }
-
-/* Front اور Back pages خودکار بنائیں */
 
 paginatePaper(
 headerHTML,
