@@ -405,17 +405,38 @@ overflow:auto;
 min-height:500px;
 }
 
+/* A4 PAGE SETTINGS */
+
+#paperPreview{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+}
+
 .a4{
 width:210mm;
+height:297mm;
 min-height:297mm;
 background:#fff;
 margin:0 auto;
 padding:14mm;
+padding-bottom:18mm;
 color:#111;
 box-shadow:0 5px 25px #0002;
 position:relative;
 isolation:isolate;
 font-family:"Noto Nastaliq Urdu",serif;
+overflow:hidden;
+flex:none;
+}
+
+.page-content{
+width:100%;
+height:265mm;
+overflow:hidden;
+position:relative;
+z-index:1;
 }
 
 .watermark-layer{
@@ -434,11 +455,6 @@ display:block;
 object-fit:contain;
 max-width:100%;
 max-height:100%;
-}
-
-.a4>*:not(.watermark-layer){
-position:relative;
-z-index:1;
 }
 
 .paper-header{
@@ -524,7 +540,11 @@ grid-template-columns:1fr 1fr;
 gap:7px 20px;
 }
 
-.mcq-preview-item{break-inside:avoid}
+.mcq-preview-item{
+break-inside:avoid;
+page-break-inside:avoid;
+min-width:0;
+}
 
 .mcq-options-preview{
 display:grid;
@@ -532,8 +552,6 @@ grid-template-columns:1fr 1fr;
 font-size:14px;
 margin-top:2px;
 }
-
-/* TWO QUESTIONS IN EACH ROW */
 
 .two-question-grid{
 display:grid;
@@ -547,6 +565,7 @@ gap:7px;
 margin-bottom:8px;
 line-height:1.8;
 break-inside:avoid;
+page-break-inside:avoid;
 min-width:0;
 }
 
@@ -565,6 +584,7 @@ gap:7px 20px;
 .long-answer{
 margin-bottom:12px;
 break-inside:avoid;
+page-break-inside:avoid;
 min-width:0;
 }
 
@@ -585,6 +605,7 @@ gap:7px;
 margin-bottom:8px;
 line-height:1.8;
 break-inside:avoid;
+page-break-inside:avoid;
 }
 
 .q-number{
@@ -602,6 +623,8 @@ display:grid;
 grid-template-columns:1fr auto;
 gap:10px;
 margin-bottom:7px;
+break-inside:avoid;
+page-break-inside:avoid;
 }
 
 .tf-options{
@@ -742,19 +765,54 @@ line-height:1.8;
 @page{size:A4;margin:0}
 
 @media print{
+html,body{
+margin:0!important;
+padding:0!important;
+background:#fff!important;
+}
+
 body *{visibility:hidden!important}
+
 #printArea,#printArea *{visibility:visible!important}
+
 #printArea{
 position:absolute!important;
 left:0!important;
 top:0!important;
-width:100%!important;
+width:210mm!important;
 display:block!important;
 }
-.a4{
-box-shadow:none!important;
-margin:0 auto!important;
+
+#paperPreview{
+display:block!important;
+width:210mm!important;
+gap:0!important;
 }
+
+.a4{
+width:210mm!important;
+height:297mm!important;
+min-height:297mm!important;
+max-height:297mm!important;
+padding:14mm!important;
+padding-bottom:18mm!important;
+margin:0!important;
+box-shadow:none!important;
+overflow:hidden!important;
+page-break-after:always!important;
+break-after:page!important;
+}
+
+.a4:last-child{
+page-break-after:auto!important;
+break-after:auto!important;
+}
+
+.page-content{
+height:265mm!important;
+overflow:hidden!important;
+}
+
 .topbar.no-print{display:none!important}
 .main.no-print{display:block!important}
 }
@@ -938,7 +996,6 @@ margin:0 auto!important;
 </div>
 </div>
 
-<!-- MCQs -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="mcqHeading">① کثیر الانتخابی سوالات (MCQs)</h3>
@@ -950,7 +1007,6 @@ margin:0 auto!important;
 <div id="mcqEditor" class="items"></div>
 </div>
 
-<!-- SHORT QUESTIONS -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="shortHeading">② مختصر سوالات</h3>
@@ -962,7 +1018,6 @@ margin:0 auto!important;
 <div id="shortEditor" class="items"></div>
 </div>
 
-<!-- LONG QUESTIONS -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="longHeading">③ تفصیلی سوالات</h3>
@@ -974,7 +1029,6 @@ margin:0 auto!important;
 <div id="longEditor" class="items"></div>
 </div>
 
-<!-- FILL IN THE BLANKS -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="fillHeading">④ خالی جگہیں پُر کریں</h3>
@@ -986,7 +1040,6 @@ margin:0 auto!important;
 <div id="fillEditor" class="items"></div>
 </div>
 
-<!-- TRUE FALSE -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="tfHeading">⑤ درست / غلط</h3>
@@ -998,7 +1051,6 @@ margin:0 auto!important;
 <div id="tfEditor" class="items"></div>
 </div>
 
-<!-- MISSING LETTER -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="missingHeading">⑥ Missing Letter</h3>
@@ -1010,7 +1062,6 @@ margin:0 auto!important;
 <div id="missingEditor" class="items"></div>
 </div>
 
-<!-- TRANSLATION -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="translationHeading">⑦ Translation</h3>
@@ -1022,7 +1073,6 @@ margin:0 auto!important;
 <div id="translationEditor" class="items"></div>
 </div>
 
-<!-- GRAMMAR -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="grammarHeading">⑧ Grammar</h3>
@@ -1034,7 +1084,6 @@ margin:0 auto!important;
 <div id="grammarEditor" class="items"></div>
 </div>
 
-<!-- LETTER WRITING -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="letterHeading">⑨ Letter Writing</h3>
@@ -1046,7 +1095,6 @@ margin:0 auto!important;
 <div id="letterEditor" class="items"></div>
 </div>
 
-<!-- APPLICATION WRITING -->
 <div class="section-box">
 <div class="section-head">
 <h3 id="applicationHeading">⑩ Application Writing</h3>
@@ -1078,7 +1126,7 @@ margin:0 auto!important;
 
 <div class="paper-stage">
 <div id="printArea">
-<div id="paperPreview" class="a4"></div>
+<div id="paperPreview"></div>
 </div>
 </div>
 </div>
@@ -1098,10 +1146,7 @@ margin:0 auto!important;
 <script>
 let mcqs=[],shorts=[],longs=[],fills=[],tfs=[];
 let missings=[],translations=[],grammars=[],letters=[],applications=[];
-
-/* SECTIONS ORDER: جس سیکشن میں پہلے سوال شروع ہو گا وہ پہلے آئے گا */
 let sectionOrder=[];
-
 let currentTab='paper';
 let logoData='';
 let watermarkData='';
@@ -1123,8 +1168,6 @@ function nl(v){
 return esc(v||'').replace(/\n/g,'<br>');
 }
 
-/* SECTION ORDER FUNCTIONS */
-
 function markSectionStarted(name){
 if(!sectionOrder.includes(name)){
 sectionOrder.push(name);
@@ -1141,8 +1184,6 @@ function sectionMarks(id){
 const value=$(id).value.trim();
 return value!==''?` (${esc(value)})`:'';
 }
-
-/* NOTO NASTALIQ FONT LOADER */
 
 let notoFontPromise=null;
 
@@ -1772,6 +1813,184 @@ h+=`
 return h+'</div>';
 }
 
+/* PAGE CREATION AND AUTOMATIC QUESTION PAGINATION */
+
+function createPaperPage(isFront,school,teacher,opacity,size){
+
+const page=document.createElement('div');
+page.className='a4 '+(isFront?'front-page':'back-page');
+
+if(watermarkData){
+const watermark=document.createElement('div');
+watermark.className='watermark-layer';
+watermark.innerHTML=`
+<img src="${watermarkData}"
+style="opacity:${opacity};width:${size}%;height:${size}%"
+alt="Paper Watermark">
+`;
+page.appendChild(watermark);
+}
+
+const content=document.createElement('div');
+content.className='page-content';
+page.appendChild(content);
+
+const footer=document.createElement('div');
+footer.className='paper-footer';
+footer.innerHTML=`
+<span>${esc(school||'The Risen High School')}</span>
+<span>Teacher: ${esc(teacher)}</span>
+<span>Signature: __________</span>
+`;
+page.appendChild(footer);
+
+return {page,content};
+}
+
+function pageIsOverflowing(content){
+return content.scrollHeight>content.clientHeight+1;
+}
+
+/*
+سیکشن کو چھوٹے سوالات میں تقسیم کیا جاتا ہے۔
+ہر سوال کو پہلے صفحے پر رکھ کر جگہ چیک ہوتی ہے۔
+جگہ نہ ہو تو پورا سوال اگلے صفحے پر منتقل ہوتا ہے۔
+*/
+
+function paginatePaper(headerHTML,sectionsHTML,school,teacher,opacity,size){
+
+const preview=$('paperPreview');
+preview.innerHTML='';
+
+let pages=[];
+let current=createPaperPage(true,school,teacher,opacity,size);
+
+pages.push(current);
+preview.appendChild(current.page);
+
+/* Front page پر header اور student information */
+
+current.content.insertAdjacentHTML('beforeend',headerHTML);
+
+/* عارضی DOM میں تمام sections تیار کریں */
+
+const temp=document.createElement('div');
+temp.innerHTML=sectionsHTML;
+
+const sections=Array.from(temp.children);
+
+sections.forEach(section=>{
+
+const title=section.querySelector('.paper-section-title');
+const titleHTML=title?title.outerHTML:'';
+
+let sourceWrapper=null;
+
+if(section.children.length>1){
+const possible=section.children[1];
+
+if(
+possible.classList.contains('mcq-preview')||
+possible.classList.contains('two-question-grid')||
+possible.classList.contains('long-answer-grid')
+){
+sourceWrapper=possible;
+}
+}
+
+let items=[];
+
+if(sourceWrapper){
+items=Array.from(sourceWrapper.children);
+}else{
+items=Array.from(section.children).filter(el=>!el.classList.contains('paper-section-title'));
+}
+
+/* خالی section نظر انداز */
+
+if(!items.length)return;
+
+let fragment=null;
+let wrapper=null;
+let fragmentHasItems=false;
+let sectionTitlePending=true;
+
+function startFragment(includeTitle){
+
+fragment=document.createElement('div');
+fragment.className='paper-section';
+
+if(includeTitle&&titleHTML){
+fragment.insertAdjacentHTML('beforeend',titleHTML);
+}
+
+if(sourceWrapper){
+wrapper=document.createElement('div');
+wrapper.className=sourceWrapper.className;
+fragment.appendChild(wrapper);
+}else{
+wrapper=fragment;
+}
+
+current.content.appendChild(fragment);
+fragmentHasItems=false;
+}
+
+startFragment(true);
+
+items.forEach(item=>{
+
+const clone=item.cloneNode(true);
+wrapper.appendChild(clone);
+
+if(pageIsOverflowing(current.content)){
+
+/* جگہ نہ ہونے پر سوال کو واپس نکالیں */
+
+clone.remove();
+
+/* اگر اس section کا کوئی سوال اس صفحے پر نہیں آیا */
+if(!fragmentHasItems){
+
+fragment.remove();
+
+/* اگلا صفحہ بنائیں */
+current=createPaperPage(false,school,teacher,opacity,size);
+pages.push(current);
+preview.appendChild(current.page);
+
+/* نئے صفحے پر section title بھی آئے گا */
+startFragment(true);
+
+}else{
+
+/* موجودہ section جاری ہے، نیا صفحہ بنائیں */
+current=createPaperPage(false,school,teacher,opacity,size);
+pages.push(current);
+preview.appendChild(current.page);
+
+/* جاری section کا عنوان دوبارہ نہیں دہرایا جائے گا */
+startFragment(false);
+}
+
+/* سوال نئے صفحے پر شامل کریں */
+wrapper.appendChild(clone);
+
+/* بہت بڑا سوال ہو تو اسے مکمل رکھنے کے لیے اسی صفحے پر رہنے دیں */
+if(pageIsOverflowing(current.content)){
+console.warn('A question is taller than the available page area.');
+}
+
+}else{
+fragmentHasItems=true;
+}
+
+});
+
+});
+
+}
+
 /* PAPER PREVIEW */
 
 function updatePaper(){
@@ -1804,19 +2023,9 @@ day:'2-digit',month:'2-digit',year:'numeric'
 });
 }
 
-let h='';
+/* Header صرف Front page پر ہوگا */
 
-if(watermarkData){
-h+=`
-<div class="watermark-layer">
-<img src="${watermarkData}"
-style="opacity:${opacity};width:${size}%;height:${size}%"
-alt="Paper Watermark">
-</div>
-`;
-}
-
-h+=`
+let headerHTML=`
 <div class="paper-header">
 <div class="preview-school">${esc(school||'The Risen High School')}</div>
 <div class="preview-exam">${esc(exam||'Test')}</div>
@@ -1840,12 +2049,6 @@ ${chapter?`<div style="font-size:15px">${esc(chapter)}</div>`:''}
 <div class="student-cell">Marks: ______</div>
 </div>
 `;
-
-/*
-سیکشنز کی ترتیب sectionOrder کے مطابق بنائی جائے گی۔
-اگر پرانا محفوظ Draft ہو جس میں sectionOrder موجود نہ ہو
-تو اس کے سیکشنز کو پرانی ڈیفالٹ ترتیب میں دکھایا جائے گا۔
-*/
 
 const sectionBuilders={
 
@@ -1905,47 +2108,45 @@ letters:letters.length>0,
 applications:applications.length>0
 };
 
-/* پہلے سے محفوظ ترتیب میں موجود سیکشنز */
 let orderedSections=sectionOrder.filter(
 name=>sectionHasData[name]
 );
 
-/* پرانے Draft یا کسی رہ جانے والے سیکشن کو بھی شامل کریں */
 Object.keys(sectionBuilders).forEach(name=>{
 if(sectionHasData[name]&&!orderedSections.includes(name)){
 orderedSections.push(name);
 }
 });
 
-/* تمام سیکشنز اسی ترتیب سے پرنٹ ہوں گے */
-orderedSections.forEach(name=>{
-h+=sectionBuilders[name]();
-});
+let sectionsHTML='';
 
-/* EMPTY PAPER */
+orderedSections.forEach(name=>{
+sectionsHTML+=sectionBuilders[name]();
+});
 
 if(!orderedSections.length){
 
-h+=`
+sectionsHTML=`
 <div style="text-align:center;padding:50px 20px;font-size:20px;color:#777">
 ${en?'Your questions will appear here.':'یہاں آپ کے سوالات کا پرچہ ظاہر ہوگا۔'}
 <br>
 ${en?'Add questions using the buttons on the left.':'بائیں طرف سے MCQs یا سوالات شامل کریں۔'}
 </div>
 `;
+
 }
 
-/* ENGLISH FOOTER */
+/* Front اور Back pages خودکار بنائیں */
 
-h+=`
-<div class="paper-footer">
-<span>${esc(school||'The Risen High School')}</span>
-<span>Teacher: ${esc(teacher)}</span>
-<span>Signature: __________</span>
-</div>
-`;
+paginatePaper(
+headerHTML,
+sectionsHTML,
+school,
+teacher,
+opacity,
+size
+);
 
-$('paperPreview').innerHTML=h;
 }
 
 /* LOGO UPLOAD */
@@ -2022,10 +2223,8 @@ grammars=p.grammars||[];
 letters=p.letters||[];
 applications=p.applications||[];
 
-/* محفوظ سیکشن ترتیب واپس لوڈ کریں */
 sectionOrder=Array.isArray(p.sectionOrder)?p.sectionOrder:[];
 
-/* پرانے Draft کی ترتیب نہ ہو تو دستیاب سیکشنز شامل کریں */
 const oldOrder=[
 'mcqs','shorts','longs','fills','tfs',
 'missings','translations','grammars','letters','applications'
@@ -2276,7 +2475,6 @@ grammars=[];
 letters=[];
 applications=[];
 
-/* سیکشنز کی پرانی ترتیب بھی صاف */
 sectionOrder=[];
 
 logoData='';
@@ -2332,7 +2530,7 @@ renderApplications();
 updatePaper();
 }
 
-/* PNG DOWNLOAD */
+/* PNG DOWNLOAD - FRONT AND BACK BOTH INCLUDED */
 
 async function downloadPaper(){
 
@@ -2351,7 +2549,6 @@ if(!fontLoaded){
 console.warn('Noto Nastaliq Urdu font could not be loaded. PNG will use the available fallback font.');
 }
 
-if(watermarkData){
 const imgs=$('paperPreview').querySelectorAll('img');
 
 await Promise.all(Array.from(imgs).map(img=>{
@@ -2362,7 +2559,6 @@ img.onload=resolve;
 img.onerror=resolve;
 });
 }));
-}
 
 await new Promise(r=>setTimeout(r,300));
 
