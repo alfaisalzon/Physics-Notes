@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -193,6 +194,46 @@ width:100%;height:265mm;max-height:265mm;
 overflow:hidden;position:relative;z-index:1;
 }
 
+/* PAGE SPACE FILLING FIX */
+.page-content.fill-space{
+display:flex!important;
+flex-direction:column!important;
+justify-content:flex-start!important;
+}
+
+.page-content.fill-space > .paper-header{
+flex:0 0 auto!important;
+}
+
+.page-content.fill-space > .paper-section{
+flex:1 1 auto!important;
+min-height:0!important;
+display:flex!important;
+flex-direction:column!important;
+justify-content:space-between!important;
+}
+
+.page-content.fill-space > .paper-section > .paper-section-title{
+flex:0 0 auto!important;
+}
+
+.page-content.fill-space .mcq-preview,
+.page-content.fill-space .two-question-grid,
+.page-content.fill-space .long-answer-grid{
+flex:1 1 auto!important;
+min-height:0!important;
+align-content:space-between!important;
+}
+
+.page-content.fill-space .two-question-item,
+.page-content.fill-space .mcq-preview-item,
+.page-content.fill-space .long-answer,
+.page-content.fill-space .q-row,
+.page-content.fill-space .truefalse{
+break-inside:avoid!important;
+page-break-inside:avoid!important;
+}
+
 .watermark-layer{
 position:absolute;inset:0;display:flex;align-items:center;
 justify-content:center;overflow:hidden;pointer-events:none;z-index:0;
@@ -360,6 +401,27 @@ position:relative!important;page-break-after:always!important;break-after:page!i
 .page-content{
 width:100%!important;height:265mm!important;
 max-height:265mm!important;overflow:hidden!important;
+}
+
+.page-content.fill-space{
+display:flex!important;
+flex-direction:column!important;
+}
+
+.page-content.fill-space > .paper-header{
+flex:0 0 auto!important;
+}
+
+.page-content.fill-space > .paper-section{
+flex:1 1 auto!important;
+min-height:0!important;
+}
+
+.page-content.fill-space .mcq-preview,
+.page-content.fill-space .two-question-grid,
+.page-content.fill-space .long-answer-grid{
+flex:1 1 auto!important;
+align-content:space-between!important;
 }
 
 .paper-footer{position:absolute!important;bottom:7mm!important}
@@ -910,7 +972,7 @@ h+=`<div class="q-row"><div class="q-number">${i+1}.</div><div>${nl(o.question)}
 return h+'</div>';
 }
 
-/* FIXED PAGE CREATION AND PAGINATION */
+/* PAGE CREATION AND PAGINATION */
 
 function createPaperPage(isFront,school,teacher,opacity,size){
 const page=document.createElement('div');
@@ -1000,19 +1062,16 @@ if(pageIsOverflowing(current.content)){
 clone.remove();
 
 if(fragmentHasItems){
-/* Current page already has questions: move this question to a new page. */
 current=createPaperPage(false,school,teacher,opacity,size);
 preview.appendChild(current.page);
 startFragment(false);
 }else{
-/* No question fitted under this section title: move title and question together. */
 fragment.remove();
 current=createPaperPage(false,school,teacher,opacity,size);
 preview.appendChild(current.page);
 startFragment(true);
 }
 
-/* IMPORTANT FIX: mark the newly placed question as present. */
 wrapper.appendChild(clone);
 fragmentHasItems=true;
 
@@ -1025,13 +1084,22 @@ fragmentHasItems=true;
 });
 });
 
-/* Remove any accidentally empty trailing page. */
+/* Remove any empty trailing page */
 const pages=Array.from(preview.querySelectorAll('.a4'));
+
 if(pages.length>1){
 const last=pages[pages.length-1];
 const lastContent=last.querySelector('.page-content');
-if(lastContent&&!lastContent.innerHTML.trim())last.remove();
+
+if(lastContent&&!lastContent.innerHTML.trim()){
+last.remove();
 }
+}
+
+/* Apply space filling after pagination is complete */
+preview.querySelectorAll('.page-content').forEach(content=>{
+content.classList.add('fill-space');
+});
 }
 
 /* UPDATE PAPER */
@@ -1337,7 +1405,6 @@ await new Promise(resolve=>{
 requestAnimationFrame(()=>requestAnimationFrame(resolve));
 });
 
-/* Print the completed A4 pages after layout has settled. */
 window.print();
 }
 
