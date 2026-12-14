@@ -75,687 +75,238 @@ justify-content:space-between;
 gap:20px;
 }
 
-.brand{
-display:flex;
-align-items:center;
-gap:15px;
-}
+.brand{display:flex;align-items:center;gap:15px}
 
 .logo-box{
-width:60px;
-height:60px;
-border-radius:15px;
-background:#fff;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-border:3px solid #ffffffb3;
-flex:none;
+width:60px;height:60px;border-radius:15px;background:#fff;
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;border:3px solid #ffffffb3;flex:none;
 }
 
-.logo-box img{
-width:100%;
-height:100%;
-object-fit:contain;
-}
-
-.logo-placeholder{
-color:#1457d9;
-font-size:26px;
-font-weight:900;
-}
-
+.logo-box img{width:100%;height:100%;object-fit:contain}
+.logo-placeholder{color:#1457d9;font-size:26px;font-weight:900}
 .brand h1{margin:0;font-size:25px}
 .brand p{margin:4px 0 0;opacity:.9;font-size:14px}
 
-.header-buttons{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-}
-
+.header-buttons{display:flex;flex-wrap:wrap;gap:8px}
 .header-buttons button{
-border:0;
-border-radius:9px;
-padding:10px 13px;
-background:#ffffff29;
-color:#fff;
-font-weight:bold;
+border:0;border-radius:9px;padding:10px 13px;
+background:#ffffff29;color:#fff;font-weight:bold;
 }
 
-.main{
-max-width:1500px;
-margin:auto;
-padding:20px;
-}
+.main{max-width:1500px;margin:auto;padding:20px}
 
 .tabs{
-display:flex;
-gap:10px;
-margin-bottom:20px;
-background:#fff;
-padding:8px;
-border-radius:14px;
-box-shadow:var(--shadow);
+display:flex;gap:10px;margin-bottom:20px;background:#fff;
+padding:8px;border-radius:14px;box-shadow:var(--shadow);
 }
 
 .tab{
-flex:1;
-border:0;
-padding:14px;
-border-radius:10px;
-background:#f1f4f9;
-color:#394150;
-font-size:17px;
-font-weight:bold;
+flex:1;border:0;padding:14px;border-radius:10px;
+background:#f1f4f9;color:#394150;font-size:17px;font-weight:bold;
 }
-
-.tab.active{
-background:var(--primary);
-color:white;
-}
+.tab.active{background:var(--primary);color:white}
 
 .workspace{
 display:grid;
 grid-template-columns:minmax(330px,520px) minmax(500px,1fr);
-gap:20px;
-align-items:start;
+gap:20px;align-items:start;
 }
 
-.panel{
-background:white;
-border-radius:16px;
-box-shadow:var(--shadow);
-padding:18px;
-}
-
+.panel{background:white;border-radius:16px;box-shadow:var(--shadow);padding:18px}
 .panel-title{
-margin:0 0 15px;
-font-size:22px;
-color:var(--primary2);
-border-bottom:2px solid var(--secondary);
-padding-bottom:10px;
+margin:0 0 15px;font-size:22px;color:var(--primary2);
+border-bottom:2px solid var(--secondary);padding-bottom:10px;
 }
 
-.form-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-group{margin-bottom:12px}
 .form-group.full{grid-column:1/-1}
-
-.form-group label{
-display:block;
-font-weight:bold;
-margin-bottom:5px;
-}
+.form-group label{display:block;font-weight:bold;margin-bottom:5px}
 
 input,select,textarea{
-width:100%;
-border:1px solid var(--border);
-border-radius:9px;
-padding:10px 12px;
-font-size:15px;
-outline:none;
-background:white;
+width:100%;border:1px solid var(--border);border-radius:9px;
+padding:10px 12px;font-size:15px;outline:none;background:white;
 }
 
-textarea{
-min-height:80px;
-resize:vertical;
-}
+textarea{min-height:80px;resize:vertical}
 
-.section-box{
-margin-top:18px;
-border:1px solid var(--border);
-border-radius:12px;
-overflow:hidden;
-}
-
+.section-box{margin-top:18px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .section-head{
-background:#f5f8fd;
-padding:11px 13px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
+background:#f5f8fd;padding:11px 13px;display:flex;
+align-items:center;justify-content:space-between;gap:10px;
 border-bottom:1px solid var(--border);
 }
-
-.section-head h3{
-margin:0;
-color:var(--primary2);
-font-size:18px;
-}
-
-.section-head-actions{
-display:flex;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-}
-
-.section-marks-input{
-width:75px;
-min-width:75px;
-padding:6px 7px;
-text-align:center;
-font-size:14px;
-}
-
-.add-btn{
-background:var(--success);
-color:#fff;
-border:0;
-border-radius:8px;
-padding:8px 12px;
-font-weight:bold;
-}
-
+.section-head h3{margin:0;color:var(--primary2);font-size:18px}
+.section-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.section-marks-input{width:75px;min-width:75px;padding:6px 7px;text-align:center;font-size:14px}
+.add-btn{background:var(--success);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:bold}
 .items{padding:10px}
+.item{border:1px solid #e1e6ef;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px}
+.item-number{font-weight:bold;color:var(--primary)}
+.remove-btn{border:0;background:#fff0f0;color:var(--danger);padding:6px 9px;border-radius:7px;font-weight:bold}
 
-.item{
-border:1px solid #e1e6ef;
-border-radius:10px;
-padding:12px;
-margin-bottom:10px;
-background:#fff;
-}
-
-.item-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:10px;
-gap:10px;
-}
-
-.item-number{
-font-weight:bold;
-color:var(--primary);
-}
-
-.remove-btn{
-border:0;
-background:#fff0f0;
-color:var(--danger);
-padding:6px 9px;
-border-radius:7px;
-font-weight:bold;
-}
-
-.mcq-options{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8px;
-margin-top:8px;
-}
-
-.option-wrap{
-display:flex;
-gap:6px;
-align-items:center;
-}
-
+.mcq-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.option-wrap{display:flex;gap:6px;align-items:center}
 .option-letter{
-width:27px;
-height:27px;
-border-radius:50%;
-background:#eaf1ff;
-color:var(--primary);
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:bold;
-flex:none;
+width:27px;height:27px;border-radius:50%;background:#eaf1ff;color:var(--primary);
+display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none;
 }
-
-.correct-answer-box{
-margin-top:10px;
-padding:9px;
-background:#f3fbf6;
-border:1px solid #c9ead6;
-border-radius:9px;
-}
-
-.correct-answer-title{
-font-weight:bold;
-color:var(--success);
-margin-bottom:7px;
-}
-
-.answer-choice-row{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:6px;
-}
-
+.correct-answer-box{margin-top:10px;padding:9px;background:#f3fbf6;border:1px solid #c9ead6;border-radius:9px}
+.correct-answer-title{font-weight:bold;color:var(--success);margin-bottom:7px}
+.answer-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .answer-choice{
-display:flex;
-align-items:center;
-gap:6px;
-padding:6px 8px;
-border:1px solid #dfe8e2;
-border-radius:7px;
-cursor:pointer;
-background:white;
+display:flex;align-items:center;gap:6px;padding:6px 8px;
+border:1px solid #dfe8e2;border-radius:7px;cursor:pointer;background:white;
 }
+.answer-choice input{width:auto;margin:0;accent-color:var(--success)}
+.answer-choice.selected{background:#e9f8ef;border-color:var(--success);font-weight:bold}
 
-.answer-choice input{
-width:auto;
-margin:0;
-accent-color:var(--success);
-}
-
-.answer-choice.selected{
-background:#e9f8ef;
-border-color:var(--success);
-font-weight:bold;
-}
-
-.toolbar{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-margin-top:18px;
-padding-top:15px;
-border-top:1px solid var(--border);
-}
-
-.btn{
-border:0;
-border-radius:9px;
-padding:10px 14px;
-font-weight:bold;
-font-size:14px;
-}
-
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:15px;border-top:1px solid var(--border)}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:bold;font-size:14px}
 .btn-primary{background:var(--primary);color:white}
 .btn-success{background:var(--success);color:white}
 .btn-danger{background:var(--danger);color:white}
 .btn-secondary{background:#e9eef6;color:#273449}
 .btn-warning{background:#fff2cc;color:#825f00}
 
-.preview-panel{
-position:sticky;
-top:10px;
-}
-
-.preview-tools{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin-bottom:12px;
-}
-
-.preview-tools h2{
-margin:0;
-color:var(--primary2);
-}
-
-.paper-stage{
-background:#dce2eb;
-padding:25px 10px;
-border-radius:12px;
-overflow:auto;
-min-height:500px;
-}
-
-/* A4 PAGE SETTINGS */
+.preview-panel{position:sticky;top:10px}
+.preview-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.preview-tools h2{margin:0;color:var(--primary2)}
+.paper-stage{background:#dce2eb;padding:25px 10px;border-radius:12px;overflow:auto;min-height:500px}
 
 #paperPreview{
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:20px;
+display:flex;flex-direction:column;align-items:center;gap:20px;
 }
 
 .a4{
-width:210mm;
-height:297mm;
-min-height:297mm;
-background:#fff;
-margin:0 auto;
-padding:14mm;
-padding-bottom:18mm;
-color:#111;
-box-shadow:0 5px 25px #0002;
-position:relative;
-isolation:isolate;
-font-family:"Noto Nastaliq Urdu",serif;
-overflow:hidden;
-flex:none;
+width:210mm;height:297mm;min-height:297mm;
+background:#fff;margin:0 auto;padding:14mm 14mm 18mm;
+color:#111;box-shadow:0 5px 25px #0002;position:relative;
+isolation:isolate;font-family:"Noto Nastaliq Urdu",serif;
+overflow:hidden;flex:none;box-sizing:border-box;
 }
 
 .page-content{
-width:100%;
-height:265mm;
-overflow:hidden;
-position:relative;
-z-index:1;
+width:100%;height:265mm;max-height:265mm;
+overflow:hidden;position:relative;z-index:1;
 }
 
 .watermark-layer{
-position:absolute;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-pointer-events:none;
-z-index:0;
+position:absolute;inset:0;display:flex;align-items:center;
+justify-content:center;overflow:hidden;pointer-events:none;z-index:0;
 }
-
-.watermark-layer img{
-display:block;
-object-fit:contain;
-max-width:100%;
-max-height:100%;
-}
+.watermark-layer img{display:block;object-fit:contain;max-width:100%;max-height:100%}
 
 .paper-header{
-text-align:center;
-border:2px solid #111!important;
-padding:8px!important;
-margin-bottom:8px!important;
+text-align:center;border:2px solid #111!important;
+padding:8px!important;margin-bottom:8px!important;
 }
 
 .preview-school{
-font-family:'Segoe UI',Arial,sans-serif;
-font-weight:900;
-font-size:22px;
-direction:ltr;
-border-bottom:1px solid #111;
-padding:3px 4px 6px;
-margin-bottom:3px;
+font-family:'Segoe UI',Arial,sans-serif;font-weight:900;font-size:22px;
+direction:ltr;border-bottom:1px solid #111;padding:3px 4px 6px;margin-bottom:3px;
 }
-
 .preview-exam{
-font-family:'Segoe UI',Arial,sans-serif;
-font-size:21px;
-font-weight:bold;
-border-bottom:1px solid #111;
-padding:3px;
-margin-bottom:3px;
-direction:ltr;
+font-family:'Segoe UI',Arial,sans-serif;font-size:21px;font-weight:bold;
+border-bottom:1px solid #111;padding:3px;margin-bottom:3px;direction:ltr;
 }
-
 .preview-meta{
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-gap:0;
-font-family:'Segoe UI',Arial,sans-serif;
-direction:ltr;
-font-size:12px;
-margin-top:8px!important;
-border-top:1px solid #111;
-border-left:1px solid #111;
+display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;
+font-family:'Segoe UI',Arial,sans-serif;direction:ltr;font-size:12px;
+margin-top:8px!important;border-top:1px solid #111;border-left:1px solid #111;
 }
-
 .meta-cell{
-border:0!important;
-border-right:1px solid #111!important;
-border-bottom:1px solid #111!important;
-padding:6px!important;
-min-height:30px!important;
-overflow-wrap:anywhere;
+border:0!important;border-right:1px solid #111!important;
+border-bottom:1px solid #111!important;padding:6px!important;
+min-height:30px!important;overflow-wrap:anywhere;
 }
-
 .student-row{
-display:grid;
-grid-template-columns:2fr 1fr 1fr 1fr;
-direction:ltr;
-margin:0!important;
-border:1px solid #111;
+display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+direction:ltr;margin:0!important;border:1px solid #111;
 }
-
 .student-cell{
-min-height:29px;
-padding:5px;
-border-right:1px solid #111;
-font-family:'Segoe UI',Arial,sans-serif;
-font-size:12px;
-overflow-wrap:anywhere;
+min-height:29px;padding:5px;border-right:1px solid #111;
+font-family:'Segoe UI',Arial,sans-serif;font-size:12px;overflow-wrap:anywhere;
 }
-
 .student-cell:last-child{border-right:0}
 
-/* PRINT SPACING IMPROVED */
-
-.paper-section{
-margin-top:18px;
-}
-
+.paper-section{margin-top:14px}
 .paper-section-title{
-font-size:18px;
-font-weight:bold;
-border-bottom:1px solid #111;
-padding-bottom:4px;
-margin-bottom:9px;
+font-size:18px;font-weight:bold;border-bottom:1px solid #111;
+padding-bottom:4px;margin-bottom:7px;
 }
 
-.mcq-preview{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px 20px;
-}
-
+.mcq-preview{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
 .mcq-preview-item{
-break-inside:avoid;
-page-break-inside:avoid;
-min-width:0;
-line-height:2;
+min-width:0;line-height:1.8;break-inside:avoid;page-break-inside:avoid;
 }
-
 .mcq-options-preview{
-display:grid;
-grid-template-columns:1fr 1fr;
-font-size:14px;
-margin-top:4px;
-row-gap:4px;
-line-height:1.9;
+display:grid;grid-template-columns:1fr 1fr;font-size:14px;
+margin-top:3px;row-gap:2px;line-height:1.7;
 }
 
-.two-question-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px 20px;
-}
-
+.two-question-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
 .two-question-item{
-display:flex;
-gap:7px;
-margin-bottom:12px;
-line-height:2;
-break-inside:avoid;
-page-break-inside:avoid;
-min-width:0;
+display:flex;gap:7px;margin-bottom:5px;line-height:1.8;
+break-inside:avoid;page-break-inside:avoid;min-width:0;
 }
-
-.two-question-item .q-number{
-font-weight:bold;
-min-width:25px;
-flex:none;
-}
-
-/* LONG QUESTIONS - COMPACT TWO COLUMN LAYOUT */
+.two-question-item .q-number{font-weight:bold;min-width:25px;flex:none}
 
 .long-answer-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-column-gap:20px;
-row-gap:10px;
-align-items:start;
+display:grid;grid-template-columns:1fr 1fr;
+column-gap:18px;row-gap:6px;align-items:start;
 }
-
 .long-answer{
-margin:0;
-padding:0;
-break-inside:avoid;
-page-break-inside:avoid;
-min-width:0;
-line-height:2;
-align-self:start;
+margin:0;padding:0;break-inside:avoid;page-break-inside:avoid;
+min-width:0;line-height:1.8;align-self:start;
 }
-
-.long-answer>div:first-child{
-margin:0;
-padding:0;
-}
-
-.answer-lines{
-display:none!important;
-}
+.long-answer>div:first-child{margin:0;padding:0}
+.answer-lines{display:none!important}
 
 .q-row{
-display:flex;
-gap:7px;
-margin-bottom:12px;
-line-height:2;
-break-inside:avoid;
-page-break-inside:avoid;
+display:flex;gap:7px;margin-bottom:7px;line-height:1.8;
+break-inside:avoid;page-break-inside:avoid;
 }
-
-.q-number{
-font-weight:bold;
-min-width:25px;
-}
-
-.fill-row{
-margin-bottom:12px;
-line-height:2;
-}
-
+.q-number{font-weight:bold;min-width:25px}
+.fill-row{margin-bottom:7px;line-height:1.8}
 .truefalse{
-display:grid;
-grid-template-columns:1fr auto;
-gap:10px;
-margin-bottom:11px;
-break-inside:avoid;
-page-break-inside:avoid;
-line-height:2;
+display:grid;grid-template-columns:1fr auto;gap:10px;
+margin-bottom:7px;break-inside:avoid;page-break-inside:avoid;line-height:1.8;
 }
-
-.tf-options{
-font-family:'Segoe UI',Arial,sans-serif;
-white-space:nowrap;
-}
+.tf-options{font-family:'Segoe UI',Arial,sans-serif;white-space:nowrap}
 
 .paper-footer{
-position:absolute!important;
-bottom:7mm;
-left:14mm;
-right:14mm;
-border-top:1px solid #555;
-padding-top:3px;
-display:flex;
-justify-content:space-between;
-font-family:'Segoe UI',Arial,sans-serif;
-font-size:10px;
-direction:ltr;
-z-index:2!important;
+position:absolute!important;bottom:7mm;left:14mm;right:14mm;
+border-top:1px solid #555;padding-top:3px;display:flex;
+justify-content:space-between;font-family:'Segoe UI',Arial,sans-serif;
+font-size:10px;direction:ltr;z-index:2!important;
 }
 
 .hidden{display:none!important}
-
-.empty-message{
-text-align:center;
-color:#888;
-padding:20px;
-}
-
-.saved-card{
-border:1px solid var(--border);
-border-radius:12px;
-padding:15px;
-margin-bottom:12px;
-background:#fff;
-box-shadow:0 3px 12px #0000000d;
-}
-
-.saved-card-title{
-font-size:20px;
-font-weight:bold;
-color:var(--primary2);
-margin-bottom:6px;
-}
-
-.saved-card-info{
-color:#555;
-line-height:1.8;
-font-size:15px;
-margin-bottom:10px;
-}
-
-.saved-card-actions{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-}
-
-.lang-row{
-display:flex;
-align-items:center;
-gap:10px;
-margin-bottom:14px;
-}
-
+.empty-message{text-align:center;color:#888;padding:20px}
+.saved-card{border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:12px;background:#fff;box-shadow:0 3px 12px #0000000d}
+.saved-card-title{font-size:20px;font-weight:bold;color:var(--primary2);margin-bottom:6px}
+.saved-card-info{color:#555;line-height:1.8;font-size:15px;margin-bottom:10px}
+.saved-card-actions{display:flex;flex-wrap:wrap;gap:8px}
+.lang-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .lang-row select{max-width:180px}
-
-.watermark-settings{
-padding:12px;
-background:#f5f8fd;
-border:1px solid var(--border);
-border-radius:10px;
-margin-top:10px;
-}
-
-.watermark-settings label{
-display:block;
-font-weight:bold;
-margin:12px 0 5px;
-}
-
-.watermark-settings input[type=range]{
-padding:0;
-border:0;
-accent-color:var(--primary);
-}
-
+.watermark-settings{padding:12px;background:#f5f8fd;border:1px solid var(--border);border-radius:10px;margin-top:10px}
+.watermark-settings label{display:block;font-weight:bold;margin:12px 0 5px}
+.watermark-settings input[type=range]{padding:0;border:0;accent-color:var(--primary)}
 .watermark-preview{
-width:100%;
-height:120px;
-border:1px dashed #aaa;
-background:white;
-border-radius:8px;
-display:flex;
-align-items:center;
-justify-content:center;
-margin-top:10px;
-overflow:hidden;
+width:100%;height:120px;border:1px dashed #aaa;background:white;
+border-radius:8px;display:flex;align-items:center;justify-content:center;
+margin-top:10px;overflow:hidden;
 }
-
-.watermark-preview img{
-max-width:90%;
-max-height:90%;
-object-fit:contain;
-}
-
-.watermark-info{
-font-size:13px;
-color:#666;
-line-height:1.8;
-}
+.watermark-preview img{max-width:90%;max-height:90%;object-fit:contain}
+.watermark-info{font-size:13px;color:#666;line-height:1.8}
 
 @media(max-width:1000px){
 .workspace{grid-template-columns:1fr}
 .preview-panel{position:relative;top:auto}
 }
-
 @media(max-width:650px){
 .main{padding:10px}
 .topbar-inner{flex-direction:column}
@@ -775,98 +326,46 @@ line-height:1.8;
 .section-head-actions{width:100%;justify-content:flex-end}
 }
 
-@page{
-size:A4 portrait;
-margin:0;
-}
+@page{size:A4 portrait;margin:0}
 
 @media print{
-
 html,body{
-width:210mm!important;
-margin:0!important;
-padding:0!important;
-background:#fff!important;
--webkit-print-color-adjust:exact!important;
+width:210mm!important;margin:0!important;padding:0!important;
+background:#fff!important;-webkit-print-color-adjust:exact!important;
 print-color-adjust:exact!important;
 }
-
-body *{
-visibility:hidden!important;
-}
-
-#printArea,#printArea *{
-visibility:visible!important;
-}
+body *{visibility:hidden!important}
+#printArea,#printArea *{visibility:visible!important}
 
 #printArea{
-position:absolute!important;
-left:0!important;
-top:0!important;
-width:210mm!important;
-margin:0!important;
-padding:0!important;
-display:block!important;
+position:static!important;display:block!important;
+width:210mm!important;margin:0!important;padding:0!important;
 }
 
 #paperPreview{
-display:block!important;
-width:210mm!important;
-margin:0!important;
-padding:0!important;
-gap:0!important;
+display:block!important;width:210mm!important;
+margin:0!important;padding:0!important;gap:0!important;
 }
 
 .a4{
-width:210mm!important;
-height:297mm!important;
-min-height:297mm!important;
-max-height:297mm!important;
-box-sizing:border-box!important;
-padding:14mm 14mm 18mm!important;
-margin:0!important;
-box-shadow:none!important;
-overflow:hidden!important;
-position:relative!important;
-page-break-after:always!important;
-break-after:page!important;
+display:block!important;width:210mm!important;
+height:297mm!important;min-height:297mm!important;max-height:297mm!important;
+box-sizing:border-box!important;padding:14mm 14mm 18mm!important;
+margin:0!important;box-shadow:none!important;overflow:hidden!important;
+position:relative!important;page-break-after:always!important;break-after:page!important;
 }
 
-.a4:last-child{
-page-break-after:auto!important;
-break-after:auto!important;
-}
+.a4:last-child{page-break-after:auto!important;break-after:auto!important}
 
 .page-content{
-width:100%!important;
-height:265mm!important;
-max-height:265mm!important;
-overflow:hidden!important;
+width:100%!important;height:265mm!important;
+max-height:265mm!important;overflow:hidden!important;
 }
 
-.paper-footer{
-position:absolute!important;
-bottom:7mm!important;
-}
-
-.topbar.no-print{
-display:none!important;
-}
-
-.main.no-print{
-display:block!important;
-max-width:none!important;
-margin:0!important;
-padding:0!important;
-}
-
-.paper-stage{
-background:#fff!important;
-padding:0!important;
-margin:0!important;
-overflow:visible!important;
-}
-
+.paper-footer{position:absolute!important;bottom:7mm!important}
+.topbar.no-print{display:none!important}
+.main.no-print{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+.paper-stage{background:#fff!important;padding:0!important;margin:0!important;overflow:visible!important}
 }
 </style>
 
@@ -877,19 +376,16 @@ overflow:visible!important;
 
 <header class="topbar no-print">
 <div class="topbar-inner">
-
 <div class="brand">
 <div class="logo-box">
 <img id="headerLogo" class="hidden" alt="School Logo">
 <div id="logoPlaceholder" class="logo-placeholder">R</div>
 </div>
-
 <div>
 <h1>The Risen High School</h1>
 <p>Paper Maker</p>
 </div>
 </div>
-
 <div class="header-buttons">
 <button onclick="savePaper()">📄 Save Paper</button>
 <button onclick="saveDraft()">💾 Save Draft</button>
@@ -897,12 +393,10 @@ overflow:visible!important;
 <button onclick="clearAll()">🗑 Clear</button>
 <button onclick="printDocument()">🖨 Print / PDF</button>
 </div>
-
 </div>
 </header>
 
 <main class="main no-print">
-
 <div class="tabs">
 <button class="tab active" id="paperTab" onclick="showTab('paper')">📄 Paper Maker</button>
 <button class="tab" id="savedPapersTab" onclick="showTab('savedPapers')">💾 Saved Papers</button>
@@ -910,9 +404,7 @@ overflow:visible!important;
 
 <section id="paperSection">
 <div class="workspace">
-
 <div class="panel">
-
 <h2 class="panel-title">📄 Paper Settings</h2>
 
 <div class="lang-row">
@@ -924,123 +416,87 @@ overflow:visible!important;
 </div>
 
 <div class="form-grid">
-
 <div class="form-group full">
 <label data-ur="اسکول کا نام" data-en="School Name">اسکول کا نام</label>
 <input id="schoolName" value="The Risen High School" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="امتحان / ٹیسٹ" data-en="Exam / Test">امتحان / ٹیسٹ</label>
 <input id="examName" value="Monthly Test" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="جماعت" data-en="Class">جماعت</label>
 <select id="paperClass" onchange="updatePaper()">
-<option>Playgroup</option>
-<option>Nursery</option>
-<option>Prep</option>
-<option>1st</option>
-<option>2nd</option>
-<option>3rd</option>
-<option>4th</option>
-<option>5th</option>
-<option>6th</option>
-<option>7th</option>
-<option>8th</option>
-<option selected>9th</option>
-<option>10th</option>
-<option>11th / FA Part 1</option>
-<option>12th / FA Part 2</option>
+<option>Playgroup</option><option>Nursery</option><option>Prep</option>
+<option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
+<option>5th</option><option>6th</option><option>7th</option><option>8th</option>
+<option selected>9th</option><option>10th</option>
+<option>11th / FA Part 1</option><option>12th / FA Part 2</option>
 </select>
 </div>
-
 <div class="form-group">
 <label data-ur="مضمون" data-en="Subject">مضمون</label>
 <input id="paperSubject" class="urdu-input" placeholder="مثلاً طبیعیات" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="باب / یونٹ" data-en="Chapter / Unit">باب / یونٹ</label>
 <input id="paperChapter" placeholder="Chapter 1" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="تاریخ" data-en="Date">تاریخ</label>
 <input type="date" id="paperDate" onchange="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="وقت" data-en="Time">وقت</label>
 <input id="paperTime" value="2 Hours" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="کل نمبر" data-en="Total Marks">کل نمبر</label>
 <input type="number" id="totalMarks" value="50" oninput="updatePaper()">
 </div>
-
 </div>
 
 <div class="section-box">
 <div class="section-head"><h3>👨‍🎓 Student Information / طالب علم کی معلومات</h3></div>
-<div class="items">
-<div class="form-grid">
-
+<div class="items"><div class="form-grid">
 <div class="form-group">
 <label data-ur="طالب علم کا نام" data-en="Student Name">طالب علم کا نام</label>
 <input id="studentName" class="urdu-input" placeholder="نام طالب علم" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="رول نمبر" data-en="Roll Number">رول نمبر</label>
 <input id="rollNumber" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="سیکشن" data-en="Section">سیکشن</label>
 <input id="sectionName" oninput="updatePaper()">
 </div>
-
 <div class="form-group">
 <label data-ur="استاد" data-en="Teacher">استاد</label>
 <input id="teacherName" value="Sir Rana Faisal" oninput="updatePaper()">
 </div>
-
-</div>
-</div>
+</div></div>
 </div>
 
 <div class="section-box">
 <div class="section-head"><h3>🏫 School Logo</h3></div>
-<div class="items">
-<input type="file" id="logoUpload" accept="image/*" onchange="uploadLogo(event)">
-</div>
+<div class="items"><input type="file" id="logoUpload" accept="image/*" onchange="uploadLogo(event)"></div>
 </div>
 
 <div class="section-box">
 <div class="section-head"><h3>🖼️ Paper Watermark</h3></div>
 <div class="items">
-
-<div class="watermark-info">
-اپنی مرضی کی تصویر یا اسکول کا لوگو اپلوڈ کریں۔ یہ پرچے کے درمیان پس منظر میں نظر آئے گا۔
-</div>
-
+<div class="watermark-info">اپنی مرضی کی تصویر یا اسکول کا لوگو اپلوڈ کریں۔ یہ پرچے کے درمیان پس منظر میں نظر آئے گا۔</div>
 <input type="file" id="watermarkUpload" accept="image/*" onchange="uploadWatermark(event)">
-
 <div class="watermark-preview" id="watermarkPreview">
 <span id="watermarkPlaceholder">Watermark Preview</span>
 <img id="watermarkPreviewImage" class="hidden" alt="Watermark">
 </div>
-
 <div class="watermark-settings">
 <label>Transparency / شفافیت: <span id="opacityValue">15%</span></label>
 <input type="range" id="watermarkOpacity" min="5" max="60" value="15" oninput="changeWatermarkSettings()">
-
 <label>Watermark Size / سائز: <span id="sizeValue">60%</span></label>
 <input type="range" id="watermarkSize" min="20" max="100" value="60" oninput="changeWatermarkSettings()">
-
 <div style="margin-top:15px">
 <button class="btn btn-danger" onclick="removeWatermark()">🗑 Remove Watermark</button>
 </div>
@@ -1049,112 +505,92 @@ overflow:visible!important;
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="mcqHeading">① کثیر الانتخابی سوالات (MCQs)</h3>
+<div class="section-head"><h3 id="mcqHeading">① کثیر الانتخابی سوالات (MCQs)</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="mcqMarks" class="section-marks-input" placeholder="نمبر" title="MCQs کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addMCQ()" id="addMcqBtn">+ MCQ شامل کریں</button>
-</div>
-</div>
+</div></div>
 <div id="mcqEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="shortHeading">② مختصر سوالات</h3>
+<div class="section-head"><h3 id="shortHeading">② مختصر سوالات</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="shortMarks" class="section-marks-input" placeholder="نمبر" title="مختصر سوالات کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addShort()" id="addShortBtn">+ سوال شامل کریں</button>
-</div>
-</div>
+</div></div>
 <div id="shortEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="longHeading">③ تفصیلی سوالات</h3>
+<div class="section-head"><h3 id="longHeading">③ تفصیلی سوالات</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="longMarks" class="section-marks-input" placeholder="نمبر" title="تفصیلی سوالات کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addLong()" id="addLongBtn">+ سوال شامل کریں</button>
-</div>
-</div>
+</div></div>
 <div id="longEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="fillHeading">④ خالی جگہیں پُر کریں</h3>
+<div class="section-head"><h3 id="fillHeading">④ خالی جگہیں پُر کریں</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="fillMarks" class="section-marks-input" placeholder="نمبر" title="خالی جگہوں کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addFill()" id="addFillBtn">+ شامل کریں</button>
-</div>
-</div>
+</div></div>
 <div id="fillEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="tfHeading">⑤ درست / غلط</h3>
+<div class="section-head"><h3 id="tfHeading">⑤ درست / غلط</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="tfMarks" class="section-marks-input" placeholder="نمبر" title="درست غلط کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addTF()" id="addTFBtn">+ شامل کریں</button>
-</div>
-</div>
+</div></div>
 <div id="tfEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="missingHeading">⑥ Missing Letter</h3>
+<div class="section-head"><h3 id="missingHeading">⑥ Missing Letter</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="missingMarks" class="section-marks-input" placeholder="نمبر" title="Missing Letter کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addMissing()" id="addMissingBtn">+ Add Question</button>
-</div>
-</div>
+</div></div>
 <div id="missingEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="translationHeading">⑦ Translation</h3>
+<div class="section-head"><h3 id="translationHeading">⑦ Translation</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="translationMarks" class="section-marks-input" placeholder="نمبر" title="Translation کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addTranslation()" id="addTranslationBtn">+ Add Question</button>
-</div>
-</div>
+</div></div>
 <div id="translationEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="grammarHeading">⑧ Grammar</h3>
+<div class="section-head"><h3 id="grammarHeading">⑧ Grammar</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="grammarMarks" class="section-marks-input" placeholder="نمبر" title="Grammar کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addGrammar()" id="addGrammarBtn">+ Add Question</button>
-</div>
-</div>
+</div></div>
 <div id="grammarEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="letterHeading">⑨ Letter Writing</h3>
+<div class="section-head"><h3 id="letterHeading">⑨ Letter Writing</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="letterMarks" class="section-marks-input" placeholder="نمبر" title="Letter Writing کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addLetter()" id="addLetterBtn">+ Add Question</button>
-</div>
-</div>
+</div></div>
 <div id="letterEditor" class="items"></div>
 </div>
 
 <div class="section-box">
-<div class="section-head">
-<h3 id="applicationHeading">⑩ Application Writing</h3>
+<div class="section-head"><h3 id="applicationHeading">⑩ Application Writing</h3>
 <div class="section-head-actions">
 <input type="number" min="0" id="applicationMarks" class="section-marks-input" placeholder="نمبر" title="Application Writing کے کل نمبر" oninput="updatePaper();autoSave()">
 <button class="add-btn" onclick="addApplication()" id="addApplicationBtn">+ Add Question</button>
-</div>
-</div>
+</div></div>
 <div id="applicationEditor" class="items"></div>
 </div>
 
@@ -1164,7 +600,6 @@ overflow:visible!important;
 <button class="btn btn-warning" onclick="downloadPaper()">📥 Download Paper PNG</button>
 <button class="btn btn-secondary" onclick="saveDraft()">💾 Save Draft</button>
 </div>
-
 </div>
 
 <div class="panel preview-panel">
@@ -1175,14 +610,10 @@ overflow:visible!important;
 <button class="btn btn-warning" onclick="downloadPaper()">📥 Download</button>
 </div>
 </div>
-
 <div class="paper-stage">
-<div id="printArea">
-<div id="paperPreview"></div>
+<div id="printArea"><div id="paperPreview"></div></div>
 </div>
 </div>
-</div>
-
 </div>
 </section>
 
@@ -1192,74 +623,46 @@ overflow:visible!important;
 <div id="savedPapersList"></div>
 </div>
 </section>
-
 </main>
 
 <script>
 let mcqs=[],shorts=[],longs=[],fills=[],tfs=[];
 let missings=[],translations=[],grammars=[],letters=[],applications=[];
 let sectionOrder=[];
-let currentTab='paper';
-let logoData='';
-let watermarkData='';
-let editingPaperId=null;
+let currentTab='paper',logoData='',watermarkData='',editingPaperId=null;
 
 const $=id=>document.getElementById(id);
 const lang=()=>$('paperLanguage').value;
 
 function esc(v){
-return String(v??'')
-.replace(/&/g,'&amp;')
-.replace(/</g,'&lt;')
-.replace(/>/g,'&gt;')
-.replace(/"/g,'&quot;')
-.replace(/'/g,'&#039;');
+return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+.replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 }
-
-function nl(v){
-return esc(v||'').replace(/\n/g,'<br>');
-}
+function nl(v){return esc(v||'').replace(/\n/g,'<br>')}
 
 function markSectionStarted(name){
-if(!sectionOrder.includes(name)){
-sectionOrder.push(name);
+if(!sectionOrder.includes(name))sectionOrder.push(name);
 }
-}
-
 function removeSectionOrderIfEmpty(name,arr){
-if(!arr.length){
-sectionOrder=sectionOrder.filter(x=>x!==name);
+if(!arr.length)sectionOrder=sectionOrder.filter(x=>x!==name);
 }
-}
-
 function sectionMarks(id){
 const value=$(id).value.trim();
 return value!==''?` (${esc(value)})`:'';
 }
 
 let notoFontPromise=null;
-
 function loadNotoFont(){
-
 if(!document.fonts)return Promise.resolve(false);
-
 if(!notoFontPromise){
-
 notoFontPromise=(async()=>{
-
 try{
 const loaded=await document.fonts.load('18px "Noto Nastaliq Urdu"');
 await document.fonts.ready;
-return loaded.length>0 && document.fonts.check('18px "Noto Nastaliq Urdu"');
-}catch(error){
-console.warn('Noto Nastaliq Urdu font loading failed:',error);
-return false;
-}
-
+return loaded.length>0&&document.fonts.check('18px "Noto Nastaliq Urdu"');
+}catch(error){console.warn(error);return false}
 })();
-
 }
-
 return notoFontPromise;
 }
 
@@ -1269,457 +672,175 @@ $('paperSection').classList.toggle('hidden',t!=='paper');
 $('savedPapersSection').classList.toggle('hidden',t!=='savedPapers');
 $('paperTab').classList.toggle('active',t==='paper');
 $('savedPapersTab').classList.toggle('active',t==='savedPapers');
-
-if(t==='paper')updatePaper();
-else renderSavedPapers();
+if(t==='paper')updatePaper();else renderSavedPapers();
 }
 
 function changeLanguage(){
-
 const en=lang()==='en';
-
 document.documentElement.lang=en?'en':'ur';
 document.documentElement.dir=en?'ltr':'rtl';
-
 document.querySelectorAll('[data-ur][data-en]').forEach(el=>{
 el.textContent=en?el.dataset.en:el.dataset.ur;
 });
-
 $('mcqHeading').textContent=en?'① MCQs':'① کثیر الانتخابی سوالات (MCQs)';
 $('shortHeading').textContent=en?'② Short Questions':'② مختصر سوالات';
 $('longHeading').textContent=en?'③ Long Questions':'③ تفصیلی سوالات';
 $('fillHeading').textContent=en?'④ Fill in the Blanks':'④ خالی جگہیں پُر کریں';
 $('tfHeading').textContent=en?'⑤ True / False':'⑤ درست / غلط';
-
-$('missingHeading').textContent=en?'⑥ Missing Letter':'⑥ Missing Letter';
-$('translationHeading').textContent=en?'⑦ Translation':'⑦ Translation';
-$('grammarHeading').textContent=en?'⑧ Grammar':'⑧ Grammar';
-$('letterHeading').textContent=en?'⑨ Letter Writing':'⑨ Letter Writing';
-$('applicationHeading').textContent=en?'⑩ Application Writing':'⑩ Application Writing';
-
+$('missingHeading').textContent='⑥ Missing Letter';
+$('translationHeading').textContent='⑦ Translation';
+$('grammarHeading').textContent='⑧ Grammar';
+$('letterHeading').textContent='⑨ Letter Writing';
+$('applicationHeading').textContent='⑩ Application Writing';
 $('addMcqBtn').textContent=en?'+ Add MCQ':'+ MCQ شامل کریں';
 $('addShortBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
 $('addLongBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
 $('addFillBtn').textContent=en?'+ Add':'+ شامل کریں';
 $('addTFBtn').textContent=en?'+ Add':'+ شامل کریں';
-
-$('addMissingBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
-$('addTranslationBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
-$('addGrammarBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
-$('addLetterBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
-$('addApplicationBtn').textContent=en?'+ Add Question':'+ سوال شامل کریں';
-
-renderMCQs();
-renderShorts();
-renderLongs();
-renderFills();
-renderTF();
-renderMissing();
-renderTranslations();
-renderGrammars();
-renderLetters();
-renderApplications();
+$('addMissingBtn').textContent='+ Add Question';
+$('addTranslationBtn').textContent='+ Add Question';
+$('addGrammarBtn').textContent='+ Add Question';
+$('addLetterBtn').textContent='+ Add Question';
+$('addApplicationBtn').textContent='+ Add Question';
+renderAllEditors();
 updatePaper();
 }
-
 function setToday(){
 const d=new Date();
-$('paperDate').value=
-`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+$('paperDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 setToday();
-
-/* MCQs */
 
 function addMCQ(d){
 d=d||{question:'',options:['','','',''],answer:''};
 d.options=Array.isArray(d.options)?d.options:['','','',''];
 while(d.options.length<4)d.options.push('');
-mcqs.push(d);
-markSectionStarted('mcqs');
-renderMCQs();
-updatePaper();
+mcqs.push(d);markSectionStarted('mcqs');renderMCQs();updatePaper();
 }
-
-function removeMCQ(i){
-mcqs.splice(i,1);
-removeSectionOrderIfEmpty('mcqs',mcqs);
-renderMCQs();
-updatePaper();
-}
-
+function removeMCQ(i){mcqs.splice(i,1);removeSectionOrderIfEmpty('mcqs',mcqs);renderMCQs();updatePaper()}
 function renderMCQs(){
-
-const b=$('mcqEditor');
-b.innerHTML='';
-
-if(!mcqs.length){
-b.innerHTML='<div class="empty-message">ابھی کوئی MCQ شامل نہیں کیا گیا۔</div>';
-return;
-}
-
+const b=$('mcqEditor');b.innerHTML='';
+if(!mcqs.length){b.innerHTML='<div class="empty-message">ابھی کوئی MCQ شامل نہیں کیا گیا۔</div>';return}
 mcqs.forEach((m,i)=>{
-
-const d=document.createElement('div');
-d.className='item';
-
+const d=document.createElement('div');d.className='item';
 d.innerHTML=`
-<div class="item-top">
-<span class="item-number">MCQ ${i+1}</span>
-<button class="remove-btn" onclick="removeMCQ(${i})">حذف کریں</button>
-</div>
-
-<textarea class="urdu-input" placeholder="MCQ سوال لکھیں..."
-oninput="mcqs[${i}].question=this.value;updatePaper()">${esc(m.question)}</textarea>
-
+<div class="item-top"><span class="item-number">MCQ ${i+1}</span><button class="remove-btn" onclick="removeMCQ(${i})">حذف کریں</button></div>
+<textarea class="urdu-input" placeholder="MCQ سوال لکھیں..." oninput="mcqs[${i}].question=this.value;updatePaper()">${esc(m.question)}</textarea>
 <div class="mcq-options">
-${['A','B','C','D'].map((l,j)=>`
-<div class="option-wrap">
-<span class="option-letter">${l}</span>
-<input class="urdu-input" placeholder="Option ${l}"
-value="${esc(m.options[j]||'')}"
-oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()">
+${['A','B','C','D'].map((l,j)=>`<div class="option-wrap"><span class="option-letter">${l}</span>
+<input class="urdu-input" placeholder="Option ${l}" value="${esc(m.options[j]||'')}" oninput="mcqs[${i}].options[${j}]=this.value;updatePaper()"></div>`).join('')}
 </div>
-`).join('')}
-</div>
-
-<div class="correct-answer-box">
-<div class="correct-answer-title">✓ صحیح جواب منتخب کریں</div>
+<div class="correct-answer-box"><div class="correct-answer-title">✓ صحیح جواب منتخب کریں</div>
 <div class="answer-choice-row">
-${['A','B','C','D'].map(l=>`
-<label class="answer-choice ${m.answer===l?'selected':''}">
-<input type="radio" name="ans${i}" value="${l}"
-${m.answer===l?'checked':''}
-onchange="mcqs[${i}].answer=this.value;renderMCQs();updatePaper()">
-<span>${l} — درست جواب</span>
-</label>
-`).join('')}
-</div>
-</div>
-`;
-
+${['A','B','C','D'].map(l=>`<label class="answer-choice ${m.answer===l?'selected':''}">
+<input type="radio" name="ans${i}" value="${l}" ${m.answer===l?'checked':''}
+onchange="mcqs[${i}].answer=this.value;renderMCQs();updatePaper()"><span>${l} — درست جواب</span></label>`).join('')}
+</div></div>`;
 b.appendChild(d);
 });
 }
 
-/* SHORT QUESTIONS */
+function addShort(d){shorts.push(d||{question:''});markSectionStarted('shorts');renderShorts();updatePaper()}
+function removeShort(i){shorts.splice(i,1);removeSectionOrderIfEmpty('shorts',shorts);renderShorts();updatePaper()}
+function renderShorts(){renderSimple('shortEditor',shorts,'question','سوال','addShort')}
 
-function addShort(d){
-shorts.push(d||{question:''});
-markSectionStarted('shorts');
-renderShorts();
-updatePaper();
-}
+function addLong(d){longs.push(d||{question:''});markSectionStarted('longs');renderLongs();updatePaper()}
+function removeLong(i){longs.splice(i,1);removeSectionOrderIfEmpty('longs',longs);renderLongs();updatePaper()}
+function renderLongs(){renderSimple('longEditor',longs,'question','طویل سوال','addLong')}
 
-function removeShort(i){
-shorts.splice(i,1);
-removeSectionOrderIfEmpty('shorts',shorts);
-renderShorts();
-updatePaper();
-}
+function addFill(d){fills.push(d||{question:''});markSectionStarted('fills');renderFills();updatePaper()}
+function removeFill(i){fills.splice(i,1);removeSectionOrderIfEmpty('fills',fills);renderFills();updatePaper()}
+function renderFills(){renderSimple('fillEditor',fills,'question','خالی جگہ والا سوال','addFill')}
 
-function renderShorts(){
-renderSimple('shortEditor',shorts,'question','سوال','addShort');
-}
+function addMissing(d){missings.push(d||{question:''});markSectionStarted('missings');renderMissing();updatePaper()}
+function removeMissing(i){missings.splice(i,1);removeSectionOrderIfEmpty('missings',missings);renderMissing();updatePaper()}
+function renderMissing(){renderSimple('missingEditor',missings,'question','Missing Letter سوال','addMissing')}
 
-/* LONG QUESTIONS */
+function addTranslation(d){translations.push(d||{question:''});markSectionStarted('translations');renderTranslations();updatePaper()}
+function removeTranslation(i){translations.splice(i,1);removeSectionOrderIfEmpty('translations',translations);renderTranslations();updatePaper()}
+function renderTranslations(){renderSimple('translationEditor',translations,'question','Translation سوال یا عبارت','addTranslation')}
 
-function addLong(d){
-longs.push(d||{question:''});
-markSectionStarted('longs');
-renderLongs();
-updatePaper();
-}
+function addGrammar(d){grammars.push(d||{question:''});markSectionStarted('grammars');renderGrammars();updatePaper()}
+function removeGrammar(i){grammars.splice(i,1);removeSectionOrderIfEmpty('grammars',grammars);renderGrammars();updatePaper()}
+function renderGrammars(){renderSimple('grammarEditor',grammars,'question','Grammar سوال','addGrammar')}
 
-function removeLong(i){
-longs.splice(i,1);
-removeSectionOrderIfEmpty('longs',longs);
-renderLongs();
-updatePaper();
-}
+function addLetter(d){letters.push(d||{question:''});markSectionStarted('letters');renderLetters();updatePaper()}
+function removeLetter(i){letters.splice(i,1);removeSectionOrderIfEmpty('letters',letters);renderLetters();updatePaper()}
+function renderLetters(){renderSimple('letterEditor',letters,'question','خط لکھنے کا سوال','addLetter')}
 
-function renderLongs(){
-renderSimple('longEditor',longs,'question','طویل سوال','addLong');
-}
-
-/* FILL IN THE BLANKS */
-
-function addFill(d){
-fills.push(d||{question:''});
-markSectionStarted('fills');
-renderFills();
-updatePaper();
-}
-
-function removeFill(i){
-fills.splice(i,1);
-removeSectionOrderIfEmpty('fills',fills);
-renderFills();
-updatePaper();
-}
-
-function renderFills(){
-renderSimple('fillEditor',fills,'question','خالی جگہ والا سوال','addFill');
-}
-
-/* MISSING LETTER */
-
-function addMissing(d){
-missings.push(d||{question:''});
-markSectionStarted('missings');
-renderMissing();
-updatePaper();
-}
-
-function removeMissing(i){
-missings.splice(i,1);
-removeSectionOrderIfEmpty('missings',missings);
-renderMissing();
-updatePaper();
-}
-
-function renderMissing(){
-renderSimple('missingEditor',missings,'question','Missing Letter سوال','addMissing');
-}
-
-/* TRANSLATION */
-
-function addTranslation(d){
-translations.push(d||{question:''});
-markSectionStarted('translations');
-renderTranslations();
-updatePaper();
-}
-
-function removeTranslation(i){
-translations.splice(i,1);
-removeSectionOrderIfEmpty('translations',translations);
-renderTranslations();
-updatePaper();
-}
-
-function renderTranslations(){
-renderSimple('translationEditor',translations,'question','Translation سوال یا عبارت','addTranslation');
-}
-
-/* GRAMMAR */
-
-function addGrammar(d){
-grammars.push(d||{question:''});
-markSectionStarted('grammars');
-renderGrammars();
-updatePaper();
-}
-
-function removeGrammar(i){
-grammars.splice(i,1);
-removeSectionOrderIfEmpty('grammars',grammars);
-renderGrammars();
-updatePaper();
-}
-
-function renderGrammars(){
-renderSimple('grammarEditor',grammars,'question','Grammar سوال','addGrammar');
-}
-
-/* LETTER WRITING */
-
-function addLetter(d){
-letters.push(d||{question:''});
-markSectionStarted('letters');
-renderLetters();
-updatePaper();
-}
-
-function removeLetter(i){
-letters.splice(i,1);
-removeSectionOrderIfEmpty('letters',letters);
-renderLetters();
-updatePaper();
-}
-
-function renderLetters(){
-renderSimple('letterEditor',letters,'question','خط لکھنے کا سوال','addLetter');
-}
-
-/* APPLICATION WRITING */
-
-function addApplication(d){
-applications.push(d||{question:''});
-markSectionStarted('applications');
-renderApplications();
-updatePaper();
-}
-
-function removeApplication(i){
-applications.splice(i,1);
-removeSectionOrderIfEmpty('applications',applications);
-renderApplications();
-updatePaper();
-}
-
-function renderApplications(){
-renderSimple('applicationEditor',applications,'question','درخواست لکھنے کا سوال','addApplication');
-}
-
-/* COMMON SIMPLE QUESTION RENDERER */
+function addApplication(d){applications.push(d||{question:''});markSectionStarted('applications');renderApplications();updatePaper()}
+function removeApplication(i){applications.splice(i,1);removeSectionOrderIfEmpty('applications',applications);renderApplications();updatePaper()}
+function renderApplications(){renderSimple('applicationEditor',applications,'question','درخواست لکھنے کا سوال','addApplication')}
 
 function renderSimple(id,arr,key,placeholder,kind){
-
-const b=$(id);
-b.innerHTML='';
-
-if(!arr.length){
-b.innerHTML='<div class="empty-message">ابھی کوئی سوال شامل نہیں کیا گیا۔</div>';
-return;
-}
-
+const b=$(id);b.innerHTML='';
+if(!arr.length){b.innerHTML='<div class="empty-message">ابھی کوئی سوال شامل نہیں کیا گیا۔</div>';return}
 arr.forEach((o,i)=>{
-
-const d=document.createElement('div');
-d.className='item';
-
+const d=document.createElement('div');d.className='item';
 d.innerHTML=`
-<div class="item-top">
-<span class="item-number">${i+1}</span>
-<button class="remove-btn" onclick="remove${kind.slice(3)}(${i})">حذف کریں</button>
-</div>
-
-<textarea class="urdu-input"
-placeholder="${placeholder} لکھیں..."
-oninput="${getArrayName(kind)}[${i}].${key}=this.value;updatePaper()">${esc(o[key])}</textarea>
-`;
-
+<div class="item-top"><span class="item-number">${i+1}</span>
+<button class="remove-btn" onclick="remove${kind.slice(3)}(${i})">حذف کریں</button></div>
+<textarea class="urdu-input" placeholder="${placeholder} لکھیں..."
+oninput="${getArrayName(kind)}[${i}].${key}=this.value;updatePaper()">${esc(o[key])}</textarea>`;
 b.appendChild(d);
 });
 }
-
 function getArrayName(kind){
-const names={
-addShort:'shorts',
-addLong:'longs',
-addFill:'fills',
-addMissing:'missings',
-addTranslation:'translations',
-addGrammar:'grammars',
-addLetter:'letters',
+return {
+addShort:'shorts',addLong:'longs',addFill:'fills',addMissing:'missings',
+addTranslation:'translations',addGrammar:'grammars',addLetter:'letters',
 addApplication:'applications'
-};
-return names[kind]||'';
+}[kind]||'';
 }
 
-/* TRUE FALSE */
-
-function addTF(d){
-tfs.push(d||{statement:'',answer:''});
-markSectionStarted('tfs');
-renderTF();
-updatePaper();
-}
-
-function removeTF(i){
-tfs.splice(i,1);
-removeSectionOrderIfEmpty('tfs',tfs);
-renderTF();
-updatePaper();
-}
-
+function addTF(d){tfs.push(d||{statement:'',answer:''});markSectionStarted('tfs');renderTF();updatePaper()}
+function removeTF(i){tfs.splice(i,1);removeSectionOrderIfEmpty('tfs',tfs);renderTF();updatePaper()}
 function renderTF(){
-
-const b=$('tfEditor');
-b.innerHTML='';
-
-if(!tfs.length){
-b.innerHTML='<div class="empty-message">ابھی کوئی True / False سوال شامل نہیں کیا گیا۔</div>';
-return;
-}
-
+const b=$('tfEditor');b.innerHTML='';
+if(!tfs.length){b.innerHTML='<div class="empty-message">ابھی کوئی True / False سوال شامل نہیں کیا گیا۔</div>';return}
 tfs.forEach((o,i)=>{
-
-const d=document.createElement('div');
-d.className='item';
-
+const d=document.createElement('div');d.className='item';
 d.innerHTML=`
-<div class="item-top">
-<span class="item-number">${i+1}</span>
-<button class="remove-btn" onclick="removeTF(${i})">حذف کریں</button>
-</div>
-
-<textarea class="urdu-input" placeholder="Statement لکھیں..."
-oninput="tfs[${i}].statement=this.value;updatePaper()">${esc(o.statement)}</textarea>
-
-<select style="margin-top:8px"
-onchange="tfs[${i}].answer=this.value;updatePaper()">
+<div class="item-top"><span class="item-number">${i+1}</span><button class="remove-btn" onclick="removeTF(${i})">حذف کریں</button></div>
+<textarea class="urdu-input" placeholder="Statement لکھیں..." oninput="tfs[${i}].statement=this.value;updatePaper()">${esc(o.statement)}</textarea>
+<select style="margin-top:8px" onchange="tfs[${i}].answer=this.value;updatePaper()">
 <option value="">جواب منتخب کریں</option>
 <option value="True" ${o.answer==='True'?'selected':''}>True / درست</option>
 <option value="False" ${o.answer==='False'?'selected':''}>False / غلط</option>
-</select>
-`;
-
+</select>`;
 b.appendChild(d);
 });
 }
 
-/* WATERMARK FUNCTIONS */
+function renderAllEditors(){
+renderMCQs();renderShorts();renderLongs();renderFills();renderTF();
+renderMissing();renderTranslations();renderGrammars();renderLetters();renderApplications();
+}
+
+/* WATERMARK */
 
 function uploadWatermark(e){
-
-const f=e.target.files[0];
-if(!f)return;
-
-if(!f.type.startsWith('image/')){
-alert('براہ کرم تصویر منتخب کریں۔');
-return;
-}
-
+const f=e.target.files[0];if(!f)return;
+if(!f.type.startsWith('image/')){alert('براہ کرم تصویر منتخب کریں۔');return}
 const reader=new FileReader();
-
 reader.onload=ev=>{
-
 const img=new Image();
-
 img.onload=()=>{
-
 try{
-
-const max=1200;
-let w=img.width;
-let h=img.height;
-
-if(w>max||h>max){
-const ratio=Math.min(max/w,max/h);
-w=Math.round(w*ratio);
-h=Math.round(h*ratio);
-}
-
-const canvas=document.createElement('canvas');
-canvas.width=w;
-canvas.height=h;
-
-const ctx=canvas.getContext('2d');
-ctx.drawImage(img,0,0,w,h);
-
+const max=1200;let w=img.width,h=img.height;
+if(w>max||h>max){const ratio=Math.min(max/w,max/h);w=Math.round(w*ratio);h=Math.round(h*ratio)}
+const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+canvas.getContext('2d').drawImage(img,0,0,w,h);
 watermarkData=canvas.toDataURL('image/png');
-
-showWatermarkPreview();
-updatePaper();
-autoSave();
-
-}catch(error){
-alert('Watermark تصویر تیار نہیں ہو سکی۔');
-}
-
+showWatermarkPreview();updatePaper();autoSave();
+}catch(error){alert('Watermark تصویر تیار نہیں ہو سکی۔')}
 };
-
 img.onerror=()=>alert('تصویر کھولنے میں مسئلہ آیا۔');
 img.src=ev.target.result;
 };
-
 reader.readAsDataURL(f);
 }
-
 function showWatermarkPreview(){
-
 if(watermarkData){
 $('watermarkPreviewImage').src=watermarkData;
 $('watermarkPreviewImage').classList.remove('hidden');
@@ -1729,158 +850,76 @@ $('watermarkPreviewImage').classList.add('hidden');
 $('watermarkPlaceholder').classList.remove('hidden');
 }
 }
-
 function changeWatermarkSettings(){
-
-const opacity=$('watermarkOpacity').value;
-const size=$('watermarkSize').value;
-
-$('opacityValue').textContent=opacity+'%';
-$('sizeValue').textContent=size+'%';
-
-updatePaper();
-autoSave();
+const opacity=$('watermarkOpacity').value,size=$('watermarkSize').value;
+$('opacityValue').textContent=opacity+'%';$('sizeValue').textContent=size+'%';
+updatePaper();autoSave();
 }
-
 function removeWatermark(){
-
-watermarkData='';
-$('watermarkUpload').value='';
-showWatermarkPreview();
-updatePaper();
-autoSave();
+watermarkData='';$('watermarkUpload').value='';
+showWatermarkPreview();updatePaper();autoSave();
 }
 
-/* PAPER SECTION BUILDERS */
+/* SECTION BUILDERS */
 
 function buildMCQs(en){
-
-let h=`
-<div class="paper-section">
-<div class="paper-section-title">
+let h=`<div class="paper-section"><div class="paper-section-title">
 ${en?'Section I: Multiple Choice Questions (MCQs)':'حصہ اوّل: کثیر الانتخابی سوالات (MCQs)'}${sectionMarks('mcqMarks')}
-</div>
-<div class="mcq-preview">
-`;
-
+</div><div class="mcq-preview">`;
 mcqs.forEach((m,i)=>{
-h+=`
-<div class="mcq-preview-item">
+h+=`<div class="mcq-preview-item">
 <div><strong>${i+1}۔</strong> ${nl(m.question)}</div>
 <div class="mcq-options-preview">
 <div>${m.answer==='A'?'✓ ':''}ⓐ ${esc(m.options[0]||'')}</div>
 <div>${m.answer==='B'?'✓ ':''}ⓑ ${esc(m.options[1]||'')}</div>
 <div>${m.answer==='C'?'✓ ':''}ⓒ ${esc(m.options[2]||'')}</div>
 <div>${m.answer==='D'?'✓ ':''}ⓓ ${esc(m.options[3]||'')}</div>
-</div>
-</div>
-`;
+</div></div>`;
 });
-
 return h+'</div></div>';
 }
 
 function buildTwoColumnSection(title,arr,marksId){
-
-let h=`
-<div class="paper-section">
-<div class="paper-section-title">${title}${sectionMarks(marksId)}</div>
-<div class="two-question-grid">
-`;
-
+let h=`<div class="paper-section"><div class="paper-section-title">${title}${sectionMarks(marksId)}</div><div class="two-question-grid">`;
 arr.forEach((o,i)=>{
-h+=`
-<div class="two-question-item">
-<div class="q-number">${i+1}.</div>
-<div>${nl(o.question)}</div>
-</div>
-`;
+h+=`<div class="two-question-item"><div class="q-number">${i+1}.</div><div>${nl(o.question)}</div></div>`;
 });
-
 return h+'</div></div>';
 }
 
-/* UPDATED LONG QUESTIONS */
-
 function buildLongSection(en){
-
-let h=`
-<div class="paper-section">
-<div class="paper-section-title">
-${en?'Section: Long Questions':'تفصیلی سوالات'}${sectionMarks('longMarks')}
-</div>
-<div class="long-answer-grid">
-`;
-
-longs.forEach((o,i)=>{
-h+=`
-<div class="long-answer">
-<div><strong>${i+1}۔</strong> ${nl(o.question)}</div>
-</div>
-`;
-});
-
+let h=`<div class="paper-section"><div class="paper-section-title">${en?'Section: Long Questions':'تفصیلی سوالات'}${sectionMarks('longMarks')}</div><div class="long-answer-grid">`;
+longs.forEach((o,i)=>{h+=`<div class="long-answer"><div><strong>${i+1}۔</strong> ${nl(o.question)}</div></div>`});
 return h+'</div></div>';
 }
 
 function buildTrueFalse(en){
-
-let h=`
-<div class="paper-section">
-<div class="paper-section-title">
-${en?'True / False':'درست / غلط'}${sectionMarks('tfMarks')}
-</div>
-`;
-
+let h=`<div class="paper-section"><div class="paper-section-title">${en?'True / False':'درست / غلط'}${sectionMarks('tfMarks')}</div>`;
 tfs.forEach((o,i)=>{
-h+=`
-<div class="truefalse">
-<div>${i+1}۔ ${nl(o.statement)}</div>
-<div class="tf-options">
-☐ ${en?'True':'درست'} &nbsp;&nbsp;
-☐ ${en?'False':'غلط'}
-</div>
-</div>
-`;
+h+=`<div class="truefalse"><div>${i+1}۔ ${nl(o.statement)}</div>
+<div class="tf-options">☐ ${en?'True':'درست'} &nbsp;&nbsp; ☐ ${en?'False':'غلط'}</div></div>`;
 });
-
 return h+'</div>';
 }
 
 function buildSimpleSection(title,arr,marksId){
-
-let h=`
-<div class="paper-section">
-<div class="paper-section-title">${title}${sectionMarks(marksId)}</div>
-`;
-
+let h=`<div class="paper-section"><div class="paper-section-title">${title}${sectionMarks(marksId)}</div>`;
 arr.forEach((o,i)=>{
-h+=`
-<div class="q-row">
-<div class="q-number">${i+1}.</div>
-<div>${nl(o.question)}</div>
-</div>
-`;
+h+=`<div class="q-row"><div class="q-number">${i+1}.</div><div>${nl(o.question)}</div></div>`;
 });
-
 return h+'</div>';
 }
 
-/* PAGE CREATION AND AUTOMATIC QUESTION PAGINATION */
+/* FIXED PAGE CREATION AND PAGINATION */
 
 function createPaperPage(isFront,school,teacher,opacity,size){
-
 const page=document.createElement('div');
 page.className='a4 '+(isFront?'front-page':'back-page');
 
 if(watermarkData){
 const watermark=document.createElement('div');
 watermark.className='watermark-layer';
-watermark.innerHTML=`
-<img src="${watermarkData}"
-style="opacity:${opacity};width:${size}%;height:${size}%"
-alt="Paper Watermark">
-`;
+watermark.innerHTML=`<img src="${watermarkData}" style="opacity:${opacity};width:${size}%;height:${size}%" alt="Paper Watermark">`;
 page.appendChild(watermark);
 }
 
@@ -1890,77 +929,55 @@ page.appendChild(content);
 
 const footer=document.createElement('div');
 footer.className='paper-footer';
-footer.innerHTML=`
-<span>${esc(school||'The Risen High School')}</span>
-<span>Teacher: ${esc(teacher)}</span>
-<span>Signature: __________</span>
-`;
+footer.innerHTML=`<span>${esc(school||'The Risen High School')}</span>
+<span>Teacher: ${esc(teacher)}</span><span>Signature: __________</span>`;
 page.appendChild(footer);
 
 return {page,content};
 }
 
 function pageIsOverflowing(content){
-return content.scrollHeight>content.clientHeight+1;
+return content.scrollHeight>content.clientHeight+2;
 }
 
 function paginatePaper(headerHTML,sectionsHTML,school,teacher,opacity,size){
-
 const preview=$('paperPreview');
 preview.innerHTML='';
 
 let current=createPaperPage(true,school,teacher,opacity,size);
-
 preview.appendChild(current.page);
-
 current.content.insertAdjacentHTML('beforeend',headerHTML);
 
 const temp=document.createElement('div');
 temp.innerHTML=sectionsHTML;
-
 const sections=Array.from(temp.children);
 
 sections.forEach(section=>{
-
 const title=section.querySelector('.paper-section-title');
 const titleHTML=title?title.outerHTML:'';
-
 let sourceWrapper=null;
 
 if(section.children.length>1){
 const possible=section.children[1];
-
-if(
-possible.classList.contains('mcq-preview')||
+if(possible.classList.contains('mcq-preview')||
 possible.classList.contains('two-question-grid')||
-possible.classList.contains('long-answer-grid')
-){
+possible.classList.contains('long-answer-grid')){
 sourceWrapper=possible;
 }
 }
 
-let items=[];
-
-if(sourceWrapper){
-items=Array.from(sourceWrapper.children);
-}else{
-items=Array.from(section.children).filter(el=>!el.classList.contains('paper-section-title'));
-}
+const items=sourceWrapper
+?Array.from(sourceWrapper.children)
+:Array.from(section.children).filter(el=>!el.classList.contains('paper-section-title'));
 
 if(!items.length)return;
 
-let fragment=null;
-let wrapper=null;
-let fragmentHasItems=false;
+let fragment=null,wrapper=null,fragmentHasItems=false;
 
 function startFragment(includeTitle){
-
 fragment=document.createElement('div');
 fragment.className='paper-section';
-
-if(includeTitle&&titleHTML){
-fragment.insertAdjacentHTML('beforeend',titleHTML);
-}
+if(includeTitle&&titleHTML)fragment.insertAdjacentHTML('beforeend',titleHTML);
 
 if(sourceWrapper){
 wrapper=document.createElement('div');
@@ -1969,7 +986,6 @@ fragment.appendChild(wrapper);
 }else{
 wrapper=fragment;
 }
-
 current.content.appendChild(fragment);
 fragmentHasItems=false;
 }
@@ -1977,86 +993,71 @@ fragmentHasItems=false;
 startFragment(true);
 
 items.forEach(item=>{
-
 const clone=item.cloneNode(true);
 wrapper.appendChild(clone);
 
 if(pageIsOverflowing(current.content)){
-
 clone.remove();
 
-if(!fragmentHasItems){
-
-fragment.remove();
-
+if(fragmentHasItems){
+/* Current page already has questions: move this question to a new page. */
 current=createPaperPage(false,school,teacher,opacity,size);
 preview.appendChild(current.page);
-
-startFragment(true);
-
-}else{
-
-current=createPaperPage(false,school,teacher,opacity,size);
-preview.appendChild(current.page);
-
 startFragment(false);
+}else{
+/* No question fitted under this section title: move title and question together. */
+fragment.remove();
+current=createPaperPage(false,school,teacher,opacity,size);
+preview.appendChild(current.page);
+startFragment(true);
 }
 
+/* IMPORTANT FIX: mark the newly placed question as present. */
 wrapper.appendChild(clone);
+fragmentHasItems=true;
 
 if(pageIsOverflowing(current.content)){
-console.warn('A question is taller than the available page area.');
+console.warn('A single question is taller than the available page area.');
 }
-
 }else{
 fragmentHasItems=true;
 }
-
+});
 });
 
-});
-
+/* Remove any accidentally empty trailing page. */
+const pages=Array.from(preview.querySelectorAll('.a4'));
+if(pages.length>1){
+const last=pages[pages.length-1];
+const lastContent=last.querySelector('.page-content');
+if(lastContent&&!lastContent.innerHTML.trim())last.remove();
+}
 }
 
-/* PAPER PREVIEW */
+/* UPDATE PAPER */
 
 function updatePaper(){
-
 const en=lang()==='en';
 const v=id=>$(id).value;
-
-const school=v('schoolName');
-const exam=v('examName');
-const cls=v('paperClass');
-const subject=v('paperSubject');
-const chapter=v('paperChapter');
-const date=v('paperDate');
-const time=v('paperTime');
-const marks=v('totalMarks');
-const student=v('studentName');
-const roll=v('rollNumber');
-const section=v('sectionName');
-const teacher=v('teacherName');
-
+const school=v('schoolName'),exam=v('examName'),cls=v('paperClass');
+const subject=v('paperSubject'),chapter=v('paperChapter'),date=v('paperDate');
+const time=v('paperTime'),marks=v('totalMarks'),student=v('studentName');
+const roll=v('rollNumber'),section=v('sectionName'),teacher=v('teacherName');
 const opacity=Number($('watermarkOpacity').value)/100;
 const size=$('watermarkSize').value;
 
 let dateText='';
-
 if(date){
 const dt=new Date(date+'T00:00:00');
-dateText=dt.toLocaleDateString('en-GB',{
-day:'2-digit',month:'2-digit',year:'numeric'
-});
+dateText=dt.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
 }
 
-let headerHTML=`
+const headerHTML=`
 <div class="paper-header">
 <div class="preview-school">${esc(school||'The Risen High School')}</div>
 <div class="preview-exam">${esc(exam||'Test')}</div>
 <div style="font-size:17px">${esc(subject)}</div>
 ${chapter?`<div style="font-size:15px">${esc(chapter)}</div>`:''}
-
 <div class="preview-meta">
 <div class="meta-cell">Class: ${esc(cls)}</div>
 <div class="meta-cell">Time: ${esc(time)}</div>
@@ -2064,123 +1065,57 @@ ${chapter?`<div style="font-size:15px">${esc(chapter)}</div>`:''}
 <div class="meta-cell">Date: ${esc(dateText)}</div>
 <div class="meta-cell">Teacher: ${esc(teacher)}</div>
 <div class="meta-cell">The Risen High School</div>
-</div>
-</div>
-
+</div></div>
 <div class="student-row">
 <div class="student-cell">Name: ${esc(student)}</div>
 <div class="student-cell">Roll No: ${esc(roll)}</div>
 <div class="student-cell">Section: ${esc(section)}</div>
 <div class="student-cell">Marks: ______</div>
-</div>
-`;
+</div>`;
 
 const sectionBuilders={
-
 mcqs:()=>buildMCQs(en),
-
-shorts:()=>buildTwoColumnSection(
-en?'Section: Short Questions':'مختصر سوالات',
-shorts,'shortMarks'
-),
-
+shorts:()=>buildTwoColumnSection(en?'Section: Short Questions':'مختصر سوالات',shorts,'shortMarks'),
 longs:()=>buildLongSection(en),
-
-fills:()=>buildTwoColumnSection(
-en?'Fill in the Blanks':'خالی جگہیں پُر کریں',
-fills,'fillMarks'
-),
-
+fills:()=>buildTwoColumnSection(en?'Fill in the Blanks':'خالی جگہیں پُر کریں',fills,'fillMarks'),
 tfs:()=>buildTrueFalse(en),
-
-missings:()=>buildTwoColumnSection(
-en?'Missing Letter':'Missing Letter',
-missings,'missingMarks'
-),
-
-translations:()=>buildSimpleSection(
-en?'Translation':'Translation',
-translations,'translationMarks'
-),
-
-grammars:()=>buildSimpleSection(
-en?'Grammar':'Grammar',
-grammars,'grammarMarks'
-),
-
-letters:()=>buildSimpleSection(
-en?'Letter Writing':'خط نویسی',
-letters,'letterMarks'
-),
-
-applications:()=>buildSimpleSection(
-en?'Application Writing':'درخواست نویسی',
-applications,'applicationMarks'
-)
-
+missings:()=>buildTwoColumnSection(en?'Missing Letter':'Missing Letter',missings,'missingMarks'),
+translations:()=>buildSimpleSection(en?'Translation':'Translation',translations,'translationMarks'),
+grammars:()=>buildSimpleSection(en?'Grammar':'Grammar',grammars,'grammarMarks'),
+letters:()=>buildSimpleSection(en?'Letter Writing':'خط نویسی',letters,'letterMarks'),
+applications:()=>buildSimpleSection(en?'Application Writing':'درخواست نویسی',applications,'applicationMarks')
 };
 
 const sectionHasData={
-mcqs:mcqs.length>0,
-shorts:shorts.length>0,
-longs:longs.length>0,
-fills:fills.length>0,
-tfs:tfs.length>0,
-missings:missings.length>0,
-translations:translations.length>0,
-grammars:grammars.length>0,
-letters:letters.length>0,
-applications:applications.length>0
+mcqs:mcqs.length>0,shorts:shorts.length>0,longs:longs.length>0,
+fills:fills.length>0,tfs:tfs.length>0,missings:missings.length>0,
+translations:translations.length>0,grammars:grammars.length>0,
+letters:letters.length>0,applications:applications.length>0
 };
 
-let orderedSections=sectionOrder.filter(
-name=>sectionHasData[name]
-);
-
+let orderedSections=sectionOrder.filter(name=>sectionHasData[name]);
 Object.keys(sectionBuilders).forEach(name=>{
-if(sectionHasData[name]&&!orderedSections.includes(name)){
-orderedSections.push(name);
-}
+if(sectionHasData[name]&&!orderedSections.includes(name))orderedSections.push(name);
 });
 
 let sectionsHTML='';
-
-orderedSections.forEach(name=>{
-sectionsHTML+=sectionBuilders[name]();
-});
+orderedSections.forEach(name=>{sectionsHTML+=sectionBuilders[name]()});
 
 if(!orderedSections.length){
-
-sectionsHTML=`
-<div style="text-align:center;padding:50px 20px;font-size:20px;color:#777">
+sectionsHTML=`<div style="text-align:center;padding:50px 20px;font-size:20px;color:#777">
 ${en?'Your questions will appear here.':'یہاں آپ کے سوالات کا پرچہ ظاہر ہوگا۔'}
-<br>
-${en?'Add questions using the buttons on the left.':'بائیں طرف سے MCQs یا سوالات شامل کریں۔'}
-</div>
-`;
-
+<br>${en?'Add questions using the buttons on the left.':'بائیں طرف سے MCQs یا سوالات شامل کریں۔'}
+</div>`;
 }
 
-paginatePaper(
-headerHTML,
-sectionsHTML,
-school,
-teacher,
-opacity,
-size
-);
-
+paginatePaper(headerHTML,sectionsHTML,school,teacher,opacity,size);
 }
 
-/* LOGO UPLOAD */
+/* LOGO */
 
 function uploadLogo(e){
-
-const f=e.target.files[0];
-if(!f)return;
-
+const f=e.target.files[0];if(!f)return;
 const r=new FileReader();
-
 r.onload=ev=>{
 logoData=ev.target.result;
 $('headerLogo').src=logoData;
@@ -2188,93 +1123,51 @@ $('headerLogo').classList.remove('hidden');
 $('logoPlaceholder').classList.add('hidden');
 autoSave();
 };
-
 r.readAsDataURL(f);
 }
 
-/* SAVE DATA */
+/* SAVE AND LOAD */
 
 function paperData(){
-
 const data={};
-
 [
-'schoolName','examName','paperClass','paperSubject',
-'paperChapter','paperDate','paperTime','totalMarks',
-'studentName','rollNumber','sectionName','teacherName',
-'paperLanguage','watermarkOpacity','watermarkSize',
-'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks',
-'missingMarks','translationMarks','grammarMarks','letterMarks','applicationMarks'
-].forEach(id=>{
-data[id]=$(id).value;
-});
+'schoolName','examName','paperClass','paperSubject','paperChapter','paperDate',
+'paperTime','totalMarks','studentName','rollNumber','sectionName','teacherName',
+'paperLanguage','watermarkOpacity','watermarkSize','mcqMarks','shortMarks',
+'longMarks','fillMarks','tfMarks','missingMarks','translationMarks',
+'grammarMarks','letterMarks','applicationMarks'
+].forEach(id=>data[id]=$(id).value);
 
 Object.assign(data,{
-mcqs,shorts,longs,fills,tfs,
-missings,translations,grammars,letters,applications,
-sectionOrder,
-logoData,watermarkData
+mcqs,shorts,longs,fills,tfs,missings,translations,grammars,letters,
+applications,sectionOrder,logoData,watermarkData
 });
-
 return JSON.parse(JSON.stringify(data));
 }
 
-/* APPLY SAVED DATA */
-
 function applyData(p){
-
 [
-'schoolName','examName','paperClass','paperSubject',
-'paperChapter','paperDate','paperTime','totalMarks',
-'studentName','rollNumber','sectionName','teacherName',
-'paperLanguage','watermarkOpacity','watermarkSize',
-'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks',
-'missingMarks','translationMarks','grammarMarks','letterMarks','applicationMarks'
-].forEach(id=>{
-if(p[id]!==undefined)$(id).value=p[id];
-});
+'schoolName','examName','paperClass','paperSubject','paperChapter','paperDate',
+'paperTime','totalMarks','studentName','rollNumber','sectionName','teacherName',
+'paperLanguage','watermarkOpacity','watermarkSize','mcqMarks','shortMarks',
+'longMarks','fillMarks','tfMarks','missingMarks','translationMarks',
+'grammarMarks','letterMarks','applicationMarks'
+].forEach(id=>{if(p[id]!==undefined)$(id).value=p[id]});
 
-mcqs=p.mcqs||[];
-shorts=p.shorts||[];
-longs=p.longs||[];
-fills=p.fills||[];
-tfs=p.tfs||[];
-
-missings=p.missings||[];
-translations=p.translations||[];
-grammars=p.grammars||[];
-letters=p.letters||[];
-applications=p.applications||[];
-
+mcqs=p.mcqs||[];shorts=p.shorts||[];longs=p.longs||[];
+fills=p.fills||[];tfs=p.tfs||[];missings=p.missings||[];
+translations=p.translations||[];grammars=p.grammars||[];
+letters=p.letters||[];applications=p.applications||[];
 sectionOrder=Array.isArray(p.sectionOrder)?p.sectionOrder:[];
 
-const oldOrder=[
-'mcqs','shorts','longs','fills','tfs',
-'missings','translations','grammars','letters','applications'
-];
-
-oldOrder.forEach(name=>{
-const hasData={
-mcqs:mcqs.length,
-shorts:shorts.length,
-longs:longs.length,
-fills:fills.length,
-tfs:tfs.length,
-missings:missings.length,
-translations:translations.length,
-grammars:grammars.length,
-letters:letters.length,
-applications:applications.length
+const arrays={
+mcqs,shorts,longs,fills,tfs,missings,translations,grammars,letters,applications
 };
-
-if(hasData[name]&&!sectionOrder.includes(name)){
-sectionOrder.push(name);
-}
+Object.keys(arrays).forEach(name=>{
+if(arrays[name].length&&!sectionOrder.includes(name))sectionOrder.push(name);
 });
 
-logoData=p.logoData||'';
-watermarkData=p.watermarkData||'';
-
+logoData=p.logoData||'';watermarkData=p.watermarkData||'';
 if(logoData){
 $('headerLogo').src=logoData;
 $('headerLogo').classList.remove('hidden');
@@ -2283,454 +1176,209 @@ $('logoPlaceholder').classList.add('hidden');
 $('headerLogo').classList.add('hidden');
 $('logoPlaceholder').classList.remove('hidden');
 }
-
 showWatermarkPreview();
-
 $('opacityValue').textContent=$('watermarkOpacity').value+'%';
 $('sizeValue').textContent=$('watermarkSize').value+'%';
-
 changeLanguage();
-renderMCQs();
-renderShorts();
-renderLongs();
-renderFills();
-renderTF();
-renderMissing();
-renderTranslations();
-renderGrammars();
-renderLetters();
-renderApplications();
+renderAllEditors();
 updatePaper();
 }
 
-/* SAVED PAPERS */
-
 function getSavedPapers(){
-try{
-return JSON.parse(localStorage.getItem('risenSavedPapers')||'[]');
-}catch(e){
-return [];
-}
+try{return JSON.parse(localStorage.getItem('risenSavedPapers')||'[]')}
+catch(e){return []}
 }
 
 function savePaper(){
-
 let old='';
-
 if(editingPaperId){
 const x=getSavedPapers().find(a=>String(a.id)===String(editingPaperId));
 if(x)old=x.title;
 }
-
-const title=prompt(
-'Paper کا نام لکھیں:',
-old||$('paperSubject').value||$('examName').value||'New Paper'
-);
-
+const title=prompt('Paper کا نام لکھیں:',old||$('paperSubject').value||$('examName').value||'New Paper');
 if(title===null)return;
-
 let saved=getSavedPapers();
 
 if(editingPaperId){
-
 const i=saved.findIndex(x=>String(x.id)===String(editingPaperId));
-
 if(i!==-1){
-saved[i].title=title;
-saved[i].data=paperData();
-saved[i].savedAt=new Date().toLocaleString();
-
-try{
-localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
-}catch(e){
-alert('Storage بھر گئی ہے۔ ممکن ہے تصویر بہت بڑی ہو۔');
-return;
-}
-
-alert('Paper update ہو گیا ہے۔');
-renderSavedPapers();
-return;
+saved[i].title=title;saved[i].data=paperData();saved[i].savedAt=new Date().toLocaleString();
+try{localStorage.setItem('risenSavedPapers',JSON.stringify(saved))}
+catch(e){alert('Storage بھر گئی ہے۔ ممکن ہے تصویر بہت بڑی ہو۔');return}
+alert('Paper update ہو گیا ہے۔');renderSavedPapers();return;
 }
 }
 
 const item={
 id:Date.now().toString()+Math.random().toString(36).slice(2),
-title,
-data:paperData(),
-savedAt:new Date().toLocaleString()
+title,data:paperData(),savedAt:new Date().toLocaleString()
 };
-
 saved.unshift(item);
-
-try{
-localStorage.setItem('risenSavedPapers',JSON.stringify(saved));
-}catch(e){
-alert('Paper محفوظ نہیں ہو سکا۔ ممکن ہے Storage بھر گئی ہو یا تصویر بڑی ہو۔');
-return;
-}
-
+try{localStorage.setItem('risenSavedPapers',JSON.stringify(saved))}
+catch(e){alert('Paper محفوظ نہیں ہو سکا۔ ممکن ہے Storage بھر گئی ہو یا تصویر بڑی ہو۔');return}
 editingPaperId=item.id;
-
-alert('Paper محفوظ ہو گیا ہے۔');
-renderSavedPapers();
+alert('Paper محفوظ ہو گیا ہے۔');renderSavedPapers();
 }
 
 function openSavedPaper(id){
-
 const item=getSavedPapers().find(x=>String(x.id)===String(id));
-
-if(!item){
-alert('Paper نہیں ملا۔');
-return;
-}
-
-applyData(item.data||{});
-editingPaperId=item.id;
-showTab('paper');
-
+if(!item){alert('Paper نہیں ملا۔');return}
+applyData(item.data||{});editingPaperId=item.id;showTab('paper');
 alert('Paper کھل گیا ہے۔ Edit کرکے دوبارہ Save Paper دبائیں۔');
 }
 
 function deleteSavedPaper(id){
-
 if(!confirm('کیا آپ یہ محفوظ Paper حذف کرنا چاہتے ہیں؟'))return;
-
-localStorage.setItem(
-'risenSavedPapers',
-JSON.stringify(getSavedPapers().filter(x=>String(x.id)!==String(id)))
-);
-
+localStorage.setItem('risenSavedPapers',JSON.stringify(getSavedPapers().filter(x=>String(x.id)!==String(id))));
 if(String(editingPaperId)===String(id))editingPaperId=null;
-
 renderSavedPapers();
 }
 
 function renderSavedPapers(){
-
-const b=$('savedPapersList');
-const s=getSavedPapers();
-
+const b=$('savedPapersList'),s=getSavedPapers();
 if(!s.length){
-b.innerHTML=`
-<div class="empty-message">
-ابھی کوئی Paper محفوظ نہیں ہے۔
-<br>
-Paper Maker میں پرچہ بنائیں اور Save Paper دبائیں۔
-</div>
-`;
+b.innerHTML='<div class="empty-message">ابھی کوئی Paper محفوظ نہیں ہے۔<br>Paper Maker میں پرچہ بنائیں اور Save Paper دبائیں۔</div>';
 return;
 }
-
 b.innerHTML=s.map(x=>{
-
 const d=x.data||{};
-
-return `
-<div class="saved-card">
+return `<div class="saved-card">
 <div class="saved-card-title">📄 ${esc(x.title)}</div>
-<div class="saved-card-info">
-جماعت: ${esc(d.paperClass||'')}
-&nbsp; | &nbsp;
-مضمون: ${esc(d.paperSubject||'')}
-<br>
-محفوظ کیا گیا: ${esc(x.savedAt||'')}
-</div>
+<div class="saved-card-info">جماعت: ${esc(d.paperClass||'')} &nbsp; | &nbsp; مضمون: ${esc(d.paperSubject||'')}
+<br>محفوظ کیا گیا: ${esc(x.savedAt||'')}</div>
 <div class="saved-card-actions">
 <button class="btn btn-primary" onclick="openSavedPaper('${esc(x.id)}')">✏️ Open & Edit</button>
 <button class="btn btn-danger" onclick="deleteSavedPaper('${esc(x.id)}')">🗑 Delete</button>
-</div>
-</div>
-`;
-
+</div></div>`;
 }).join('');
 }
 
-/* DRAFT */
-
 function saveDraft(){
-
 try{
 localStorage.setItem('risenPaperMakerDraft',JSON.stringify(paperData()));
 alert('Draft محفوظ ہو گیا ہے۔');
-}catch(e){
-alert('Draft محفوظ نہیں ہو سکا۔ ممکن ہے تصویر بہت بڑی ہو؛ چھوٹا لوگو استعمال کریں۔');
-}
-
+}catch(e){alert('Draft محفوظ نہیں ہو سکا۔ ممکن ہے تصویر بہت بڑی ہو؛ چھوٹا لوگو استعمال کریں۔')}
 }
 
 function loadDraft(){
-
 try{
-
 const s=localStorage.getItem('risenPaperMakerDraft');
-
-if(!s){
-alert('کوئی محفوظ Draft نہیں ملا۔');
-return;
+if(!s){alert('کوئی محفوظ Draft نہیں ملا۔');return}
+applyData(JSON.parse(s));editingPaperId=null;alert('Draft load ہو گیا ہے۔');
+}catch(e){alert('Draft load نہیں ہو سکا۔')}
 }
-
-applyData(JSON.parse(s));
-editingPaperId=null;
-
-alert('Draft load ہو گیا ہے۔');
-
-}catch(e){
-alert('Draft load نہیں ہو سکا۔');
-}
-
-}
-
-/* CLEAR ALL */
 
 function clearAll(){
-
 if(!confirm('کیا آپ تمام سوالات صاف کرنا چاہتے ہیں؟'))return;
 
-mcqs=[];
-shorts=[];
-longs=[];
-fills=[];
-tfs=[];
-
-missings=[];
-translations=[];
-grammars=[];
-letters=[];
-applications=[];
-
-sectionOrder=[];
-
-logoData='';
-watermarkData='';
-editingPaperId=null;
+mcqs=[];shorts=[];longs=[];fills=[];tfs=[];
+missings=[];translations=[];grammars=[];letters=[];applications=[];
+sectionOrder=[];logoData='';watermarkData='';editingPaperId=null;
 
 $('examName').value='Monthly Test';
-$('paperSubject').value='';
-$('paperChapter').value='';
-$('paperTime').value='2 Hours';
-$('totalMarks').value='50';
-$('studentName').value='';
-$('rollNumber').value='';
-$('sectionName').value='';
-$('teacherName').value='Sir Rana Faisal';
+$('paperSubject').value='';$('paperChapter').value='';
+$('paperTime').value='2 Hours';$('totalMarks').value='50';
+$('studentName').value='';$('rollNumber').value='';
+$('sectionName').value='';$('teacherName').value='Sir Rana Faisal';
 
-$('mcqMarks').value='';
-$('shortMarks').value='';
-$('longMarks').value='';
-$('fillMarks').value='';
-$('tfMarks').value='';
-
-$('missingMarks').value='';
-$('translationMarks').value='';
-$('grammarMarks').value='';
-$('letterMarks').value='';
-$('applicationMarks').value='';
+[
+'mcqMarks','shortMarks','longMarks','fillMarks','tfMarks',
+'missingMarks','translationMarks','grammarMarks','letterMarks','applicationMarks'
+].forEach(id=>$(id).value='');
 
 $('headerLogo').classList.add('hidden');
 $('logoPlaceholder').classList.remove('hidden');
-$('logoUpload').value='';
-
-$('watermarkUpload').value='';
-$('watermarkOpacity').value=15;
-$('watermarkSize').value=60;
-
-$('opacityValue').textContent='15%';
-$('sizeValue').textContent='60%';
-
-showWatermarkPreview();
-
-renderMCQs();
-renderShorts();
-renderLongs();
-renderFills();
-renderTF();
-renderMissing();
-renderTranslations();
-renderGrammars();
-renderLetters();
-renderApplications();
-
-updatePaper();
+$('logoUpload').value='';$('watermarkUpload').value='';
+$('watermarkOpacity').value=15;$('watermarkSize').value=60;
+$('opacityValue').textContent='15%';$('sizeValue').textContent='60%';
+showWatermarkPreview();renderAllEditors();updatePaper();
 }
 
-/* PNG DOWNLOAD - FRONT AND BACK BOTH INCLUDED */
+/* PNG DOWNLOAD */
 
 async function downloadPaper(){
-
 updatePaper();
-
 if(typeof html2canvas==='undefined'){
-alert('PNG download کے لیے Internet آن کرکے صفحہ دوبارہ کھولیں۔');
-return;
+alert('PNG download کے لیے Internet آن کرکے صفحہ دوبارہ کھولیں۔');return;
 }
-
 try{
-
-const fontLoaded=await loadNotoFont();
-
-if(!fontLoaded){
-console.warn('Noto Nastaliq Urdu font could not be loaded. PNG will use the available fallback font.');
-}
-
+await loadNotoFont();
 const imgs=$('paperPreview').querySelectorAll('img');
-
 await Promise.all(Array.from(imgs).map(img=>{
 if(img.complete)return Promise.resolve();
-
-return new Promise(resolve=>{
-img.onload=resolve;
-img.onerror=resolve;
-});
+return new Promise(resolve=>{img.onload=resolve;img.onerror=resolve});
 }));
-
 await new Promise(r=>setTimeout(r,300));
-
 const canvas=await html2canvas($('paperPreview'),{
-scale:2,
-useCORS:true,
-backgroundColor:'#fff',
-logging:false
+scale:2,useCORS:true,backgroundColor:'#fff',logging:false
 });
-
 canvas.toBlob(blob=>{
-
-if(!blob){
-alert('Paper image نہیں بن سکی۔');
-return;
-}
-
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-
+if(!blob){alert('Paper image نہیں بن سکی۔');return}
+const url=URL.createObjectURL(blob),a=document.createElement('a');
 let sub=$('paperSubject').value||'Paper';
 sub=sub.replace(/[\\/:*?"<>|]/g,'-');
-
-a.href=url;
-a.download='The Risen High School - '+sub+'.png';
-
-document.body.appendChild(a);
-a.click();
-a.remove();
-
+a.href=url;a.download='The Risen High School - '+sub+'.png';
+document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),3000);
-
 },'image/png');
-
-}catch(e){
-console.error(e);
-alert('Paper download کرتے وقت مسئلہ آیا۔');
-}
-
+}catch(e){console.error(e);alert('Paper download کرتے وقت مسئلہ آیا۔')}
 }
 
 /* PRINT */
 
 async function printDocument(){
-
 updatePaper();
-
 try{
 await loadNotoFont();
 await document.fonts.ready;
-}catch(e){
-console.warn('Noto font loading before print failed:',e);
-}
+}catch(e){console.warn('Font loading before print failed:',e)}
 
-/* Wait for the preview layout to finish before opening print */
 await new Promise(resolve=>{
-requestAnimationFrame(()=>{
-requestAnimationFrame(resolve);
-});
+requestAnimationFrame(()=>requestAnimationFrame(resolve));
 });
 
+/* Print the completed A4 pages after layout has settled. */
 window.print();
 }
 
-/* AUTO SAVE */
-
 let autoTimer;
-
 function autoSave(){
-
 clearTimeout(autoTimer);
-
 autoTimer=setTimeout(()=>{
-
 try{
-localStorage.setItem(
-'risenPaperMakerAutoSave',
-JSON.stringify(paperData())
-);
+localStorage.setItem('risenPaperMakerAutoSave',JSON.stringify(paperData()));
 }catch(e){}
-
 },700);
-
 }
 
 document.addEventListener('input',autoSave);
 document.addEventListener('change',autoSave);
 
-/* KEYBOARD SHORTCUTS */
-
 document.addEventListener('keydown',e=>{
-
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){
-e.preventDefault();
-saveDraft();
+e.preventDefault();saveDraft();
 }
-
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){
-e.preventDefault();
-printDocument();
+e.preventDefault();printDocument();
 }
-
 });
 
-/* INITIALIZE */
-
-renderMCQs();
-renderShorts();
-renderLongs();
-renderFills();
-renderTF();
-
-renderMissing();
-renderTranslations();
-renderGrammars();
-renderLetters();
-renderApplications();
-
+renderAllEditors();
 updatePaper();
 renderSavedPapers();
 
-/* FONT LOADING CHECK */
-
 window.addEventListener('load',async()=>{
-
 const loaded=await loadNotoFont();
-
-if(loaded){
-console.log('Noto Nastaliq Urdu font loaded successfully.');
-}else{
-console.warn('Noto Nastaliq Urdu font is not available. Check the Google Fonts connection.');
-}
-
+if(loaded)console.log('Noto Nastaliq Urdu font loaded successfully.');
+else console.warn('Noto Nastaliq Urdu font is not available.');
 });
 
-/* SERVICE WORKER */
-
-if('serviceWorker' in navigator && location.protocol!=='file:'){
-
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
 window.addEventListener('load',()=>{
-
 navigator.serviceWorker.register('./service-worker.js')
 .catch(error=>console.warn('Service worker registration failed:',error));
-
 });
-
 }
-
 </script>
-
 </body>
 </html>
