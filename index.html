@@ -660,6 +660,7 @@ align-content:space-between!important;
 <button class="btn btn-primary" onclick="updatePaper()">🔄 Update Preview</button>
 <button class="btn btn-success" onclick="printDocument()">🖨 Print / Save PDF</button>
 <button class="btn btn-warning" onclick="downloadPaper()">📥 Download Paper PNG</button>
+<button class="btn btn-primary" onclick="downloadPaperPages()">📥 Download Each Page PNG</button>
 <button class="btn btn-secondary" onclick="saveDraft()">💾 Save Draft</button>
 </div>
 </div>
@@ -1362,7 +1363,7 @@ $('opacityValue').textContent='15%';$('sizeValue').textContent='60%';
 showWatermarkPreview();renderAllEditors();updatePaper();
 }
 
-/* PNG DOWNLOAD */
+/* PNG DOWNLOAD - COMPLETE PAPER */
 
 async function downloadPaper(){
 updatePaper();
@@ -1392,19 +1393,95 @@ setTimeout(()=>URL.revokeObjectURL(url),3000);
 }catch(e){console.error(e);alert('Paper download کرتے وقت مسئلہ آیا۔')}
 }
 
-/* PRINT */
+/* DOWNLOAD EACH PAGE AS SEPARATE PNG */
 
-async function printDocument(){
+async function downloadPaperPages(){
+
 updatePaper();
+
+if(typeof html2canvas==='undefined'){
+alert('PNG download کے لیے Internet آن کرکے صفحہ دوبارہ کھولیں۔');
+return;
+}
+
+const pages=Array.from($('paperPreview').querySelectorAll('.a4'));
+
+if(!pages.length){
+alert('کوئی Paper Page موجود نہیں ہے۔');
+return;
+}
+
 try{
+
 await loadNotoFont();
 await document.fonts.ready;
-}catch(e){console.warn('Font loading before print failed:',e)}
 
-await new Promise(resolve=>{
-requestAnimationFrame(()=>requestAnimationFrame(resolve));
+const subject=($('paperSubject').value||'Paper')
+.replace(/[\\/:*?"<>|]/g,'-');
+
+for(let i=0;i<pages.length;i++){
+
+const page=pages[i];
+
+const imgs=page.querySelectorAll('img');
+
+await Promise.all(
+Array.from(imgs).map(img=>{
+if(img.complete)return Promise.resolve();
+
+return new Promise(resolve=>{
+img.onload=resolve;
+img.onerror=resolve;
+});
+})
+);
+
+const canvas=await html2canvas(page,{
+scale:2,
+useCORS:true,
+backgroundColor:'#ffffff',
+logging:false
 });
 
+const blob=await new Promise(resolve=>{
+canvas.toBlob(resolve,'image/png');
+});
+
+if(!blob){
+console.error('PNG could not be created for page '+(i+1));
+continue;
+}
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+
+a.href=url;
+a.download='The Risen High School - '+subject+' - Page '+(i+1)+'.png';
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(()=>{
+URL.revokeObjectURL(url);
+},10000);
+
+/* Give the browser time between downloads */
+await new Promise(resolve=>setTimeout(resolve,800));
+}
+
+alert('تمام Pages کی الگ الگ PNG Download شروع ہو گئی ہیں۔');
+
+}catch(error){
+console.error(error);
+alert('PNG Download کرتے وقت مسئلہ آیا۔');
+}
+}
+
+/* PRINT */
+
+function printDocument(){
+updatePaper();
 window.print();
 }
 
