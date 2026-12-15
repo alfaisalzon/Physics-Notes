@@ -586,7 +586,8 @@ if(pages.length>1){
 const last=pages[pages.length-1],lastContent=last.querySelector('.page-content');
 if(lastContent&&!lastContent.innerHTML.trim())last.remove();
 }
-preview.querySelectorAll('.page-content').forEach(content=>content.classList.add('fill-space'));
+
+/* FIX: fill-space class is not applied, so questions keep the same natural spacing on every page. */
 }
 
 /* UPDATE PAPER */
